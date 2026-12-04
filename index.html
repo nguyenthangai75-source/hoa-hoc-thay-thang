@@ -207,6 +207,42 @@
     .toolbar, .grid { padding: 16px; }
   }
   .empty { padding: 40px; text-align: center; color: var(--muted); font-size: 15px; grid-column: 1 / -1; }
+  .tab-btn-results { border-color: #14b8a6; color: #0f766e; background: #f0fdfa; }
+  .tab-btn-results.active { background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%); color: #fff; border-color: transparent; }
+  .results-wrap { padding: 24px 40px 36px; flex: 1; display: none; }
+  .res-bar { background: rgba(255,255,255,0.95); border: 1.5px solid var(--border); border-radius: 18px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(15,23,42,0.05); }
+  .res-field { display: flex; flex-direction: column; gap: 4px; }
+  .res-field label { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+  .res-field select { padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; font-family: inherit; background: #fff; }
+  .res-btn { border: none; border-radius: 11px; padding: 9px 14px; font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; text-decoration: none; }
+  .res-btn-primary { background: linear-gradient(135deg, #4f46e5, #0284c7); color: #fff; }
+  .res-btn-teal { background: #0d9488; color: #fff; }
+  .res-btn-outline { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
+  .res-notice { padding: 10px 15px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; font-size: 13.5px; font-weight: 600; margin-bottom: 16px; }
+  .res-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .res-kpi { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px 18px; border-top: 4px solid #4f46e5; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+  .res-kpi.k2 { border-top-color: #0d9488; }
+  .res-kpi.k3 { border-top-color: #16a34a; }
+  .res-kpi.k4 { border-top-color: #f59e0b; }
+  .res-kpi-lbl { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .res-kpi-val { font-size: 26px; font-weight: 900; color: var(--navy); margin-top: 3px; }
+  .res-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .res-panel { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 18px 20px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); margin-bottom: 16px; }
+  .res-panel h3 { font-size: 16px; color: var(--navy); margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .res-bar-row { display: grid; grid-template-columns: 128px 1fr 78px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 13px; font-weight: 700; }
+  .res-bar-track { height: 18px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+  .res-bar-fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
+  .res-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .res-tbl th { background: #f8fafc; color: var(--navy); text-align: left; padding: 10px 10px; border-bottom: 2px solid var(--border); font-weight: 800; white-space: nowrap; }
+  .res-tbl td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .res-tbl tr:hover td { background: #f8fafc; }
+  .res-tbl tr.row-me td { background: #ecfeff; font-weight: 600; }
+  .res-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.8px; font-weight: 800; white-space: nowrap; }
+  .rp-gioi { background: #dcfce7; color: #166534; }
+  .rp-kha { background: #dbeafe; color: #1d4ed8; }
+  .rp-dat { background: #fef3c7; color: #92400e; }
+  .rp-yeu { background: #fee2e2; color: #991b1b; }
+  @media (max-width: 820px) { .results-wrap { padding: 14px; } .res-bar-row { grid-template-columns: 105px 1fr 68px; font-size: 12px; } }
   footer { text-align: center; padding: 12px; font-size: 12px; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border); }
 </style>
 </head>
@@ -231,6 +267,7 @@
           <span class="hero-pill">⚛️ Chuẩn GDPT 2018</span>
           <span class="hero-pill">🎯 Cấu trúc 3 phần Bộ GD&amp;ĐT</span>
           <span class="hero-pill">⚡ Chấm điểm &amp; Lời giải tức thì</span>
+          <button class="hero-pill" style="cursor:pointer;color:#fff;font-family:inherit;background:rgba(20,184,166,0.38);border-color:#5eead4;" onclick="openResultsTab()">📊 Xem Kết quả &amp; Phân tích lớp</button>
         </div>
         <div class="pt-strip" title="Một số nguyên tố Hóa học quen thuộc">
           <div class="pt-tile pt-1"><span class="pt-z">11</span><span class="pt-sym">Na</span><span class="pt-mass">23</span></div>
@@ -306,10 +343,68 @@
       <button class="tab-btn" onclick="setLop('Lop_12', this)">Hóa học 12</button>
       <button class="tab-btn" onclick="setLop('Lop_11', this)">Hóa học 11</button>
       <button class="tab-btn" onclick="setLop('Lop_10', this)">Hóa học 10</button>
+      <button class="tab-btn tab-btn-results" id="tabBtnResults" onclick="setLop('RESULTS', this)">📊 Kết quả &amp; Phân tích <span id="resCountBadge"></span></button>
     </div>
-    <input class="search-inp" id="searchBox" type="text" placeholder="🔍 Tìm tên bài hoặc chương..." oninput="renderList()">
+    <input class="search-inp" id="searchBox" type="text" placeholder="🔍 Tìm tên bài, chương hoặc tên HS..." oninput="onSearchInput()">
   </div>
   <main class="grid" id="cardsGrid"></main>
+  <section class="results-wrap" id="resultsSection">
+    <div id="resNotice" class="res-notice">⏳ Đang tải bảng tổng hợp kết quả &amp; phân tích bài làm từ Google Sheet...</div>
+    <div class="res-bar">
+      <div class="res-field">
+        <label>🏫 Lớp</label>
+        <select id="resSelClass" onchange="renderResultsView()"><option value="ALL">Tất cả các lớp</option></select>
+      </div>
+      <div class="res-field">
+        <label>📝 Đề / Bài học</label>
+        <select id="resSelExam" onchange="renderResultsView()"><option value="ALL">Tất cả các đề</option></select>
+      </div>
+      <div class="res-field">
+        <label>🛡️ Lần làm</label>
+        <select id="resSelAttempt" onchange="renderResultsView()">
+          <option value="ALL">Tất cả các lần</option>
+          <option value="FIRST">Chỉ Lần 1 (Chính thức)</option>
+        </select>
+      </div>
+      <button class="res-btn res-btn-primary" onclick="fetchSheetResults(true)">🔄 Tải mới ngay</button>
+      <button class="res-btn res-btn-outline" id="resBtnAuto" onclick="toggleResAuto()">⏱️ Tự cập nhật 15s: Tắt</button>
+      <button class="res-btn res-btn-teal" onclick="exportResultsCSV()">⬇️ Xuất Excel (CSV)</button>
+      <a class="res-btn res-btn-outline" href="thong_ke_gv.html">📈 Trang Thống kê GV riêng</a>
+    </div>
+    <div class="res-kpi-grid">
+      <div class="res-kpi"><div class="res-kpi-lbl">👥 SỐ LƯỢT ĐÃ NỘP</div><div class="res-kpi-val" id="rKpiCount">0</div></div>
+      <div class="res-kpi k2"><div class="res-kpi-lbl">📈 ĐIỂM TRUNG BÌNH</div><div class="res-kpi-val" id="rKpiAvg">0,00</div></div>
+      <div class="res-kpi k3"><div class="res-kpi-lbl">🏆 CAO NHẤT / THẤP NHẤT</div><div class="res-kpi-val" id="rKpiMinMax">0 / 0</div></div>
+      <div class="res-kpi k4"><div class="res-kpi-lbl">🌟 TỶ LỆ KHÁ – GIỎI (≥ 6,5)</div><div class="res-kpi-val" id="rKpiGood">0%</div></div>
+    </div>
+    <div class="res-charts">
+      <div class="res-panel" style="margin-bottom:0;">
+        <h3>📊 Phổ điểm phân loại năng lực</h3>
+        <div id="rDistChart"></div>
+      </div>
+      <div class="res-panel" style="margin-bottom:0;">
+        <h3>📑 Điểm trung bình theo 3 phần</h3>
+        <div id="rPartsChart"></div>
+      </div>
+      <div class="res-panel" style="margin-bottom:0;">
+        <h3>🎯 Top câu hỏi lớp sai nhiều nhất</h3>
+        <div id="rWrongChart"></div>
+      </div>
+    </div>
+    <div class="res-panel">
+      <h3>📋 Bảng tổng hợp &amp; phân tích bài làm chi tiết <span id="rTblSub" style="font-size:12.5px; color:var(--muted); font-weight:600;"></span></h3>
+      <div style="overflow-x:auto;">
+        <table class="res-tbl">
+          <thead>
+            <tr>
+              <th>#</th><th>Họ và tên</th><th>Lớp</th><th>Tên bài / Đề</th><th>Tổng điểm</th><th>P.I / P.II / P.III</th><th>Giám sát</th><th>Các câu làm sai</th><th>Thời gian</th><th>Nộp lúc</th>
+            </tr>
+          </thead>
+          <tbody id="rTbody"><tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">Đang tải dữ liệu...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
   <footer>HÓA HỌC THẦY THẮNG • Trường THPT số 1 Bảo Thắng • Hệ thống Cổng Luyện Đề Tự Động</footer>
 </div>
 <script>
@@ -377,8 +472,209 @@ function onStudentChange() {
 function setLop(lop, btn) {
   activeLop = lop;
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  renderList();
+  if (btn) btn.classList.add("active");
+  const isRes = lop === "RESULTS";
+  document.getElementById("cardsGrid").style.display = isRes ? "none" : "grid";
+  document.getElementById("resultsSection").style.display = isRes ? "block" : "none";
+  if (isRes) {
+    if (!SHEET_ROWS.length) fetchSheetResults(true);
+    else renderResultsView();
+  } else {
+    renderList();
+  }
+}
+function openResultsTab() {
+  const btn = document.getElementById("tabBtnResults");
+  setLop("RESULTS", btn);
+  document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function onSearchInput() {
+  if (activeLop === "RESULTS") renderResultsView();
+  else renderList();
+}
+
+let SHEET_ROWS = [];
+let resAutoTimer = null;
+
+function cleanDurationStr(val) {
+  const s = String(val || "").trim();
+  if (!s) return "—";
+  const m = s.match(/(\d{2}):(\d{2}):\d{2}\s+GMT/);
+  if (m) return `${m[1]}:${m[2]}`;
+  return s;
+}
+
+async function fetchSheetResults(verbose) {
+  const notice = document.getElementById("resNotice");
+  if (!GOOGLE_SHEET_WEBAPP_URL || !GOOGLE_SHEET_WEBAPP_URL.startsWith("https://")) {
+    if (notice) notice.textContent = "⚠️ Chưa cấu hình link Google Sheet Web App.";
+    return;
+  }
+  if (verbose && notice) notice.textContent = "⏳ Đang tải kết quả mới nhất từ Google Sheet...";
+  try {
+    const sep = GOOGLE_SHEET_WEBAPP_URL.includes("?") ? "&" : "?";
+    const res = await fetch(GOOGLE_SHEET_WEBAPP_URL + sep + "action=summary");
+    const data = await res.json();
+    if (data.status !== "ok") throw new Error(data.message || "Lỗi API");
+    SHEET_ROWS = (data.rows || []).filter(r => r.hoTen || r.diemSo >= 0);
+    const badge = document.getElementById("resCountBadge");
+    if (badge) badge.textContent = SHEET_ROWS.length ? `(${SHEET_ROWS.length})` : "";
+    populateResFilters();
+    if (activeLop === "RESULTS") renderResultsView();
+    if (notice) notice.textContent = `✅ Đã đồng bộ trực tiếp ${SHEET_ROWS.length} lượt nộp bài từ Google Sheet lúc ${new Date().toLocaleTimeString("vi-VN")}.`;
+  } catch (err) {
+    if (verbose && notice) notice.textContent = "⚠️ Không tải được dữ liệu lúc này: " + err.message;
+  }
+}
+
+function populateResFilters() {
+  const cSel = document.getElementById("resSelClass"), eSel = document.getElementById("resSelExam");
+  const prevC = cSel.value, prevE = eSel.value;
+  const classes = [...new Set(SHEET_ROWS.map(r => r.lop).filter(Boolean))].sort();
+  const exams = [...new Set(SHEET_ROWS.map(r => r.tenBai).filter(Boolean))].sort();
+  cSel.innerHTML = `<option value="ALL">Tất cả các lớp (${classes.length})</option>` + classes.map(c => `<option value="${c}">${c}</option>`).join("");
+  eSel.innerHTML = `<option value="ALL">Tất cả các đề (${exams.length})</option>` + exams.map(e => `<option value="${e}">${e}</option>`).join("");
+  if (classes.includes(prevC)) cSel.value = prevC;
+  if (exams.includes(prevE)) eSel.value = prevE;
+}
+
+function getFilteredResRows() {
+  const c = document.getElementById("resSelClass").value;
+  const e = document.getElementById("resSelExam").value;
+  const att = document.getElementById("resSelAttempt").value;
+  const kw = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+  return SHEET_ROWS.filter(r => {
+    if (c !== "ALL" && r.lop !== c) return false;
+    if (e !== "ALL" && r.tenBai !== e) return false;
+    if (att === "FIRST" && String(r.cheDo || "").includes("Ôn lại")) return false;
+    if (kw && !(`${r.hoTen} ${r.lop} ${r.tenBai}`.toLowerCase().includes(kw))) return false;
+    return true;
+  });
+}
+
+function renderResultsView() {
+  const rows = getFilteredResRows().slice().sort((a, b) => Number(b.diemSo || 0) - Number(a.diemSo || 0));
+  const n = rows.length;
+  document.getElementById("rKpiCount").textContent = n;
+  if (!n) {
+    document.getElementById("rKpiAvg").textContent = "0,00";
+    document.getElementById("rKpiMinMax").textContent = "0 / 0";
+    document.getElementById("rKpiGood").textContent = "0%";
+    document.getElementById("rDistChart").innerHTML = "<p style='color:var(--muted)'>Chưa có dữ liệu khớp bộ lọc.</p>";
+    document.getElementById("rPartsChart").innerHTML = "<p style='color:var(--muted)'>Chưa có dữ liệu.</p>";
+    document.getElementById("rWrongChart").innerHTML = "<p style='color:var(--muted)'>Chưa có dữ liệu.</p>";
+    document.getElementById("rTbody").innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:24px;">Không có bài nộp nào khớp bộ lọc hiện tại.</td></tr>`;
+    return;
+  }
+  const scores = rows.map(r => Number(r.diemSo || 0));
+  const avg = scores.reduce((a, b) => a + b, 0) / n;
+  const mx = Math.max(...scores), mn = Math.min(...scores);
+  const gioi = scores.filter(s => s >= 8).length;
+  const kha = scores.filter(s => s >= 6.5 && s < 8).length;
+  const dat = scores.filter(s => s >= 5 && s < 6.5).length;
+  const yeu = scores.filter(s => s < 5).length;
+
+  document.getElementById("rKpiAvg").textContent = avg.toFixed(2).replace(".", ",");
+  document.getElementById("rKpiMinMax").textContent = `${mx.toFixed(2).replace(".", ",")} / ${mn.toFixed(2).replace(".", ",")}`;
+  document.getElementById("rKpiGood").textContent = `${Math.round(((gioi + kha) / n) * 100)}%`;
+
+  const dist = [
+    { lbl: "🏆 Giỏi (≥ 8,0)", cnt: gioi, col: "#16a34a" },
+    { lbl: "🌟 Khá (6,5–7,9)", cnt: kha, col: "#2563eb" },
+    { lbl: "👍 Đạt (5,0–6,4)", cnt: dat, col: "#d97706" },
+    { lbl: "⚠️ Dưới 5,0", cnt: yeu, col: "#dc2626" }
+  ];
+  document.getElementById("rDistChart").innerHTML = dist.map(d => {
+    const pct = Math.round((d.cnt / n) * 100);
+    return `<div class="res-bar-row"><span>${d.lbl}</span><div class="res-bar-track"><div class="res-bar-fill" style="width:${pct}%;background:${d.col};"></div></div><span>${d.cnt} (${pct}%)</span></div>`;
+  }).join("");
+
+  // Điểm trung bình 3 phần
+  const withParts = rows.filter(r => r.diemP1 !== null && r.diemP1 !== "" && !isNaN(Number(r.diemP1)));
+  if (withParts.length) {
+    const avgP1 = withParts.reduce((a, r) => a + Number(r.diemP1 || 0), 0) / withParts.length;
+    const avgP2 = withParts.reduce((a, r) => a + Number(r.diemP2 || 0), 0) / withParts.length;
+    const avgP3 = withParts.reduce((a, r) => a + Number(r.diemP3 || 0), 0) / withParts.length;
+    const p1Max = avgP1 > 3.0 ? 4.5 : 4.5;
+    const parts = [
+      { lbl: "Phần I (TN 4 PA)", val: avgP1, max: 4.5, col: "#4f46e5" },
+      { lbl: "Phần II (Đúng/Sai)", val: avgP2, max: 4.0, col: "#0d9488" },
+      { lbl: "Phần III (TL ngắn)", val: avgP3, max: 1.5, col: "#f97316" }
+    ];
+    document.getElementById("rPartsChart").innerHTML = parts.map(p => {
+      const pct = Math.min(100, Math.round((p.val / p.max) * 100));
+      return `<div class="res-bar-row"><span>${p.lbl}</span><div class="res-bar-track"><div class="res-bar-fill" style="width:${pct}%;background:${p.col};"></div></div><span>${p.val.toFixed(2).replace(".", ",")}/${p.max.toFixed(1).replace(".", ",")}</span></div>`;
+    }).join("");
+  } else {
+    document.getElementById("rPartsChart").innerHTML = "<p style='color:var(--muted)'>Chưa có dữ liệu tách 3 phần.</p>";
+  }
+
+  // Top câu lớp sai nhiều nhất
+  const wrongMap = {};
+  rows.forEach(r => {
+    String(r.cauSai || "").split(",").map(s => s.trim()).filter(Boolean).forEach(q => {
+      wrongMap[q] = (wrongMap[q] || 0) + 1;
+    });
+  });
+  const topW = Object.entries(wrongMap).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  document.getElementById("rWrongChart").innerHTML = topW.length
+    ? topW.map(([q, cnt]) => {
+        const pct = Math.round((cnt / n) * 100);
+        return `<div class="res-bar-row"><span>Câu ${q}</span><div class="res-bar-track"><div class="res-bar-fill" style="width:${pct}%;background:linear-gradient(90deg,#f97316,#dc2626);"></div></div><span>${cnt}/${n} (${pct}%)</span></div>`;
+      }).join("")
+    : "<p style='color:#16a34a;font-weight:700;'>🎉 Không có câu sai nào được ghi nhận.</p>";
+
+  const curStudentKey = normStudentKey(document.getElementById("idxName").value.trim(), document.getElementById("idxClass").value);
+  document.getElementById("rTblSub").textContent = `Hiển thị ${n} lượt nộp (xếp từ cao xuống thấp)`;
+  document.getElementById("rTbody").innerHTML = rows.map((r, i) => {
+    const sc = Number(r.diemSo || 0);
+    const cls = sc >= 8 ? "rp-gioi" : (sc >= 6.5 ? "rp-kha" : (sc >= 5 ? "rp-dat" : "rp-yeu"));
+    const subParts = (r.diemP1 !== null && r.diemP1 !== "") ? `${r.diemP1} / ${r.diemP2} / ${r.diemP3}` : "—";
+    const isWarn = String(r.chiTiet || "").includes("Rời màn hình");
+    const mWarn = String(r.chiTiet || "").match(/⚠️[^|]+/);
+    const cheatBadge = isWarn
+      ? `<span class="res-pill rp-yeu">${mWarn ? mWarn[0].trim() : "⚠️ Rời màn hình"}</span>`
+      : `<span class="res-pill rp-gioi">✅ Nghiêm túc</span>`;
+    const isMe = curStudentKey && normStudentKey(r.hoTen, r.lop) === curStudentKey;
+    return `<tr class="${isMe ? "row-me" : ""}">
+      <td><b>${i + 1}</b></td>
+      <td><b>${r.hoTen}</b>${isMe ? ' <span class="res-pill rp-kha">Em</span>' : ""}</td>
+      <td>${r.lop}</td>
+      <td>${r.tenBai}</td>
+      <td><span class="res-pill ${cls}">${sc.toFixed(2).replace(".", ",")}</span></td>
+      <td style="font-size:12.5px;">${subParts}</td>
+      <td>${cheatBadge}</td>
+      <td style="font-size:12.2px;color:#b91c1c;max-width:220px;">${r.cauSai || "—"}</td>
+      <td style="white-space:nowrap;">${cleanDurationStr(r.thoiGian)}</td>
+      <td style="font-size:12px;color:var(--muted);white-space:nowrap;">${r.ngayGio}</td>
+    </tr>`;
+  }).join("");
+}
+
+function toggleResAuto() {
+  const btn = document.getElementById("resBtnAuto");
+  if (resAutoTimer) {
+    clearInterval(resAutoTimer); resAutoTimer = null;
+    btn.textContent = "⏱️ Tự cập nhật 15s: Tắt";
+  } else {
+    fetchSheetResults(true);
+    resAutoTimer = setInterval(() => fetchSheetResults(false), 15000);
+    btn.textContent = "🟢 Tự cập nhật 15s: Đang chạy";
+  }
+}
+
+function exportResultsCSV() {
+  const rows = getFilteredResRows();
+  if (!rows.length) return;
+  const header = ["HoTen","Lop","TenDe","TongDiem","DiemP1","DiemP2","DiemP3","CauSai","ThoiGian","NopLuc"];
+  const csv = [header.join(",")].concat(rows.map(r => [
+    r.hoTen, r.lop, r.tenBai, r.diemSo, r.diemP1 ?? "", r.diemP2 ?? "", r.diemP3 ?? "", r.cauSai, cleanDurationStr(r.thoiGian), r.ngayGio
+  ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))).join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Ket_Qua_Phan_Tich_Hoa_Hoc_Thay_Thang.csv";
+  a.click();
 }
 function renderList() {
   const kw = (document.getElementById("searchBox").value || "").trim().toLowerCase();
@@ -453,6 +749,7 @@ function renderList() {
 loadStudentBar();
 renderList();
 flushPendingSyncIndex();
+fetchSheetResults(false);
 </script>
 </body>
 </html>

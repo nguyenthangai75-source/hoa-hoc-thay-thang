@@ -201,6 +201,14 @@ function getFilteredRows() {
   });
 }
 
+function cleanDurationStr(val) {
+  const s = String(val || "").trim();
+  if (!s) return "—";
+  const m = s.match(/(\d{2}):(\d{2}):\d{2}\s+GMT/);
+  if (m) return `${m[1]}:${m[2]}`;
+  return s;
+}
+
 function renderDashboard() {
   const rows = getFilteredRows().slice().sort((a, b) => b.diemSo - a.diemSo);
   const n = rows.length;
@@ -273,7 +281,7 @@ function renderDashboard() {
       <td style="font-size:13px;">${subParts}</td>
       <td>${cheatBadge}</td>
       <td style="font-size:12.5px; color:#b91c1c;">${r.cauSai || "—"}</td>
-      <td>${r.thoiGian}</td>
+      <td>${cleanDurationStr(r.thoiGian)}</td>
       <td style="font-size:12.5px; color:var(--muted);">${r.ngayGio}</td>
     </tr>`;
   }).join("");
