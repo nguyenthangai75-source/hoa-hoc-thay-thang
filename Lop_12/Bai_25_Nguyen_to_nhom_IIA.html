@@ -613,6 +613,7 @@
         <div class="hud-chips">
           <span class="chip" id="examTitleChip">Bài 25. Nguyên tố nhóm IIA</span>
           <span class="chip" id="examDoneChip">Đã làm: 0 / 28</span>
+          <span class="chip" id="examCheatChip" style="background:#fef3c7;border-color:#fcd34d;color:#92400e;">🛡️ Rời màn hình: 0</span>
         </div>
         <div class="hud-chips">
           <span class="chip chip-timer" id="examTimerChip">⏱️ 50:00</span>
@@ -620,6 +621,7 @@
         </div>
       </div>
 
+      <div id="cheatAlertBanner" style="display:none;background:#fef2f2;border:1.5px solid #f87171;border-left:5px solid #dc2626;color:#991b1b;padding:11px 15px;border-radius:12px;font-size:13.8px;font-weight:700;margin-bottom:12px;"></div>
       <div id="examResultSummary" style="display:none;"></div>
 
       <div class="exam-layout">
@@ -1811,9 +1813,43 @@ function showGameResult() {
    ============================================================================ */
 let eState = null;
 
+function recordB25Leave(reason) {
+  if (!eState || eState.submitted) return;
+  const now = Date.now();
+  if (now - (eState.lastLeaveTs || 0) < 1500) return;
+  eState.lastLeaveTs = now; eState.leaveStart = now;
+  eState.leaveCount = (eState.leaveCount || 0) + 1;
+  const chip = document.getElementById("examCheatChip");
+  if (chip) { chip.textContent = `⚠️ Rời màn hình: ${eState.leaveCount}`; chip.style.background = "#fee2e2"; chip.style.color = "#dc2626"; }
+  const ban = document.getElementById("cheatAlertBanner");
+  if (ban) { ban.style.display = "block"; ban.textContent = `⚠️ Hệ thống ghi nhận em vừa ${reason} (${eState.leaveCount} lần). Thông tin này sẽ được gửi kèm về bảng điểm Thầy Thắng!`; }
+  playTone("bad");
+}
+function recordB25Return() {
+  if (!eState || eState.submitted || !eState.leaveStart) return;
+  eState.leaveSec = (eState.leaveSec || 0) + Math.max(1, Math.round((Date.now() - eState.leaveStart) / 1000));
+  eState.leaveStart = null;
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) recordB25Leave("chuyển tab hoặc thoát trình duyệt"); else recordB25Return(); });
+window.addEventListener("blur", () => recordB25Leave("rời khỏi cửa sổ làm bài"));
+window.addEventListener("focus", recordB25Return);
+document.addEventListener("contextmenu", (ev) => { if (eState && !eState.submitted) ev.preventDefault(); });
+document.addEventListener("copy", (ev) => { if (eState && !eState.submitted) { ev.preventDefault(); alert("🛡️ Không được phép sao chép nội dung câu hỏi trong lúc đang làm bài!"); } });
+
 function startExam(examIdx) {
+  const stuName = document.getElementById("inpName").value.trim();
+  if (!stuName) { alert("Em vui lòng nhập Họ và tên trước khi làm bài!"); document.getElementById("inpName").focus(); return; }
   playTone("click");
-  const exam = DATA_DE_THI[examIdx];
+  const rawEx = DATA_DE_THI[examIdx];
+  const exam = {
+    ...rawEx,
+    phan1: shuffleArr(rawEx.phan1.map((q, idx) => {
+      const mixed = shuffleArr(q.pa.map((txt, oi) => ({ txt, isAns: oi === q.da })));
+      return { ...q, origNum: idx + 1, pa: mixed.map(o => o.txt), da: mixed.findIndex(o => o.isAns) };
+    })),
+    phan2: shuffleArr(rawEx.phan2.map((q, idx) => ({ ...q, origNum: idx + 1 }))),
+    phan3: shuffleArr(rawEx.phan3.map((q, idx) => ({ ...q, origNum: idx + 1 })))
+  };
   eState = {
     examIdx, exam,
     ans1: {},
@@ -1821,8 +1857,13 @@ function startExam(examIdx) {
     ans3: {},
     submitted: false,
     startTime: Date.now(),
-    remainSec: exam.thoiGianPhut * 60
+    remainSec: exam.thoiGianPhut * 60,
+    leaveCount: 0, leaveSec: 0, leaveStart: null, lastLeaveTs: 0
   };
+  const ban = document.getElementById("cheatAlertBanner"); if (ban) ban.style.display = "none";
+  const cChip = document.getElementById("examCheatChip");
+  if (cChip) { cChip.textContent = "🛡️ Rời màn hình: 0"; cChip.style.background = "#fef3c7"; cChip.style.color = "#92400e"; }
+  document.getElementById("examQuestionsCol").style.userSelect = "none";
   exam.phan2.forEach((_, i) => { eState.ans2[i] = [null, null, null, null]; });
 
   document.getElementById("examTitleChip").textContent = exam.ten;
@@ -1987,6 +2028,8 @@ function submitExam(autoTimeUp) {
   if (!autoTimeUp && !confirm("Em chắc chắn muốn nộp bài và xem điểm chi tiết ngay bây giờ?")) return;
 
   eState.submitted = true;
+  recordB25Return();
+  document.getElementById("examQuestionsCol").style.userSelect = "auto";
   if (examTimer) { clearInterval(examTimer); examTimer = null; }
   const elapsedSec = Math.max(1, Math.round((Date.now() - eState.startTime) / 1000));
   const ex = eState.exam;
@@ -1995,13 +2038,14 @@ function submitExam(autoTimeUp) {
   const p1Max = (ex.phan1.length * p1W).toFixed(2).replace(".", ",");
   const p2Max = (ex.phan2.length * 1.0).toFixed(2).replace(".", ",");
   const p3Max = (ex.phan3.length * p3W).toFixed(2).replace(".", ",");
+  const wrongList = [];
 
   // Chấm Phần I
   let s1 = 0, c1 = 0;
   ex.phan1.forEach((q, i) => {
     const picked = eState.ans1[i];
     const ok = picked === q.da;
-    if (ok) { s1 += p1W; c1 += 1; }
+    if (ok) { s1 += p1W; c1 += 1; } else { wrongList.push(`I.${q.origNum || (i + 1)}`); }
     for (let oi = 0; oi < 4; oi++) {
       const btn = document.getElementById(`p1_${i}_${oi}`);
       btn.disabled = true; btn.classList.remove("selected");
@@ -2017,13 +2061,14 @@ function submitExam(autoTimeUp) {
 
   // Chấm Phần II (Thang Bộ GD&ĐT: 1→0.1, 2→0.25, 3→0.5, 4→1.0)
   const tfScale = [0, 0.1, 0.25, 0.5, 1.0];
+  const subLetters = ["a", "b", "c", "d"];
   let s2 = 0, c2Full = 0;
   ex.phan2.forEach((q, i) => {
     let subOk = 0;
     q.y.forEach((item, yi) => {
       const picked = eState.ans2[i][yi];
       const ok = picked === item.da;
-      if (ok) subOk += 1;
+      if (ok) subOk += 1; else wrongList.push(`II.${q.origNum || (i + 1)}${subLetters[yi]}`);
       document.getElementById(`p2_${i}_${yi}_t`).disabled = true;
       document.getElementById(`p2_${i}_${yi}_f`).disabled = true;
       document.getElementById(`p2row_${i}_${yi}`).classList.add(ok ? "ok" : "bad");
@@ -2044,7 +2089,7 @@ function submitExam(autoTimeUp) {
     const inp = document.getElementById(`p3_${i}`);
     inp.disabled = true;
     const ok = normalizeNum(eState.ans3[i]) === normalizeNum(q.da);
-    if (ok) { s3 += p3W; c3 += 1; }
+    if (ok) { s3 += p3W; c3 += 1; } else { wrongList.push(`III.${q.origNum || (i + 1)}`); }
     inp.classList.add(ok ? "ok" : "bad");
     document.getElementById(`p3AnsHint_${i}`).innerHTML = ok
       ? `<span style="color:var(--green)">✅ Đáp số đúng: ${q.da}</span>`
@@ -2113,14 +2158,21 @@ function submitExam(autoTimeUp) {
       localStorage.setItem(STORAGE_COMPLETED_KEY, JSON.stringify(map));
     }
   } catch (e) {}
+  const antiCheatNote = eState.leaveCount > 0
+    ? `⚠️ Rời màn hình ${eState.leaveCount} lần (${eState.leaveSec || 0}s)`
+    : "✅ Nghiêm túc (0 lần rời màn hình)";
   const payload = {
     hoTen: stu.name,
     lop: stu.cls,
     cheDo: "Luyện đề 3 phần",
     tenBai: ex.ten,
     diemSo: totalScore,
+    diemP1: Number(s1.toFixed(2)),
+    diemP2: Number(s2.toFixed(2)),
+    diemP3: Number(s3.toFixed(2)),
     diemHienThi: `${totalScore.toFixed(2).replace(".", ",")}/10 điểm`,
-    chiTiet: `PI: ${s1.toFixed(2)} (${c1}/${ex.phan1.length}) | PII: ${s2.toFixed(2)} | PIII: ${s3.toFixed(2)} (${c3}/${ex.phan3.length})`,
+    chiTiet: `PI: ${s1.toFixed(2)} (${c1}/${ex.phan1.length}) | PII: ${s2.toFixed(2)} | PIII: ${s3.toFixed(2)} (${c3}/${ex.phan3.length}) | ${antiCheatNote}`,
+    cauSai: wrongList.join(", "),
     thoiGian: formatSec(elapsedSec),
     ngayGio: new Date().toLocaleString("vi-VN")
   };
