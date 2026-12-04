@@ -1841,14 +1841,12 @@ function startExam(examIdx) {
   if (!stuName) { alert("Em vui lòng nhập Họ và tên trước khi làm bài!"); document.getElementById("inpName").focus(); return; }
   playTone("click");
   const rawEx = DATA_DE_THI[examIdx];
+  // Giữ nguyên 100% thứ tự câu & đáp án A/B/C/D khớp bản đề giấy (HS)
   const exam = {
     ...rawEx,
-    phan1: shuffleArr(rawEx.phan1.map((q, idx) => {
-      const mixed = shuffleArr(q.pa.map((txt, oi) => ({ txt, isAns: oi === q.da })));
-      return { ...q, origNum: idx + 1, pa: mixed.map(o => o.txt), da: mixed.findIndex(o => o.isAns) };
-    })),
-    phan2: shuffleArr(rawEx.phan2.map((q, idx) => ({ ...q, origNum: idx + 1 }))),
-    phan3: shuffleArr(rawEx.phan3.map((q, idx) => ({ ...q, origNum: idx + 1 })))
+    phan1: rawEx.phan1.map((q, idx) => ({ ...q, origNum: idx + 1 })),
+    phan2: rawEx.phan2.map((q, idx) => ({ ...q, origNum: idx + 1 })),
+    phan3: rawEx.phan3.map((q, idx) => ({ ...q, origNum: idx + 1 }))
   };
   eState = {
     examIdx, exam,
