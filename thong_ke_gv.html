@@ -55,7 +55,7 @@
     box-shadow: 0 4px 16px rgba(15,23,42,0.04);
   }
   .panel h3 { font-size: 16.5px; margin-bottom: 14px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
-  .bar-row { display: grid; grid-template-columns: 110px 1fr 64px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13.5px; font-weight: 600; }
+  .bar-row { display: grid; grid-template-columns: 152px 1fr 78px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13.5px; font-weight: 600; }
   .bar-row.clickable { cursor: pointer; padding: 6px 8px; margin: 0 -8px 6px; border-radius: 10px; transition: background .16s ease, transform .12s ease; }
   .bar-row.clickable:hover { background: #fff7ed; transform: translateX(2px); }
   .bar-row.clickable .q-link-lbl { color: #c2410c; text-decoration: underline dotted; }
@@ -289,7 +289,8 @@ function renderDashboard() {
   document.getElementById("wrongChart").innerHTML = topWrong.length
     ? topWrong.map((it, idx) => {
         const pct = Math.round((it.cnt / n) * 100);
-        return `<div class="bar-row clickable" title="Bấm để xem đề & lời giải Câu ${it.q}" onclick="openGvTopWrong(${idx})"><span class="q-link-lbl">🔍 Câu ${it.q}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,#f97316,#dc2626);"></div></div><span>${it.cnt}/${n} (${pct}%)</span></div>`;
+        const qLbl = formatWrongQLabelGv(it.q);
+        return `<div class="bar-row clickable" title="Bấm để xem đề & lời giải ${qLbl}" onclick="openGvTopWrong(${idx})"><span class="q-link-lbl">🔍 ${qLbl}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,#f97316,#dc2626);"></div></div><span>${it.cnt}/${n} (${pct}%)</span></div>`;
       }).join("")
     : "<p style='color:var(--green);font-weight:700;'>🎉 Tuyệt vời! Không có câu sai nào được ghi nhận.</p>";
 
@@ -324,6 +325,11 @@ function renderDashboard() {
   }).join("");
 }
 
+function formatWrongQLabelGv(code) {
+  const m = String(code || "").trim().match(/^(I{1,3})\.(\d+)([a-d])?$/i);
+  if (!m) return `Câu ${code}`;
+  return `Phần ${m[1].toUpperCase()}. Câu ${m[2]}${m[3] ? m[3].toLowerCase() : ""}`;
+}
 let GV_MANIFEST = null;
 const GV_EXAM_CACHE = {};
 function normSimpleGv(s) {
