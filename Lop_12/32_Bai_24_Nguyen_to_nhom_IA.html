@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ĐỀ ÔN TẬP: BÀI 24. NGUYÊN TỐ NHÓM IA | Hóa học Thầy Thắng</title>
+<style>
+  :root {
+    --bg-1: #eef6ff; --bg-2: #f4fbf8; --bg-3: #fff8ee; --card: #ffffff;
+    --navy: #0f294a; --primary: #1d4ed8; --primary-light: #dbeafe;
+    --teal: #0e7490; --teal-light: #cffafe; --orange: #f97316; --orange-light: #ffedd5;
+    --purple: #7c3aed; --purple-light: #ede9fe; --green: #16a34a; --green-bg: #dcfce7;
+    --red: #dc2626; --red-bg: #fee2e2; --amber: #d97706; --amber-bg: #fef3c7;
+    --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+    --shadow: 0 12px 32px rgba(15, 41, 74, 0.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    min-height: 100vh; padding: 14px; line-height: 1.58; overflow-x: hidden;
+  }
+  .app-shell {
+    position: relative; z-index: 1; max-width: 1000px; margin: 0 auto;
+    background: var(--card); border-radius: 24px; box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,0.85); overflow: hidden;
+  }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 20px; background: linear-gradient(90deg, #0f294a 0%, #1e3a8a 60%, #0e7490 100%); color: #fff;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.16);
+    display: grid; place-items: center; font-size: 21px; border: 1px solid rgba(255,255,255,0.28);
+  }
+  .brand-title { font-size: 15.5px; font-weight: 800; }
+  .brand-sub { font-size: 12px; opacity: 0.9; }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill-btn {
+    border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14);
+    color: #fff; padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill-btn:hover { background: rgba(255,255,255,0.26); }
+  .content { padding: 20px; }
+  .student-bar {
+    display: grid; grid-template-columns: 1.4fr 0.8fr auto; gap: 10px; align-items: end;
+    background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 16px;
+  }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; font-family: inherit; background: #fff;
+  }
+  .sheet-status { font-size: 12px; padding: 8px 12px; border-radius: 10px; font-weight: 600; white-space: nowrap; }
+  .sheet-on { background: var(--green-bg); color: #166534; }
+  .sheet-off { background: var(--amber-bg); color: #92400e; }
+  .lesson-banner {
+    background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%); border: 1.5px solid #bae6fd;
+    border-left: 5px solid var(--teal); border-radius: 16px; padding: 14px 18px; margin-bottom: 16px;
+  }
+  .lesson-banner .eyebrow { font-size: 11.5px; font-weight: 800; color: #c67d28; text-transform: uppercase; }
+  .lesson-banner h2 { font-size: 19px; color: var(--navy); margin: 3px 0 5px; }
+  .lesson-banner p { font-size: 13.5px; color: #334155; }
+  .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .mode-tab {
+    border: 2px solid var(--border); background: #fff; border-radius: 18px; padding: 15px; text-align: left;
+    cursor: pointer; display: flex; align-items: center; gap: 14px; transition: all .2s ease;
+  }
+  .mode-tab.active-game { border-color: var(--orange); background: linear-gradient(135deg, #fff7ed 0%, #fff 100%); }
+  .mode-tab.active-exam { border-color: var(--primary); background: linear-gradient(135deg, #eff6ff 0%, #fff 100%); }
+  .mode-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; flex-shrink: 0; }
+  .mode-tab h3 { font-size: 15.5px; color: var(--navy); margin-bottom: 3px; }
+  .mode-tab p { font-size: 13px; color: var(--muted); }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .item-card {
+    border: 1.5px solid var(--border); border-radius: 18px; padding: 18px; background: #fff;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+  .tag-blue { background: var(--primary-light); color: var(--primary); }
+  .tag-teal { background: var(--teal-light); color: #0e7490; }
+  .tag-orange { background: var(--orange-light); color: #c2410c; }
+  .tag-purple { background: var(--purple-light); color: var(--purple); }
+  .item-card h4 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+  .item-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+  .btn {
+    border: none; border-radius: 13px; padding: 11px 18px; font-size: 14.5px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit;
+  }
+  .btn-orange { background: var(--orange); color: #fff; box-shadow: 0 4px 0 #c2410c; }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 0 #1e40af; }
+  .btn-teal { background: var(--teal); color: #fff; box-shadow: 0 4px 0 #155e75; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+  .history-box { margin-top: 18px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 16px; padding: 14px 16px; }
+  .history-box h4 { font-size: 14px; color: var(--navy); margin-bottom: 8px; }
+  .history-list { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .history-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; background: #fff; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); }
+  sub, sup { font-size: 0.74em; line-height: 0; }
+  .rxn-arrow { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 5px; line-height: 1; }
+  .rxn-cond { font-size: 0.72em; color: var(--primary); font-weight: 700; margin-bottom: -2px; }
+  .const-strip {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #64748b;
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 13.5px; color: #334155; font-style: italic;
+  }
+  .data-table-wrap { overflow-x: auto; margin: 10px 0; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13.8px; border: 1.5px solid #1b365d; background: #fff; }
+  .data-table th { background: #ebf1f8; color: #1b365d; font-weight: 700; padding: 8px 10px; border: 1px solid #d0d7de; text-align: center; }
+  .data-table td { padding: 7px 10px; border: 1px solid #d0d7de; text-align: center; }
+  .data-table td:first-child, .data-table th:first-child { text-align: left; font-weight: 600; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .hud {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 12px 16px; margin-bottom: 14px;
+  }
+  .hud-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip { background: #fff; border: 1.5px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; font-weight: 700; color: var(--navy); }
+  .chip-timer { background: #eff6ff; border-color: #93c5fd; color: var(--primary); }
+  .chip-timer.danger { background: var(--red-bg); border-color: #fca5a5; color: var(--red); }
+  .progress-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--orange), #f59e0b, var(--teal)); transition: width .35s ease; }
+  .q-card { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+  .q-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .q-text { font-size: 15.5px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .options-grid.single-col { grid-template-columns: 1fr; }
+  .opt-btn {
+    border: 2px solid var(--border); background: #fff; border-radius: 13px; padding: 11px 13px; text-align: left;
+    cursor: pointer; font-size: 14.5px; display: flex; align-items: flex-start; gap: 10px; font-family: inherit; color: var(--text);
+  }
+  .opt-letter { width: 27px; height: 27px; border-radius: 8px; background: #eff6ff; color: var(--primary); font-weight: 800; display: grid; place-items: center; flex-shrink: 0; font-size: 13px; }
+  .opt-btn.selected { border-color: var(--primary); background: #eff6ff; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-bg); color: #14532d; }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); color: #7f1d1d; }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+  .feedback-box { display: none; margin-top: 12px; padding: 13px 15px; border-radius: 13px; font-size: 14px; border-left: 5px solid var(--teal); background: #f0fdfa; }
+  .feedback-box.show { display: block; }
+  .feedback-box.is-wrong { border-left-color: var(--red); background: #fef2f2; }
+  .feedback-box.is-right { border-left-color: var(--green); background: #f0fdf4; }
+  .exam-layout { display: grid; grid-template-columns: 1fr 234px; gap: 16px; align-items: start; }
+  .exam-sidebar { position: sticky; top: 14px; background: #f8fafc; border: 1.5px solid var(--border); border-radius: 18px; padding: 14px; }
+  .nav-group-title { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 8px 0 5px; text-transform: uppercase; }
+  .nav-dots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .nav-dot { height: 30px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--navy); }
+  .nav-dot.done { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .nav-dot.ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .nav-dot.partial { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .nav-dot.bad { background: var(--red); border-color: var(--red); color: #fff; }
+  .part-banner { background: linear-gradient(90deg, #eff6ff, #f0fdfa); border-left: 5px solid var(--teal); padding: 11px 14px; border-radius: 12px; margin: 16px 0 12px; }
+  .part-banner:first-child { margin-top: 0; }
+  .part-banner h3 { font-size: 15px; color: var(--navy); }
+  .part-banner p { font-size: 12.5px; color: var(--muted); }
+  .tf-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .tf-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 12px; background: #fcfcfd; }
+  .tf-row.ok { border-color: var(--green); background: #f0fdf4; }
+  .tf-row.bad { border-color: var(--red); background: #fef2f2; }
+  .tf-btns { display: flex; gap: 6px; }
+  .tf-btn { padding: 6px 13px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .tf-btn.picked-t { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .tf-btn.picked-f { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .short-input-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+  .short-input { width: 190px; padding: 10px 14px; border-radius: 12px; border: 2px solid #cbd5e1; font-size: 16px; font-weight: 700; color: var(--navy); font-family: inherit; }
+  .short-input.ok { border-color: var(--green); background: var(--green-bg); }
+  .short-input.bad { border-color: var(--red); background: var(--red-bg); }
+  .result-hero { text-align: center; padding: 22px 16px; border-radius: 20px; background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 55%, #fff7ed 100%); border: 2px solid #dbeafe; margin-bottom: 16px; }
+  .trophy { font-size: 52px; margin-bottom: 6px; }
+  .rank-pill { display: inline-block; padding: 6px 16px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 800; font-size: 14px; margin: 8px 0 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; max-width: 700px; margin: 0 auto 14px; }
+  .stat-box { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 11px; }
+  .stat-val { font-size: 20px; font-weight: 800; color: var(--primary); }
+  .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .handbook { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+  .handbook h3 { color: #92400e; font-size: 16px; margin-bottom: 8px; }
+  .handbook ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .sync-banner { padding: 10px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 600; margin: 10px auto 0; max-width: 580px; }
+  .sync-ok { background: var(--green-bg); color: #166534; }
+  .sync-wait { background: var(--primary-light); color: #1e40af; }
+  .sync-local { background: var(--amber-bg); color: #92400e; }
+  .app-footer { text-align: center; padding: 12px 18px; font-size: 12px; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--border); }
+  @media (max-width: 820px) {
+    .student-bar, .mode-tabs, .options-grid, .exam-layout { grid-template-columns: 1fr; }
+    .exam-sidebar { position: static; order: -1; }
+    .content { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">⚗️</div>
+      <div>
+        <div class="brand-title">HÓA HỌC THẦY THẮNG • Trường THPT số 1 Bảo Thắng</div>
+        <div class="brand-sub">Hóa học 12 (GDPT 2018) • ĐỀ ÔN TẬP: BÀI 24. NGUYÊN TỐ NHÓM IA</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="pill-btn" href="../index.html">📚 Danh mục bài</a>
+      <button class="pill-btn" id="btnSound" onclick="toggleSound()">🔊 Âm thanh: Bật</button>
+      <button class="pill-btn" id="btnHome" onclick="goHome()" style="display:none;">🏠 Trang chủ bài</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <section id="screenHome" class="screen active">
+      <div class="student-bar">
+        <div class="field">
+          <label for="inpName">👤 Họ và tên học sinh (để ghi nhận điểm)</label>
+          <input id="inpName" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" oninput="saveStudentInfo()">
+        </div>
+        <div class="field">
+          <label for="inpClass">🏫 Lớp</label>
+          <select id="inpClass" onchange="saveStudentInfo()">
+            <option value="12A1" selected>12A1</option>
+            <option value="12A2">12A2</option>
+            <option value="12A3">12A3</option>
+            <option value="12A4">12A4</option>
+            <option value="12A5">12A5</option>
+            <option value="12A6">12A6</option>
+            <option value="12A7">12A7</option>
+            <option value="12A8">12A8</option>
+            <option value="Khác">Lớp khác</option>
+          </select>
+        </div>
+        <div id="sheetBadge" class="sheet-status sheet-off">🟡 Tự luyện</div>
+      </div>
+
+      <div class="lesson-banner">
+        <div class="eyebrow">CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 7: NGUYÊN TỐ NHÓM IA VÀ NHÓM IIA</div>
+        <h2>ĐỀ ÔN TẬP: BÀI 24. NGUYÊN TỐ NHÓM IA</h2>
+        <p><b>Mục tiêu:</b> Củng cố kiến thức trọng tâm Bài 24 – Nguyên tố nhóm IA (đặc điểm cấu tạo nguyên tử, trạng thái tự nhiên, xu hướng biến đổi tính chất vật lí – hóa học, phương pháp bảo quản đơn chất cùng tính chất, ứng dụng và quy trình sản xuất các hợp chất quan trọng); rèn luyện năng lực phân tích bảng số liệu, sơ đồ công nghiệp và tính toán hóa học thực tiễn. Cho biết nguyên tử khối (amu): H = 1; C = 12; O = 16; Na = 23; Cl = 35,5; Ca = 40. Ở điều kiện chuẩn (25 °C, 1 bar), 1 mol chất khí chiếm thể tích 24,79 lít. Cho biết nguyên tử khối (amu): H = 1; C = 12; O = 16; Na = 23; Cl = 35,5; Ca = 40. Ở điều kiện chuẩn (25 °C, 1 bar), 1 mol chất khí chiếm thể tích 24,79 lít.</p>
+      </div>
+
+      <div class="mode-tabs">
+        <button class="mode-tab active-exam" id="tabExam" onclick="switchHomeTab('exam')">
+          <div class="mode-icon" style="background:#dbeafe;">📝</div>
+          <div>
+            <h3>Chế độ 2: Luyện đề chuẩn 3 phần</h3>
+            <p>18 câu Phần I + 4 câu Đúng/Sai + 6 câu Trả lời ngắn • 50 phút • Thang 10,0đ.</p>
+          </div>
+        </button>
+        <button class="mode-tab" id="tabGame" onclick="switchHomeTab('game')">
+          <div class="mode-icon" style="background:#ffedd5;">🎮</div>
+          <div>
+            <h3>Chế độ 1: Khởi động &amp; Cẩm nang</h3>
+            <p>8 câu trắc nghiệm nhanh, chuỗi Streak &amp; Cẩm nang ghi nhớ.</p>
+          </div>
+        </button>
+      </div>
+
+      <div id="listExam" class="cards-grid"></div>
+      <div id="listGame" class="cards-grid" style="display:none;"></div>
+
+      <div class="history-box" id="historyBox" style="display:none;">
+        <h4>📊 Lịch sử làm bài gần đây trên thiết bị này</h4>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <section id="screenGame" class="screen">
+      <div class="hud">
+        <div class="hud-chips">
+          <span class="chip" id="gameLessonTitle">ĐỀ ÔN TẬP: BÀI 24. NGUYÊN TỐ NHÓM IA</span>
+          <span class="chip" id="gameProgressTxt">Câu 1</span>
+        </div>
+        <div class="hud-chips">
+          <span class="chip" id="gameScoreTxt">⭐ 0 điểm</span>
+          <span class="chip" id="gameStreakTxt">🔥 Chuỗi: 0</span>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="gameProgressFill"></div></div>
+      <div class="q-card" id="gameQuestionArea"></div>
+      <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="goHome()">⬅️ Quay lại</button>
+        <button class="btn btn-orange" id="btnGameNext" onclick="nextGameQuestion()" disabled>Tiếp theo ➡️</button>
+      </div>
+    </section>
+
+    <section id="screenGameResult" class="screen">
+      <div class="result-hero">
+        <div class="trophy" id="gameTrophy">🏆</div>
+        <h2 id="gameResultTitle" style="color:var(--navy); font-size:21px;">Hoàn thành!</h2>
+        <div class="rank-pill" id="gameRankBadge">Danh hiệu</div>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-val" id="resGameScore">0</div><div class="stat-lbl">Tổng điểm</div></div>
+          <div class="stat-box"><div class="stat-val" id="resGameCorrect">0</div><div class="stat-lbl">Số câu đúng</div></div>
+          <div class="stat-box"><div class="stat-val" id="resGameStreak">0</div><div class="stat-lbl">Chuỗi dài nhất</div></div>
+          <div class="stat-box"><div class="stat-val" id="resGameTime">00:00</div><div class="stat-lbl">Thời gian</div></div>
+        </div>
+        <div id="gameSyncStatus" class="sync-banner sync-local"></div>
+      </div>
+      <div class="handbook" id="gameHandbook"></div>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-orange" onclick="replayGame()">🔄 Chơi lại</button>
+        <button class="btn btn-primary" onclick="startExam(0)">📝 Chuyển sang Luyện đề</button>
+        <button class="btn btn-outline" onclick="goHome()">🏠 Trang chủ bài</button>
+      </div>
+    </section>
+
+    <section id="screenExam" class="screen">
+      <div class="hud">
+        <div class="hud-chips">
+          <span class="chip" id="examTitleChip">ĐỀ ÔN TẬP: BÀI 24. NGUYÊN TỐ NHÓM IA</span>
+          <span class="chip" id="examDoneChip">Đã làm: 0 / 28</span>
+        </div>
+        <div class="hud-chips">
+          <span class="chip chip-timer" id="examTimerChip">⏱️ 50:00</span>
+          <button class="btn btn-teal" id="btnSubmitExam" onclick="submitExam(false)" style="padding:8px 15px; font-size:13.5px;">📤 Nộp bài &amp; Chấm điểm</button>
+        </div>
+      </div>
+      <div id="examResultSummary" style="display:none;"></div>
+      <div class="exam-layout">
+        <div id="examQuestionsCol"></div>
+        <aside class="exam-sidebar">
+          <h4>🧭 Bảng chuyển câu nhanh</h4>
+          <div class="nav-group-title">Phần I – Trắc nghiệm (18)</div>
+          <div class="nav-dots" id="navPart1"></div>
+          <div class="nav-group-title">Phần II – Đúng / Sai (4)</div>
+          <div class="nav-dots" id="navPart2"></div>
+          <div class="nav-group-title">Phần III – Trả lời ngắn (6)</div>
+          <div class="nav-dots" id="navPart3"></div>
+          <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-teal" id="btnSubmitExamSide" onclick="submitExam(false)">📤 Nộp bài</button>
+            <button class="btn btn-outline" onclick="goHome()">🏠 Thoát</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">HÓA HỌC THẦY THẮNG • Trường THPT số 1 Bảo Thắng • Tài liệu dạy thêm &amp; Ôn tập chuẩn Chương trình GDPT 2018</footer>
+</div>
+
+<script>
+const GOOGLE_SHEET_WEBAPP_URL = "";
+const DATA_BAI_HOC = [{"id": "game_32_Bai_24_Nguyen_to_nhom_IA", "chuong": "CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 7: NGUYÊN TỐ NHÓM IA VÀ NHÓM IIA", "ten": "ĐỀ ÔN TẬP: BÀI 24. NGUYÊN TỐ NHÓM IA (Khởi động nhanh)", "moTa": "8 câu trắc nghiệm nhanh có âm thanh phản hồi, chuỗi Streak và Cẩm nang ghi nhớ cuối bài.", "thoiLuong": "5 – 8 phút", "cauHoi": [{"loai": "mcq", "mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Ở trạng thái cơ bản, cấu hình electron lớp ngoài cùng chung của nguyên tử các nguyên tố kim loại nhóm IA (từ chu kì 2 đến chu kì 7) có dạng nào sau đây?", "phuongAn": ["ns<sup>2</sup>.", "ns<sup>1</sup>.", "ns<sup>2</sup>np<sup>1</sup>.", "ns<sup>2</sup>np<sup>2</sup>."], "dapAn": 1, "giaiThich": "Các nguyên tố kim loại nhóm IA (kim loại kiềm, đứng đầu mỗi chu kì từ chu kì 2 đến chu kì 7) thuộc khối nguyên tố s, có 1 electron hóa trị ở phân lớp ngoài cùng. Do đó cấu hình electron lớp ngoài cùng chung ở trạng thái cơ bản có dạng ns<sup>1</sup> (với n ≥ 2)."}, {"loai": "mcq", "mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Ở điều kiện thường, đơn chất các kim loại nhóm IA (từ Li đến Cs) đều kết tinh theo kiểu mạng tinh thể nào sau đây?", "phuongAn": ["Lập phương tâm mặt.", "Lục phương.", "Lập phương tâm khối.", "Lập phương đơn giản."], "dapAn": 2, "giaiThich": "Ở điều kiện thường, tất cả các đơn chất kim loại nhóm IA (từ Li đến Cs) đều kết tinh theo kiểu mạng tinh thể lập phương tâm khối (độ đặc khít khoảng 68%)."}, {"loai": "mcq", "mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Nhận định nào sau đây đúng về trạng thái tồn tại trong tự nhiên của các nguyên tố kim loại nhóm IA?", "phuongAn": ["Trong vỏ Trái Đất, lithium là nguyên tố kim loại kiềm phổ biến hơn sodium và potassium.", "Quặng sylvinite trong tự nhiên có thành phần chính là sodium carbonate.", "Các kim loại nhóm IA có thể được khai thác trực tiếp từ các mỏ quặng đơn chất.", "Trong tự nhiên, các nguyên tố kim loại nhóm IA chỉ tồn tại ở dạng hợp chất."], "dapAn": 3, "giaiThich": "Do các kim loại nhóm IA có tính khử rất mạnh nên dễ phản ứng với oxygen, nước và các tác nhân trong môi trường; vì vậy trong tự nhiên chúng chỉ tồn tại ở dạng hợp chất (chủ yếu là dạng muối). A sai (sodium và potassium là hai nguyên tố phổ biến nhất nhóm IA trong vỏ Trái Đất và nước biển, phổ biến hơn nhiều so với lithium); B sai (quặng sylvinite có thành phần chính là NaCl·KCl); C sai (không tồn tại ở dạng đơn chất tự do)."}, {"loai": "mcq", "mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Nước muối sinh lí nồng độ 0,9% được sử dụng rộng rãi trong y học để súc miệng, rửa vết thương và làm dịch truyền bổ sung chất điện giải cho cơ thể. Chất tan có trong dung dịch nước muối sinh lí là chất nào sau đây?", "phuongAn": ["NaCl.", "NaHCO<sub>3</sub>.", "Na<sub>2</sub>CO<sub>3</sub>.", "Na<sub>2</sub>SO<sub>4</sub>."], "dapAn": 0, "giaiThich": "Nước muối sinh lí là dung dịch sodium chloride (NaCl) nồng độ 0,9% (đẳng trương với dịch tế bào cơ thể người), được ứng dụng phổ biến trong y học."}, {"loai": "mcq", "mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.2]: Ở nhiệt độ thường, đa số các muối của kim loại nhóm IA (như muối chloride, nitrate, sulfate của sodium và potassium) có đặc điểm tính tan và khả năng điện li trong nước như thế nào?", "phuongAn": ["Ít tan trong nước và tạo thành dung dịch chất điện li mạnh.", "Dễ tan trong nước và tạo thành dung dịch chất điện li yếu.", "Dễ tan trong nước và tạo thành dung dịch chất điện li mạnh.", "Ít tan trong nước và tạo thành dung dịch chất điện li yếu."], "dapAn": 2, "giaiThich": "Các hợp chất của kim loại kiềm (muối chloride, nitrate, sulfate, hydroxide...) thường dễ tan trong nước và phân li hoàn toàn thành ion, tạo thành dung dịch chất điện li mạnh."}, {"loai": "mcq", "mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Trong tự nhiên, khoáng vật halite là một trong những nguồn nguyên liệu quan trọng của công nghiệp hóa chất. Tên gọi theo danh pháp IUPAC của thành phần chính trong khoáng vật halite là gì?", "phuongAn": ["Sodium chloride.", "Potassium chloride.", "Sodium carbonate.", "Sodium hydroxide."], "dapAn": 0, "giaiThich": "Khoáng vật halite (quặng muối mỏ) có thành phần chính là NaCl, tên gọi theo danh pháp IUPAC là sodium chloride."}, {"loai": "mcq", "mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Ứng dụng phổ biến nào sau đây trong thực tiễn gắn liền với hợp chất sodium hydrogencarbonate (NaHCO<sub>3</sub>)?", "phuongAn": ["Làm nguyên liệu chính để sản xuất thủy tinh, giấy và chất tẩy rửa.", "Dùng để sản xuất tơ nhân tạo, xà phòng và tinh chế quặng bauxite.", "Làm nguyên liệu chính sản xuất phân đạm hóa học và thuốc nổ đen.", "Làm bột nở giúp tăng độ xốp cho bánh khi nướng trong chế biến thực phẩm."], "dapAn": 3, "giaiThich": "NaHCO<sub>3</sub> (baking soda) kém bền nhiệt, khi nướng bánh bị phân hủy tạo khí CO<sub>2</sub> và hơi H<sub>2</sub>O giúp bánh nở xốp. A là ứng dụng của Na<sub>2</sub>CO<sub>3</sub>; B là ứng dụng của NaOH; C là ứng dụng của muối nitrate (như KNO<sub>3</sub>)."}, {"loai": "mcq", "mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.2]: Khi hơ nóng các mẩu nhỏ kim loại lithium, sodium và potassium trên muôi sắt đến nóng chảy rồi đưa nhanh vào bình chứa khí chlorine (Cl<sub>2</sub>) hoặc bình chứa khí oxygen (O<sub>2</sub>), hiện tượng xảy ra có đặc điểm nào sau đây?", "phuongAn": ["Các kim loại đều bốc cháy với mức độ giảm dần từ Li đến K trong cả hai bình khí.", "Các kim loại đều bốc cháy với mức độ tăng dần từ Li đến K trong cả hai bình khí.", "Các kim loại bốc cháy với mức độ tăng dần từ Li đến K trong khí Cl<sub>2</sub> nhưng giảm dần trong khí O<sub>2</sub>.", "Các kim loại bốc cháy với mức độ giảm dần từ Li đến K trong khí Cl<sub>2</sub> nhưng tăng dần trong khí O<sub>2</sub>."], "dapAn": 1, "giaiThich": "Theo SGK Hóa học 12 – Kết nối tri thức (Bài 24), khi đưa các kim loại kiềm nóng chảy vào bình chứa khí Cl<sub>2</sub> hoặc bình chứa khí O<sub>2</sub>, các kim loại đều bốc cháy với mức độ tăng dần từ Li, Na đến K do tính khử tăng dần."}], "camNang": ["<b>Mục tiêu trọng tâm:</b> Củng cố kiến thức trọng tâm Bài 24 – Nguyên tố nhóm IA (đặc điểm cấu tạo nguyên tử, trạng thái tự nhiên, xu hướng biến đổi tính chất vật lí – hóa học, phương pháp bảo quản đơn chất cùng tính chất, ứng dụng và quy trình sản xuất các hợp chất quan trọng); rèn luyện năng lực phân tích bảng số liệu, sơ đồ công nghiệp và tính toán hóa học thực tiễn. Cho biết nguyên tử khối (amu): H = 1; C = 12; O = 16; Na = 23; Cl = 35,5; Ca = 40. Ở điều kiện chuẩn (25 °C, 1 bar), 1 mol chất khí chiếm thể tích 24,79 lít. Cho biết nguyên tử khối (amu): H = 1; C = 12; O = 16; Na = 23; Cl = 35,5; Ca = 40. Ở điều kiện chuẩn (25 °C, 1 bar), 1 mol chất khí chiếm thể tích 24,79 lít.", "Các nguyên tố kim loại nhóm IA (kim loại kiềm, đứng đầu mỗi chu kì từ chu kì 2 đến chu kì 7) thuộc khối nguyên tố s, có 1 electron hóa trị ở phân lớp ngoài cùng. Do đó cấu hình electron lớp ngoài cùng chung ở trạng thái cơ bản có dạng ns<sup>1</sup> (với n ≥ 2).", "Ở điều kiện thường, tất cả các đơn chất kim loại nhóm IA (từ Li đến Cs) đều kết tinh theo kiểu mạng tinh thể lập phương tâm khối (độ đặc khít khoảng 68%).", "Do các kim loại nhóm IA có tính khử rất mạnh nên dễ phản ứng với oxygen, nước và các tác nhân trong môi trường; vì vậy trong tự nhiên chúng chỉ tồn tại ở dạng hợp chất (chủ yếu là dạng muối). A sai (sodium và potassium là hai nguyên tố phổ biến nhất nhóm IA trong vỏ Trái Đất và nước biển, phổ biến hơn nhiều so với lithium); B sai (quặng sylvinite có thành phần chính là NaCl·KCl); C sai (không tồn tại ở dạng đơn chất tự do).", "Nước muối sinh lí là dung dịch sodium chloride (NaCl) nồng độ 0,9% (đẳng trương với dịch tế bào cơ thể người), được ứng dụng phổ biến trong y học."]}];
+const DATA_DE_THI = [{"id": "de_32_Bai_24_Nguyen_to_nhom_IA", "ten": "ĐỀ ÔN TẬP: BÀI 24. NGUYÊN TỐ NHÓM IA", "moTa": "Cấu trúc chuẩn Bộ GD&ĐT (50 phút): Phần I (18 câu), Phần II (4 câu Đúng/Sai), Phần III (6 câu Trả lời ngắn) • Tổng 10,0 điểm.", "thoiGianPhut": 50, "diemP1": 0.25, "diemP3": 0.25, "hangSo": "", "phan1": [{"mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Ở trạng thái cơ bản, cấu hình electron lớp ngoài cùng chung của nguyên tử các nguyên tố kim loại nhóm IA (từ chu kì 2 đến chu kì 7) có dạng nào sau đây?", "pa": ["ns<sup>2</sup>.", "ns<sup>1</sup>.", "ns<sup>2</sup>np<sup>1</sup>.", "ns<sup>2</sup>np<sup>2</sup>."], "y": [], "da": 1, "gt": "Các nguyên tố kim loại nhóm IA (kim loại kiềm, đứng đầu mỗi chu kì từ chu kì 2 đến chu kì 7) thuộc khối nguyên tố s, có 1 electron hóa trị ở phân lớp ngoài cùng. Do đó cấu hình electron lớp ngoài cùng chung ở trạng thái cơ bản có dạng ns<sup>1</sup> (với n ≥ 2)."}, {"mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Ở điều kiện thường, đơn chất các kim loại nhóm IA (từ Li đến Cs) đều kết tinh theo kiểu mạng tinh thể nào sau đây?", "pa": ["Lập phương tâm mặt.", "Lục phương.", "Lập phương tâm khối.", "Lập phương đơn giản."], "y": [], "da": 2, "gt": "Ở điều kiện thường, tất cả các đơn chất kim loại nhóm IA (từ Li đến Cs) đều kết tinh theo kiểu mạng tinh thể lập phương tâm khối (độ đặc khít khoảng 68%)."}, {"mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Nhận định nào sau đây đúng về trạng thái tồn tại trong tự nhiên của các nguyên tố kim loại nhóm IA?", "pa": ["Trong vỏ Trái Đất, lithium là nguyên tố kim loại kiềm phổ biến hơn sodium và potassium.", "Quặng sylvinite trong tự nhiên có thành phần chính là sodium carbonate.", "Các kim loại nhóm IA có thể được khai thác trực tiếp từ các mỏ quặng đơn chất.", "Trong tự nhiên, các nguyên tố kim loại nhóm IA chỉ tồn tại ở dạng hợp chất."], "y": [], "da": 3, "gt": "Do các kim loại nhóm IA có tính khử rất mạnh nên dễ phản ứng với oxygen, nước và các tác nhân trong môi trường; vì vậy trong tự nhiên chúng chỉ tồn tại ở dạng hợp chất (chủ yếu là dạng muối). A sai (sodium và potassium là hai nguyên tố phổ biến nhất nhóm IA trong vỏ Trái Đất và nước biển, phổ biến hơn nhiều so với lithium); B sai (quặng sylvinite có thành phần chính là NaCl·KCl); C sai (không tồn tại ở dạng đơn chất tự do).", "singleCol": true}, {"mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Nước muối sinh lí nồng độ 0,9% được sử dụng rộng rãi trong y học để súc miệng, rửa vết thương và làm dịch truyền bổ sung chất điện giải cho cơ thể. Chất tan có trong dung dịch nước muối sinh lí là chất nào sau đây?", "pa": ["NaCl.", "NaHCO<sub>3</sub>.", "Na<sub>2</sub>CO<sub>3</sub>.", "Na<sub>2</sub>SO<sub>4</sub>."], "y": [], "da": 0, "gt": "Nước muối sinh lí là dung dịch sodium chloride (NaCl) nồng độ 0,9% (đẳng trương với dịch tế bào cơ thể người), được ứng dụng phổ biến trong y học."}, {"mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.2]: Ở nhiệt độ thường, đa số các muối của kim loại nhóm IA (như muối chloride, nitrate, sulfate của sodium và potassium) có đặc điểm tính tan và khả năng điện li trong nước như thế nào?", "pa": ["Ít tan trong nước và tạo thành dung dịch chất điện li mạnh.", "Dễ tan trong nước và tạo thành dung dịch chất điện li yếu.", "Dễ tan trong nước và tạo thành dung dịch chất điện li mạnh.", "Ít tan trong nước và tạo thành dung dịch chất điện li yếu."], "y": [], "da": 2, "gt": "Các hợp chất của kim loại kiềm (muối chloride, nitrate, sulfate, hydroxide...) thường dễ tan trong nước và phân li hoàn toàn thành ion, tạo thành dung dịch chất điện li mạnh.", "singleCol": true}, {"mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Trong tự nhiên, khoáng vật halite là một trong những nguồn nguyên liệu quan trọng của công nghiệp hóa chất. Tên gọi theo danh pháp IUPAC của thành phần chính trong khoáng vật halite là gì?", "pa": ["Sodium chloride.", "Potassium chloride.", "Sodium carbonate.", "Sodium hydroxide."], "y": [], "da": 0, "gt": "Khoáng vật halite (quặng muối mỏ) có thành phần chính là NaCl, tên gọi theo danh pháp IUPAC là sodium chloride."}, {"mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.1]: Ứng dụng phổ biến nào sau đây trong thực tiễn gắn liền với hợp chất sodium hydrogencarbonate (NaHCO<sub>3</sub>)?", "pa": ["Làm nguyên liệu chính để sản xuất thủy tinh, giấy và chất tẩy rửa.", "Dùng để sản xuất tơ nhân tạo, xà phòng và tinh chế quặng bauxite.", "Làm nguyên liệu chính sản xuất phân đạm hóa học và thuốc nổ đen.", "Làm bột nở giúp tăng độ xốp cho bánh khi nướng trong chế biến thực phẩm."], "y": [], "da": 3, "gt": "NaHCO<sub>3</sub> (baking soda) kém bền nhiệt, khi nướng bánh bị phân hủy tạo khí CO<sub>2</sub> và hơi H<sub>2</sub>O giúp bánh nở xốp. A là ứng dụng của Na<sub>2</sub>CO<sub>3</sub>; B là ứng dụng của NaOH; C là ứng dụng của muối nitrate (như KNO<sub>3</sub>).", "singleCol": true}, {"mucDo": "Chuẩn 2018", "de": "_[Biết;HH1.2]: Khi hơ nóng các mẩu nhỏ kim loại lithium, sodium và potassium trên muôi sắt đến nóng chảy rồi đưa nhanh vào bình chứa khí chlorine (Cl<sub>2</sub>) hoặc bình chứa khí oxygen (O<sub>2</sub>), hiện tượng xảy ra có đặc điểm nào sau đây?", "pa": ["Các kim loại đều bốc cháy với mức độ giảm dần từ Li đến K trong cả hai bình khí.", "Các kim loại đều bốc cháy với mức độ tăng dần từ Li đến K trong cả hai bình khí.", "Các kim loại bốc cháy với mức độ tăng dần từ Li đến K trong khí Cl<sub>2</sub> nhưng giảm dần trong khí O<sub>2</sub>.", "Các kim loại bốc cháy với mức độ giảm dần từ Li đến K trong khí Cl<sub>2</sub> nhưng tăng dần trong khí O<sub>2</sub>."], "y": [], "da": 1, "gt": "Theo SGK Hóa học 12 – Kết nối tri thức (Bài 24), khi đưa các kim loại kiềm nóng chảy vào bình chứa khí Cl<sub>2</sub> hoặc bình chứa khí O<sub>2</sub>, các kim loại đều bốc cháy với mức độ tăng dần từ Li, Na đến K do tính khử tăng dần.", "singleCol": true}, {"mucDo": "Chuẩn 2018", "de": "_[Hiểu;HH1.6]: Các kim loại nhóm IA đều là kim loại nhẹ, có khối lượng riêng nhỏ. Đặc điểm cấu tạo nào sau đây là nguyên nhân chính khiến các kim loại nhóm IA có khối lượng riêng nhỏ?", "pa": ["Bán kính nguyên tử lớn và cấu trúc mạng tinh thể kém đặc khít.", "Bán kính nguyên tử nhỏ và cấu trúc mạng tinh thể kém đặc khít.", "Bán kính nguyên tử lớn và cấu trúc mạng tinh thể đặc khít.", "Bán kính nguyên tử nhỏ và cấu trúc mạng tinh thể đặc khít."], "y": [], "da": 0, "gt": "Các kim loại nhóm IA đều có bán kính nguyên tử lớn, khối lượng nguyên tử nhỏ trong chu kì và kết tinh theo mạng tinh thể lập phương tâm khối kém đặc khít (độ đặc khít khoảng 68%) nên có khối lượng riêng nhỏ.", "singleCol": true}, {"mucDo": "Chuẩn 2018", "de": "_[Hiểu;HH1.6]: Trong dãy kim loại nhóm IA đi từ Li đến Cs, nhiệt độ nóng chảy có xu hướng giảm dần. Nguyên nhân nào sau đây giải thích đúng xu hướng biến đổi đó?", "pa": ["Điện tích hạt nhân tăng dần làm lực hút với electron tự do mạnh hơn.", "Số lượng electron hóa trị trong mỗi nguyên tử kim loại giảm dần.", "Kiểu cấu trúc mạng tinh thể thay đổi từ chặt khít sang kém đặc khít.", "Bán kính nguyên tử tăng dần làm độ bền liên kết kim loại giảm dần."], "y": [], "da": 3, "gt": "Các kim loại nhóm IA đều có cùng kiểu mạng tinh thể lập phương tâm khối và 1 electron hóa trị. Đi từ Li đến Cs, bán kính nguyên tử tăng dần làm mật độ điện tích dương và độ bền liên kết kim loại giảm dần nên nhiệt độ nóng chảy giảm dần.", "singleCol": true}, {"mucDo": "Chuẩn 2018", "de": "_[Hiểu;HH1.6]: Cho giá trị thế điện cực chuẩn E°(Mⁿ<sup>+</sup>/M) của ba kim loại thuộc chu kì 3: Na (-2,713 V), Mg (-2,356 V) và Al (-1,676 V). Nhận định nào sau đây giải thích đúng nguyên nhân kim loại Na có tính khử mạnh hơn Mg và Al?", "pa": ["Nguyên tử Na có điện tích hạt nhân lớn hơn nên dễ nhường electron hơn Mg và Al.", "Nguyên tử Na có nhiều lớp electron hơn nên lực hút hạt nhân yếu hơn Mg và Al.", "Nguyên tử Na có bán kính lớn hơn và lực hút hạt nhân tới electron hóa trị yếu hơn Mg và Al.", "Đơn chất Na có cấu trúc mạng tinh thể đặc khít hơn nên năng lượng tách electron nhỏ hơn Mg và Al."], "y": [], "da": 2, "gt": "Trong cùng chu kì 3, các nguyên tử Na, Mg, Al đều có 3 lớp electron nhưng điện tích hạt nhân tăng dần từ Na (Z = 11) đến Al (Z = 13). Nguyên tử Na đứng đầu chu kì nên có bán kính nguyên tử lớn nhất và lực hút tĩnh điện của hạt nhân với electron hóa trị yếu nhất, dễ tách electron tạo cation nhất (E° âm nhất) nên có tính khử mạnh nhất.", "singleCol": true}, {"mucDo": "Chuẩn 2018", "de": "_[Hiểu;HH1.6]: Ở điều kiện thường, các đơn chất kim loại nhóm IA đều rất mềm và có thể dùng dao cắt dễ dàng. Nguyên nhân chủ yếu nào dẫn đến độ cứng thấp của các kim loại nhóm IA?", "pa": ["Nguyên tử có nhiều electron hóa trị tạo lực đẩy mạnh giữa các cation.", "Liên kết kim loại trong tinh thể yếu nên các lớp ion dương dễ trượt lên nhau.", "Các đơn chất kim loại nhóm IA đều có khối lượng nguyên tử rất nhỏ.", "Các đơn chất kim loại nhóm IA kết tinh theo kiểu mạng tinh thể phân tử."], "y": [], "da": 1, "gt": "Theo SGK Hóa học 12 – Kết nối tri thức (Bài 24), mỗi nguyên tử kim loại kiềm chỉ có 1 electron hóa trị và mật độ điện tích dương nhỏ nên liên kết kim loại trong tinh thể yếu, khiến tinh thể có độ cứng thấp (mềm, dễ cắt bằng dao).", "singleCol": true}, {"mucDo": "Chuẩn 2018", "de": "_[Hiểu;HH2.4]: Quan sát video thí nghiệm thả từng mẩu nhỏ (cỡ hạt gạo) các kim loại Li, Na và K vào ba chậu thủy tinh riêng biệt chứa nước cất ở nhiệt độ thường, học sinh ghi nhận hiện tượng trong bảng sau:<div class='data-table-wrap'><table class='data-table'><thead><tr><th>Kim loại</th><th>Hiện tượng quan sát được</th></tr></thead><tbody><tr><td>Li</td><td>Mẩu kim loại chuyển động chậm trên mặt nước.</td></tr><tr><td>Na</td><td>Mẩu kim loại trở thành khối cầu, chạy nhanh trên mặt nước.</td></tr><tr><td>K</td><td>Mẩu kim loại bốc cháy, kèm tiếng nổ nhẹ.</td></tr></tbody></table></div><br>Nhận định nào sau đây không đúng về ba thí nghiệm trên?", "pa": ["Ở cả ba thí nghiệm, nhiệt lượng phản ứng đều đủ làm mẩu kim loại nóng chảy.", "Mức độ phản ứng với nước tăng dần theo dãy từ Li, Na đến K.", "Dung dịch thu được ở cả ba chậu đều làm phenolphthalein chuyển sang màu hồng.", "Phản ứng của potassium với nước tỏa nhiều nhiệt làm khí thoát ra tự bốc cháy."], "y": [], "da": 0, "gt": "Đối chiếu bảng hiện tượng thực nghiệm: mẩu Na nóng chảy thành khối cầu và K bốc cháy, còn mẩu Li chỉ chuyển động chậm trên mặt nước và không bị nóng chảy (do nhiệt độ nóng chảy của Li là 180,5 °C, cao hơn đáng kể so với Na và K). Vậy nhận định A không đúng. Phương trình tổng quát: 2M(s) + 2H<sub>2</sub>O(l) → 2MOH(aq) + H<sub>2</sub>(g). Các nhận định B, C, D đều đúng với hiện tượng thí nghiệm và bản chất phản ứng.", "singleCol": true}, {"mucDo": "Chuẩn 2018", "de": "_[Hiểu;HH3.1]: Nhôm (aluminium, Al) và potassium (K) đều là những kim loại có tính khử mạnh. Trong thực tế, các vật dụng bằng nhôm có thể để ngoài không khí, còn kim loại potassium trong phòng thí nghiệm thường được bảo quản bằng cách ngâm ngập trong dầu hỏa khan. Giải thích nào sau đây phù hợp với cơ sở hóa học của phương pháp bảo quản potassium?", "pa": ["Kim loại potassium phản ứng mạnh với không khí ẩm nhưng có thể bảo quản tương đương trong ethanol khan.", "Dầu hỏa khan hòa tan hoàn toàn lớp oxide tạo thành giúp bề mặt kim loại potassium luôn sạch.", "Kim loại potassium và oxide của nó dễ chuyển hóa ngoài không khí ẩm nhưng potassium không phản ứng với dầu hỏa khan.", "Dầu hỏa khan có tính khử mạnh hơn potassium nên ngăn không cho oxygen trong không khí oxi hóa kim loại."], "y": [], "da": 2, "gt": "Khi để ngoài không khí ẩm, K phản ứng mạnh với O<sub>2</sub>, hơi nước và CO<sub>2</sub> tạo oxide, KOH rồi chuyển tiếp thành K<sub>2</sub>CO<sub>3</sub> (không tạo lớp màng oxide đặc khít bảo vệ như Al<sub>2</sub>O<sub>3</sub>). Dầu hỏa khan là hỗn hợp các hydrocarbon no không phản ứng với K nên ngăn cách hiệu quả kim loại với không khí ẩm. A sai (vì K phản ứng mạnh với ethanol tạo C<sub>2</sub>H<sub>5</sub>OK và khí H<sub>2</sub>); B, D sai bản chất hóa học.", "singleCol": true}, {"mucDo": "Chuẩn 2018", "de": "_[Hiểu;HH1.4]: Trong phòng thí nghiệm, có hai lọ mất nhãn đựng riêng biệt hai chất rắn màu trắng là NaHCO<sub>3</sub> và Na<sub>2</sub>CO<sub>3</sub>. Cách làm đơn giản nào sau đây cho phép phân biệt trực tiếp hai mẫu chất rắn trên?", "pa": ["Hòa tan từng mẫu vào nước cất ở nhiệt độ thường để kiểm tra khả năng tan.", "Nhỏ từ từ lượng dư dung dịch HCl loãng vào từng mẫu rắn rồi quan sát bọt khí.", "Hòa tan từng mẫu vào nước cất rồi nhỏ lượng dư dung dịch Ba(OH)<sub>2</sub> vào từng ống.", "Đun nóng từng mẫu rắn ở khoảng 200 °C rồi dẫn khí thoát ra qua nước vôi trong dư."], "y": [], "da": 3, "gt": "Muối NaHCO<sub>3</sub> kém bền nhiệt, bắt đầu bị phân hủy ở khoảng 120 °C theo phương trình: 2NaHCO<sub>3</sub>(s) → Na<sub>2</sub>CO<sub>3</sub>(s) + CO<sub>2</sub>(g) + H<sub>2</sub>O(g); khí CO<sub>2</sub> làm đục nước vôi trong dư. Trong khi đó, Na<sub>2</sub>CO<sub>3</sub> bền với nhiệt nên không có khí thoát ra. A, B, C đều cho hiện tượng giống nhau ở cả hai mẫu (cả hai đều dễ tan, đều sủi bọt khí CO<sub>2</sub> với HCl dư và đều tạo kết tủa trắng BaCO<sub>3</sub> với Ba(OH)<sub>2</sub> dư).", "singleCol": true}, {"mucDo": "Hiểu • HH2.2", "de": "Khi thả một mẩu nhỏ (cỡ hạt gạo) kim loại sodium vào cốc thủy tinh chứa lượng dư dung dịch CuSO<sub>4</sub> loãng ở nhiệt độ thường, mẩu sodium nóng chảy chạy trên mặt thoáng, đồng thời quan sát được hiện tượng nào sau đây?", "pa": ["Sủi bọt khí không màu và xuất hiện chất rắn màu đỏ đồng.", "Sủi bọt khí không màu và xuất hiện kết tủa màu xanh lam.", "Không có khí thoát ra và xuất hiện chất rắn màu đỏ đồng.", "Sủi bọt khí không màu và không xuất hiện kết tủa."], "y": [], "da": 1, "gt": "Sodium không đẩy trực tiếp Cu khỏi dung dịch muối mà khử mạnh nước trước: 2Na(s) + 2H<sub>2</sub>O(l) → 2NaOH(aq) + H<sub>2</sub>(g) (sủi bọt khí không màu). Sau đó NaOH sinh ra tác dụng với CuSO<sub>4</sub> dư tạo kết tủa màu xanh lam: 2NaOH(aq) + CuSO<sub>4</sub>(aq) → Cu(OH)<sub>2</sub>(s) + Na<sub>2</sub>SO<sub>4</sub>(aq).", "singleCol": true}, {"mucDo": "Chuẩn 2018", "de": "_[VD;HH3.1]: Nhận định nào sau đây không đúng khi giải thích cơ sở hóa học các ứng dụng thực tiễn của hợp chất sodium?", "pa": ["Muối NaHCO<sub>3</sub> có tác dụng kháng acid dạ dày là do cation Na<sup>+</sup> thủy phân tạo môi trường kiềm trung hòa HCl.", "Sodium chloride được dùng để ướp muối bảo quản thực phẩm chủ yếu nhờ làm mất nước tế bào vi khuẩn.", "Dung dịch Na<sub>2</sub>CO<sub>3</sub> nóng được dùng tẩy vết dầu mỡ trên chi tiết máy trước khi sơn, hàn, mạ điện.", "Muối Na<sub>2</sub>CO<sub>3</sub> giúp tách ion Fe<sup>3+</sup> trong nước nhiễm phèn nhờ môi trường kiềm chuyển Fe<sup>3+</sup> thành kết tủa Fe(OH)<sub>3</sub>."], "y": [], "da": 0, "gt": "A không đúng: cation Na<sup>+</sup> không bị thủy phân trong nước; tác dụng kháng acid dạ dày của NaHCO<sub>3</sub> là do anion HCO<sub>3</sub><sup>-</sup> phản ứng trực tiếp với H<sup>+</sup>: HCO<sub>3</sub><sup>-</sup>(aq) + H<sup>+</sup>(aq) → CO<sub>2</sub>(g) + H<sub>2</sub>O(l). Các nhận định B, C, D đều đúng với cơ sở khoa học trong SGK Hóa học 12.", "singleCol": true}, {"mucDo": "VD • HH3.3", "de": "Khi một mẩu nhỏ kim loại sodium không may bốc cháy trên bàn thực hành hóa học, biện pháp nào sau đây là an toàn và phù hợp để dập tắt đám cháy?", "pa": ["Dùng bình chữa cháy khí carbon dioxide (CO<sub>2</sub>) xịt trực tiếp vào ngọn lửa.", "Dùng bình chữa cháy bọt nước phun mạnh để hạ nhanh nhiệt độ đám cháy.", "Dùng cát khô sạch phủ kín hoàn toàn lên bề mặt mẩu kim loại đang cháy.", "Dùng bình chữa cháy bột chứa NaHCO<sub>3</sub> phun trực tiếp vào mẩu kim loại đang cháy."], "y": [], "da": 2, "gt": "Không dùng bình bọt nước (B) vì Na phản ứng mãnh liệt với H<sub>2</sub>O tỏa nhiệt mạnh và sinh khí H<sub>2</sub> dễ gây nổ. Không dùng bình khí CO<sub>2</sub> (A) vì Na nóng chảy tiếp tục cháy trong CO<sub>2</sub>: 4Na(l) + 3CO<sub>2</sub>(g) → 2Na<sub>2</sub>CO<sub>3</sub>(s) + C(s). Không dùng bột NaHCO<sub>3</sub> (D) vì khi gặp nhiệt cao của đám cháy kim loại, NaHCO<sub>3</sub> bị phân hủy giải phóng cả khí CO<sub>2</sub> và hơi H<sub>2</sub>O đều phản ứng mạnh với Na. Biện pháp an toàn trên bàn thực hành với mẩu nhỏ Na là phủ kín bằng cát khô sạch (hoặc bột chữa cháy chuyên dụng loại D cho kim loại) để cách li hoàn toàn với không khí ẩm.", "singleCol": true}], "phan2": [{"mucDo": "Tích hợp", "de": "_[Biết-Hiểu-VD;HH1.2-HH3.1]: Bảng dưới đây tổng hợp một số thông số vật lí của năm kim loại nhóm IA gồm số hiệu nguyên tử (Z), nhiệt độ nóng chảy, nhiệt độ sôi ở áp suất thường và khối lượng riêng (D) ở 20 °C (theo SGK Hóa học 12 – Kết nối tri thức):<div class='data-table-wrap'><table class='data-table'><thead><tr><th>Kim loại</th><th>Số hiệu nguyên tử (Z)</th><th>Nhiệt độ nóng chảy (°C)</th><th>Nhiệt độ sôi (°C)</th><th>Khối lượng riêng (g/cm<sup>3</sup>)</th></tr></thead><tbody><tr><td>Li</td><td>3</td><td>180,5</td><td>1341</td><td>0,534</td></tr><tr><td>Na</td><td>11</td><td>97,8</td><td>881</td><td>0,968</td></tr><tr><td>K</td><td>19</td><td>63,4</td><td>759</td><td>0,89</td></tr><tr><td>Rb</td><td>37</td><td>39,3</td><td>691</td><td>1,532</td></tr><tr><td>Cs</td><td>55</td><td>28,4</td><td>668</td><td>1,878</td></tr></tbody></table></div>", "pa": [], "y": [{"nd": "Theo chiều từ lithium đến caesium, nhiệt độ sôi của các đơn chất kim loại nhóm IA có xu hướng giảm dần.", "da": true}, {"nd": "Khối lượng riêng của các kim loại nhóm IA tăng liên tục theo chiều tăng dần của số hiệu nguyên tử.", "da": false}, {"nd": "Đặt ống thủy tinh hàn kín chứa khí trơ argon và mẫu caesium trong môi trường 32 °C thì caesium tồn tại ở thể lỏng.", "da": true}, {"nd": "Biết dầu hỏa khan có khối lượng riêng 0,80 g/cm<sup>3</sup>, cả ba kim loại Li, Na và K đều chìm hoàn toàn khi ngâm trong dầu hỏa.", "da": false}], "da": null, "gt": "<b>a) Đúng.</b> Từ bảng số liệu, nhiệt độ sôi giảm liên tục từ 1341 °C (Li) xuống 668 °C (Cs).<br><b>b) Sai.</b> Dựa vào bảng số liệu, potassium có Z = 19 &gt; Z(Na) = 11 nhưng khối lượng riêng D(K) = 0,89 g/cm<sup>3</sup> &lt; D(Na) = 0,968 g/cm<sup>3</sup>.<br><b>c) Đúng.</b> Do nhiệt độ nóng chảy của Cs là 28,4 °C &lt; 32 °C &lt; 668 °C nên ở 32 °C, caesium đã nóng chảy và tồn tại ở thể lỏng.<br><b>d) Sai.</b> Chỉ có Na (0,968 &gt; 0,80) và K (0,89 &gt; 0,80) chìm trong dầu hỏa; còn Li có D = 0,534 &lt; 0,80 g/cm<sup>3</sup> nên nổi lên bề mặt, không thể bảo quản chìm trong dầu hỏa khan."}, {"mucDo": "Tích hợp", "de": "_[Biết-Hiểu-VD;HH1.1-HH2.4]: Một nhóm học sinh tiến hành thí nghiệm phân biệt ba dung dịch bão hòa không màu đựng trong ba ống nghiệm mất nhãn gồm LiCl, NaCl và KCl bằng phương pháp thử màu ngọn lửa: Nhúng đầu dây platinum sạch vào ống nghiệm (1) rồi hơ lên vùng ngọn lửa không màu của đèn khí Bunsen; sau đó nhúng đầu dây vào dung dịch HCl loãng rồi nung trên ngọn lửa đèn khí trước khi thử tiếp ống nghiệm (2) và ống nghiệm (3). Kết quả quan sát được: ống (1) cho ngọn lửa màu vàng, ống (2) cho ngọn lửa màu tím nhạt và ống (3) cho ngọn lửa màu đỏ tía. Theo tài liệu phân tích quang phổ ngọn lửa, khối lượng tối thiểu của ion đủ phát màu ngọn lửa nhìn thấy bằng mắt thường đối với Na<sup>+</sup> khoảng 10<sup>-7</sup> mg, còn đối với K<sup>+</sup> khoảng 10<sup>-4</sup> mg.", "pa": [], "y": [{"nd": "Dựa vào kết quả thử màu ngọn lửa thu được, ống nghiệm (3) chứa dung dịch bão hòa của muối potassium chloride.", "da": false}, {"nd": "Nếu thay dung dịch ở ống nghiệm (1) bằng dung dịch muối sulfate bão hòa của cùng kim loại thì màu ngọn lửa không đổi.", "da": true}, {"nd": "Thao tác nhúng dây platinum vào dung dịch HCl loãng rồi nung trên ngọn lửa giúp loại bỏ vết ion từ mẫu trước.", "da": true}, {"nd": "Khi đốt mẫu muối KCl có lẫn 1% tạp chất NaCl trên ngọn lửa không màu, mắt thường vẫn chỉ thấy rõ ánh sáng tím nhạt.", "da": false}], "da": null, "gt": "<b>a) Sai.</b> Theo màu ngọn lửa đặc trưng: ion Na<sup>+</sup> màu vàng (ống 1 là NaCl), ion K<sup>+</sup> màu tím nhạt (ống 2 là KCl), ion Li<sup>+</sup> màu đỏ tía (ống 3 là LiCl).<br><b>b) Đúng.</b> Màu ngọn lửa là quang phổ phát xạ đặc trưng của nguyên tố kim loại kiềm (Na ở ống 1), không phụ thuộc vào bản chất anion gốc acid đi kèm (Cl<sup>-</sup> hay SO<sub>4</sub><sup>2-</sup>).<br><b>c) Đúng.</b> Dung dịch HCl loãng hòa tan muối bám sót trên đầu dây platinum và nhiệt độ cao làm bay hơi hết muối chloride dễ bay hơi, đảm bảo đầu dây sạch trước khi thử mẫu kế tiếp.<br><b>d) Sai.</b> Từ dữ liệu ngưỡng phát hiện, độ nhạy phát màu vàng của Na<sup>+</sup> cao gấp khoảng 1000 lần so với màu tím nhạt của K<sup>+</sup>, nên chỉ cần 1% tạp chất NaCl đã tạo bức xạ vàng lấn át hoàn toàn màu tím nhạt khi nhìn bằng mắt thường (muốn quan sát màu tím phải nhìn qua kính lọc cobalt xanh)."}, {"mucDo": "Tích hợp", "de": "_[Hiểu-VD;HH1.3-HH3.3]: Trong công nghiệp chlorine – kiềm hiện đại, người ta tiến hành điện phân dung dịch NaCl bão hòa bằng dòng điện một chiều trong bể điện phân có màng ngăn trao đổi cation (chỉ cho các cation đi qua) theo sơ đồ minh họa dưới đây:<br>Hình 1. Sơ đồ mô phỏng bể điện phân dung dịch NaCl bão hòa có màng ngăn trao đổi cation.", "pa": [], "y": [{"nd": "Khi bể điện phân hoạt động ổn định theo sơ đồ trên, khí X thoát ra ở ngăn (1) là khí chlorine (Cl<sub>2</sub>).", "da": true}, {"nd": "Trong quá trình điện phân, các cation Na<sup>+</sup> di chuyển qua màng ngăn trao đổi cation từ ngăn (1) sang ngăn (2).", "da": true}, {"nd": "Khi bể điện phân hoạt động, tại điện cực (2) xảy ra quá trình khử trực tiếp cation Na<sup>+</sup> thành kim loại sodium.", "da": false}, {"nd": "Để sản xuất 10,0 tấn dung dịch NaOH 32% với hiệu suất 100%, khối lượng khí chlorine tạo thành tương ứng là 5,68 tấn.", "da": false}], "da": null, "gt": "<b>a) Đúng.</b> Ngăn (1) nạp dung dịch NaCl bão hòa (~300 g/L) và rút ra dung dịch NaCl nghèo (~200 g/L), chứng tỏ điện cực (1) là anode xảy ra quá trình oxi hóa 2Cl<sup>-</sup>(aq) → Cl<sub>2</sub>(g) + 2e nên khí X là Cl<sub>2</sub>.<br><b>b) Đúng.</b> Tại cathode ở ngăn (2), nước bị khử tạo khí H<sub>2</sub> (khí Y) và ion OH<sup>-</sup>; màng ngăn polymer trao đổi cation cho phép Na<sup>+</sup> từ ngăn (1) đi sang ngăn (2) để tạo dung dịch Z là NaOH (~32%).<br><b>c) Sai.</b> Từ sơ đồ Hình 1, điện cực (2) là cathode. Do E°(Na<sup>+</sup>/Na) = -2,713 V rất âm nên trong dung dịch nước, tại cathode (2) chỉ có phân tử nước bị khử trực tiếp: 2H<sub>2</sub>O(l) + 2e → H<sub>2</sub>(g) + 2OH<sup>-</sup>(aq).<br><b>d) Sai.</b> Phương trình điện phân: 2NaCl(aq) + 2H<sub>2</sub>O(l) → 2NaOH(aq) + Cl<sub>2</sub>(g) + H<sub>2</sub>(g). Ta có m(NaOH) = 10,0 × 32% = 3,2 tấn = 3200 kg ⇒ n(NaOH) = 3200 / 40 = 80 kmol. Suy ra n(Cl<sub>2</sub>) = 0,5 × 80 = 40 kmol ⇒ m(Cl<sub>2</sub>) = 40 × 71 = 2840 kg = 2,84 tấn ≠ 5,68 tấn."}, {"mucDo": "Tích hợp", "de": "_[Biết-Hiểu-VD;HH1.2-HH3.3]: Trong công nghiệp, soda khan được sản xuất theo quy trình Solvay từ các nguyên liệu ban đầu gồm đá vôi, muối ăn, nước và ammonia tuần hoàn như sơ đồ dưới đây. Trong tháp carbonate hóa diễn ra cân bằng chính: NaCl(aq) + NH<sub>3</sub>(aq) + CO<sub>2</sub>(g) + H<sub>2</sub>O(l) ⇌ NaHCO<sub>3</sub>(s) + NH<sub>4</sub>Cl(aq) với biến thiên enthalpy chuẩn Δ<sub>r</sub>H°<sub>298</sub> = -83,6 kJ.<br>Hình 2. Sơ đồ khối mô phỏng quy trình Solvay sản xuất soda khan trong công nghiệp.", "pa": [], "y": [{"nd": "Ở công đoạn nung đá vôi trong lò nung, chất rắn M chuyển sang tháp tái sinh khí là calcium oxide (CaO).", "da": true}, {"nd": "Trong tháp carbonate hóa, việc nâng cao nhiệt độ của hệ phản ứng sẽ làm cân bằng chính chuyển dịch theo chiều thuận.", "da": false}, {"nd": "Khi vận hành ổn định, lượng khí Y thu hồi từ công đoạn nung X đủ thay thế hoàn toàn lượng khí Y cấp từ lò nung vôi.", "da": false}, {"nd": "Với hiệu suất toàn bộ quy trình đạt 100%, cứ sản xuất 1,06 tấn sản phẩm T sẽ tạo kèm 1,11 tấn CaCl<sub>2</sub> ở dòng P.", "da": true}], "da": null, "gt": "<b>a) Đúng.</b> Đá vôi CaCO<sub>3</sub> nung tạo khí CO<sub>2</sub> (khí Y) và vôi sống CaO (chất rắn M). Chất rắn M chuyển sang tháp tái sinh phản ứng với dung dịch NH<sub>4</sub>Cl để thu hồi khí NH<sub>3</sub> (khí W) tuần hoàn.<br><b>b) Sai.</b> Phản ứng chính trong tháp carbonate hóa có Δ<sub>r</sub>H°<sub>298</sub> = -83,6 kJ &lt; 0 (tỏa nhiệt) nên theo nguyên lí Le Chatelier, việc tăng nhiệt độ làm cân bằng chuyển dịch theo chiều nghịch; thực tế cần làm lạnh để chuyển dịch theo chiều thuận và kết tinh tách chất X.<br><b>c) Sai.</b> Công đoạn nhiệt phân 2NaHCO<sub>3</sub>(s) → Na<sub>2</sub>CO<sub>3</sub>(s) + CO<sub>2</sub>(g) + H<sub>2</sub>O(g) chỉ thu hồi tối đa một nửa lượng khí CO<sub>2</sub> (khí Y) đã tiêu thụ ở tháp carbonate hóa, đồng thời nhà máy vẫn cần CaO để tái sinh NH<sub>3</sub>, nên bắt buộc phải tiếp tục nung đá vôi.<br><b>d) Đúng.</b> Phương trình tổng quát toàn chu trình Solvay: 2NaCl + CaCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + CaCl<sub>2</sub>. Ta có m(Na<sub>2</sub>CO<sub>3</sub>) = 1,06 tấn = 1060 kg ⇒ n(Na<sub>2</sub>CO<sub>3</sub>) = 1060 / 106 = 10 kmol. Suy ra n(CaCl<sub>2</sub>) = 10 kmol ⇒ m(CaCl<sub>2</sub>) = 10 × 111 = 1110 kg = 1,11 tấn."}], "phan3": [{"mucDo": "Chuẩn 2018", "de": "_[Hiểu;HH2.4]: Trong phòng thí nghiệm, đốt nóng chảy 0,46 g kim loại sodium trên muôi sắt rồi đưa nhanh vào bình tam giác dung tích 500 mL chứa đầy khí chlorine (đo ở điều kiện chuẩn 25 °C, 1 bar). Sau khi phản ứng xảy ra hoàn toàn, khối lượng muối sodium chloride (NaCl) thu được là bao nhiêu gam? (Không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần trăm).", "pa": [], "y": [], "da": "1,17", "gt": "Số mol các chất ban đầu: n(Na) = 0,46 / 23 = 0,020 mol; n(Cl<sub>2</sub>) = 0,500 / 24,79 ≈ 0,02017 mol. Phương trình hóa học: 2Na(l) + Cl<sub>2</sub>(g) → 2NaCl(s). So sánh tỉ lệ mol phản ứng: n(Na) / 2 = 0,010 &lt; n(Cl<sub>2</sub>) / 1 ≈ 0,02017 ⇒ Cl<sub>2</sub> dư, tính sản phẩm theo Na. Số mol và khối lượng muối thu được: n(NaCl) = n(Na) = 0,020 mol ⇒ m(NaCl) = 0,020 × 58,5 = 1,17 g."}, {"mucDo": "Chuẩn 2018", "de": "_[Hiểu;HH3.1]: Trong phòng thí nghiệm hóa học hữu cơ, dây kim loại sodium mảnh được cho từ từ (có làm lạnh bên ngoài) vào dung môi diethyl ether để loại bỏ vết nước lẫn trong dung môi (vì sodium không phản ứng với ether). Một mẫu dung môi ether nặng 100 g chứa 0,36% nước về khối lượng. Khi toàn bộ lượng nước trong mẫu trên phản ứng hết với lượng dư sodium, thể tích khí hydrogen thoát ra ở điều kiện chuẩn (25 °C, 1 bar) là bao nhiêu mL? (Không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng đơn vị).", "pa": [], "y": [], "da": "248", "gt": "Khối lượng nước có trong 100 g mẫu ether: m(H<sub>2</sub>O) = 100 × 0,36% = 0,36 g ⇒ n(H<sub>2</sub>O) = 0,36 / 18 = 0,02 mol. Phương trình hóa học: 2Na(s) + 2H<sub>2</sub>O(l) → 2NaOH(s) + H<sub>2</sub>(g). Số mol khí hydrogen sinh ra: n(H<sub>2</sub>) = 0,5 × n(H<sub>2</sub>O) = 0,01 mol. Thể tích khí H<sub>2</sub> ở điều kiện chuẩn: V(H<sub>2</sub>) = 0,01 × 24,79 = 0,2479 L = 247,9 mL ≈ 248 mL."}, {"mucDo": "Chuẩn 2018", "de": "_[Hiểu;HH3.1]: Viên nén thuốc kháng acid dạ dày Nabica chứa hoạt chất chính là sodium hydrogencarbonate (NaHCO<sub>3</sub>) với hàm lượng 500 mg mỗi viên (các tá dược còn lại không phản ứng với acid). Giả sử phản ứng xảy ra hoàn toàn, 2 viên thuốc Nabica có thể trung hòa vừa đủ bao nhiêu mL dung dịch HCl nồng độ 0,05 M (mô phỏng dịch vị dư trong dạ dày)? (Không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng đơn vị).", "pa": [], "y": [], "da": "238", "gt": "Tổng khối lượng NaHCO<sub>3</sub> trong 2 viên thuốc: m(NaHCO<sub>3</sub>) = 2 × 500 mg = 1,0 g ⇒ n(NaHCO<sub>3</sub>) = 1,0 / 84 mol. Phương trình hóa học: NaHCO<sub>3</sub>(s) + HCl(aq) → NaCl(aq) + CO<sub>2</sub>(g) + H<sub>2</sub>O(l). Theo phương trình: n(HCl) = n(NaHCO<sub>3</sub>) = 1,0 / 84 mol. Thể tích dung dịch HCl 0,05 M bị trung hòa vừa đủ: V = (1,0 / 84) / 0,05 = 0,238095... L = 238,095... mL ≈ 238 mL."}, {"mucDo": "Chuẩn 2018", "de": "_[VD;HH2.4]: Muối NaHCO<sub>3</sub> có độ tan nhỏ hơn đáng kể so với nhiều muối sodium khác nên dễ tách ra bằng phương pháp kết tinh lạnh. Độ tan của NaHCO<sub>3</sub> trong 100 g nước ở 20 °C và 40 °C lần lượt là 9,6 g và 12,7 g. Khi làm lạnh 338,1 g dung dịch NaHCO<sub>3</sub> bão hòa từ 40 °C xuống 20 °C (giả thiết nước không bay hơi và tinh thể tách ra ở dạng khan), khối lượng tinh thể NaHCO<sub>3</sub> kết tinh tách ra khỏi dung dịch là bao nhiêu gam? (Không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần mười).", "pa": [], "y": [], "da": "9,3", "gt": "Khi làm lạnh dung dịch bão hòa, cân bằng hòa tan – kết tinh NaHCO<sub>3</sub>(aq) ⇌ NaHCO<sub>3</sub>(s) dịch chuyển theo chiều tạo tinh thể rắn tách ra. Ở 40 °C, cứ 100 g H<sub>2</sub>O hòa tan tối đa 12,7 g NaHCO<sub>3</sub> tạo 112,7 g dung dịch bão hòa. Trong 338,1 g dung dịch bão hòa ở 40 °C: m(H<sub>2</sub>O) = (338,1 × 100) / 112,7 = 300 g; m(NaHCO<sub>3</sub> ban đầu) = 338,1 - 300 = 38,1 g. Ở 20 °C, lượng NaHCO<sub>3</sub> tan tối đa trong 300 g nước là: m(NaHCO<sub>3</sub> tan) = (300 × 9,6) / 100 = 28,8 g. Khối lượng tinh thể NaHCO<sub>3</sub> khan tách ra: m(kết tinh) = 38,1 - 28,8 = 9,3 g."}, {"mucDo": "Chuẩn 2018", "de": "_[VD;HH3.3]: Trong công nghiệp, dung dịch nước Javel loãng được sản xuất trực tiếp bằng cách điện phân dung dịch NaCl với điện cực trơ, không có màng ngăn theo phương trình tổng quát: NaCl(aq) + H<sub>2</sub>O(l) → NaClO(aq) + H<sub>2</sub>(g). Để sản xuất 1250 kg dung dịch nước Javel chứa 2,0% NaClO về khối lượng với hiệu suất chuyển hóa NaCl đạt 50%, khối lượng NaCl nguyên chất ban đầu cần dùng là bao nhiêu kg? (Không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần mười).", "pa": [], "y": [], "da": "39,3", "gt": "Khối lượng NaClO cần sản xuất: m(NaClO) = 1250 × 2,0% = 25 kg ⇒ n(NaClO) = 25 / 74,5 kmol. Theo phương trình tổng quát NaCl(aq) + H<sub>2</sub>O(l) → NaClO(aq) + H<sub>2</sub>(g), ta có n(NaCl phản ứng) = n(NaClO) = 25 / 74,5 kmol. Do hiệu suất chuyển hóa NaCl đạt 50% (phần NaCl chưa chuyển hóa còn lại trong dung dịch nước Javel), khối lượng NaCl nguyên chất ban đầu cần dùng là: m(NaCl) = (25 / 74,5) × 58,5 / 0,50 = 39,26174... kg ≈ 39,3 kg."}, {"mucDo": "Chuẩn 2018", "de": "_[VD;HH2.4]: Trong phòng thí nghiệm, mẫu sodium carbonate khan (Na<sub>2</sub>CO<sub>3</sub>) để lâu ngày ngoài không khí bị hấp thụ hơi ẩm và khí CO<sub>2</sub>, chuyển hóa một phần thành NaHCO<sub>3</sub> tạo hỗn hợp rắn ẩm X gồm Na<sub>2</sub>CO<sub>3</sub>, NaHCO<sub>3</sub> và nước hấp thụ. Hòa tan hoàn toàn một lượng X trong nước thu được 250 mL dung dịch Y. Tiến hành hai thí nghiệm phân tích sau (các phản ứng xảy ra hoàn toàn):\n- Thí nghiệm 1: Cho 50,0 mL dung dịch HCl 0,10 M vào 25,0 mL dung dịch Y rồi đun nhẹ đuổi hết khí CO<sub>2</sub>. Để trung hòa lượng acid dư sau phản ứng cần vừa đủ 20,0 mL dung dịch NaOH 0,050 M.\n- Thí nghiệm 2: Cho 20,0 mL dung dịch NaOH 0,10 M vào 25,0 mL dung dịch Y, sau đó thêm dư dung dịch BaCl<sub>2</sub>, lọc, rửa sạch kết tủa rồi gộp toàn bộ nước lọc. Để trung hòa toàn bộ nước lọc thu được cần vừa đủ 12,0 mL dung dịch HCl 0,050 M.\nPhần trăm số mol Na<sub>2</sub>CO<sub>3</sub> ban đầu đã bị chuyển hóa thành NaHCO<sub>3</sub> là bao nhiêu?", "pa": [], "y": [], "da": "35", "gt": "Đặt số mol Na<sub>2</sub>CO<sub>3</sub> và NaHCO<sub>3</sub> trong 25,0 mL dung dịch Y lần lượt là x mmol và y mmol. Ở Thí nghiệm 1: n(HCl ban đầu) = 50,0 × 0,10 = 5,00 mmol; n(HCl dư) = n(NaOH) = 20,0 × 0,050 = 1,00 mmol. Từ phản ứng CO<sub>3</sub><sup>2-</sup> + 2H<sup>+</sup> → CO<sub>2</sub> + H<sub>2</sub>O và HCO<sub>3</sub><sup>-</sup> + H<sup>+</sup> → CO<sub>2</sub> + H<sub>2</sub>O, suy ra: 2x + y = 5,00 - 1,00 = 4,00 mmol (1). Ở Thí nghiệm 2: HCO<sub>3</sub><sup>-</sup> + OH<sup>-</sup> → CO<sub>3</sub><sup>2-</sup> + H<sub>2</sub>O; sau khi kết tủa hết CO<sub>3</sub><sup>2-</sup> bằng BaCl<sub>2</sub> dư và lọc rửa sạch, toàn bộ nước lọc chứa lượng OH<sup>-</sup> còn dư là 2,00 - y = 12,0 × 0,050 = 0,60 mmol ⇒ y = 1,40 mmol. Thay vào (1) thu được 2x + 1,40 = 4,00 ⇒ x = 1,30 mmol. Theo phản ứng chuyển hóa Na<sub>2</sub>CO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O → 2NaHCO<sub>3</sub>: n(Na<sub>2</sub>CO<sub>3</sub> đã chuyển hóa) = y / 2 = 0,70 mmol; n(Na<sub>2</sub>CO<sub>3</sub> ban đầu) = 1,30 + 0,70 = 2,00 mmol. Phần trăm số mol Na<sub>2</sub>CO<sub>3</sub> đã bị chuyển hóa: (0,70 / 2,00) × 100% = 35%."}]}];
+const STORAGE_INFO_KEY = "hoahoc_thaythang_student";
+const STORAGE_HIST_KEY = "hoa12_32_Bai_24_Nguyen_to_nhom_history";
+
+let soundOn = true, audioCtx = null, examTimer = null, gState = null, eState = null;
+
+function playTone(type) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if (type === "click") {
+      osc.type = "sine"; osc.frequency.setValueAtTime(520, now);
+      gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now); osc.stop(now + 0.08);
+    } else if (type === "ok") {
+      osc.type = "triangle"; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.08); osc.frequency.setValueAtTime(783.99, now + 0.16);
+      gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.start(now); osc.stop(now + 0.34);
+    } else if (type === "bad") {
+      osc.type = "sawtooth"; osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(155, now + 0.22);
+      gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now); osc.stop(now + 0.24);
+    } else if (type === "win") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(f, now + idx * 0.1);
+        g.gain.setValueAtTime(0.13, now + idx * 0.1); g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.3);
+        o.connect(g); g.connect(audioCtx.destination); o.start(now + idx * 0.1); o.stop(now + idx * 0.1 + 0.32);
+      });
+    }
+  } catch (e) {}
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("btnSound").textContent = soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+}
+function formatSec(sec) {
+  return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+}
+function normalizeNum(val) {
+  return String(val || "").trim().replace(/\s+/g, "").replace(",", ".").replace(/^\+/, "");
+}
+function loadStudentInfo() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_INFO_KEY) || "{}");
+    if (saved.name) document.getElementById("inpName").value = saved.name;
+    if (saved.cls && [...document.getElementById("inpClass").options].some(o => o.value === saved.cls)) {
+      document.getElementById("inpClass").value = saved.cls;
+    }
+  } catch (e) {}
+  const badge = document.getElementById("sheetBadge");
+  if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith("https://")) {
+    badge.className = "sheet-status sheet-on"; badge.textContent = "🟢 Đã kết nối Google Sheet GV";
+  } else {
+    badge.className = "sheet-status sheet-off"; badge.textContent = "🟡 Tự luyện (chưa gắn Sheet)";
+  }
+  renderHistory();
+}
+function saveStudentInfo() {
+  try {
+    localStorage.setItem(STORAGE_INFO_KEY, JSON.stringify({
+      name: document.getElementById("inpName").value.trim(),
+      cls: document.getElementById("inpClass").value
+    }));
+  } catch (e) {}
+}
+function getStudentInfo() {
+  return {
+    name: document.getElementById("inpName").value.trim() || "Học sinh (chưa nhập tên)",
+    cls: document.getElementById("inpClass").value || "12A"
+  };
+}
+function saveLocalHistory(record) {
+  try {
+    const list = JSON.parse(localStorage.getItem(STORAGE_HIST_KEY) || "[]");
+    list.unshift(record);
+    localStorage.setItem(STORAGE_HIST_KEY, JSON.stringify(list.slice(0, 6)));
+  } catch (e) {}
+}
+function renderHistory() {
+  try {
+    const list = JSON.parse(localStorage.getItem(STORAGE_HIST_KEY) || "[]");
+    const box = document.getElementById("historyBox"), el = document.getElementById("historyList");
+    if (!list.length) { box.style.display = "none"; return; }
+    box.style.display = "block";
+    el.innerHTML = list.map(r => `<div class="history-row"><span><b>${r.tenBai}</b> (${r.cheDo}) • ${r.hoTen} – ${r.lop}</span><span><b>${r.diemHienThi}</b> • ⏱️ ${r.thoiGian} • ${r.ngayGio}</span></div>`).join("");
+  } catch (e) {}
+}
+async function sendToGoogleSheet(payload, statusElId) {
+  const box = document.getElementById(statusElId);
+  saveLocalHistory(payload);
+  if (!GOOGLE_SHEET_WEBAPP_URL || !GOOGLE_SHEET_WEBAPP_URL.startsWith("https://")) {
+    if (box) { box.className = "sync-banner sync-local"; box.textContent = "ℹ️ Kết quả đã lưu trên thiết bị này."; }
+    return;
+  }
+  if (box) { box.className = "sync-banner sync-wait"; box.textContent = "⏳ Đang gửi điểm lên Google Sheet của giáo viên..."; }
+  try {
+    await fetch(GOOGLE_SHEET_WEBAPP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    if (box) { box.className = "sync-banner sync-ok"; box.textContent = `✅ Đã gửi điểm của ${payload.hoTen} (${payload.lop}) về Google Sheet thành công!`; }
+  } catch (err) {
+    if (box) { box.className = "sync-banner sync-local"; box.textContent = "⚠️ Không thể kết nối mạng. Điểm đã lưu trên thiết bị."; }
+  }
+}
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.getElementById("btnHome").style.display = (id === "screenHome") ? "none" : "inline-flex";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function goHome() {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  playTone("click"); renderHistory(); showScreen("screenHome");
+}
+function switchHomeTab(mode) {
+  playTone("click");
+  document.getElementById("tabGame").className = "mode-tab" + (mode === "game" ? " active-game" : "");
+  document.getElementById("tabExam").className = "mode-tab" + (mode === "exam" ? " active-exam" : "");
+  document.getElementById("listGame").style.display = mode === "game" ? "grid" : "none";
+  document.getElementById("listExam").style.display = mode === "exam" ? "grid" : "none";
+}
+function renderHomeCards() {
+  document.getElementById("listGame").innerHTML = DATA_BAI_HOC.map((b, idx) => `
+    <div class="item-card">
+      <div><div class="tag-row"><span class="tag tag-orange">🎮 Khởi động nhanh</span><span class="tag tag-teal">${b.thoiLuong}</span></div>
+      <h4>${b.ten}</h4><p>${b.moTa}</p></div>
+      <button class="btn btn-orange" onclick="startGame(${idx})">🚀 Bắt đầu (${b.cauHoi.length} câu)</button>
+    </div>`).join("");
+  document.getElementById("listExam").innerHTML = DATA_DE_THI.map((d, idx) => `
+    <div class="item-card">
+      <div><div class="tag-row"><span class="tag tag-blue">📝 Đề 3 phần chuẩn Bộ GD&amp;ĐT</span><span class="tag tag-purple">⏱️ ${d.thoiGianPhut} phút</span><span class="tag tag-teal">🎯 Thang 10,0đ</span></div>
+      <h4>${d.ten}</h4><p>${d.moTa}</p></div>
+      <button class="btn btn-primary" onclick="startExam(${idx})">✍️ Bắt đầu làm đề (${d.phan1.length + d.phan2.length + d.phan3.length} câu)</button>
+    </div>`).join("");
+}
+
+function startGame(lessonIdx) {
+  playTone("click");
+  const lesson = DATA_BAI_HOC[lessonIdx];
+  gState = { lessonIdx, lesson, qIdx: 0, score: 0, correctCount: 0, streak: 0, maxStreak: 0, startTime: Date.now(), answered: false };
+  document.getElementById("gameLessonTitle").textContent = lesson.ten;
+  showScreen("screenGame"); renderGameQuestion();
+}
+function replayGame() { if (gState) startGame(gState.lessonIdx); }
+function updateGameHUD() {
+  const total = gState.lesson.cauHoi.length;
+  document.getElementById("gameProgressTxt").textContent = `Câu ${gState.qIdx + 1} / ${total}`;
+  document.getElementById("gameScoreTxt").textContent = `⭐ ${gState.score} điểm`;
+  document.getElementById("gameStreakTxt").textContent = `🔥 Chuỗi: ${gState.streak}`;
+  document.getElementById("gameProgressFill").style.width = `${((gState.qIdx + (gState.answered ? 1 : 0)) / total) * 100}%`;
+}
+function renderGameQuestion() {
+  gState.answered = false;
+  const q = gState.lesson.cauHoi[gState.qIdx], letters = ["A", "B", "C", "D"];
+  const nextBtn = document.getElementById("btnGameNext");
+  nextBtn.disabled = true;
+  nextBtn.textContent = (gState.qIdx === gState.lesson.cauHoi.length - 1) ? "Xem kết quả 🏆" : "Tiếp theo ➡️";
+  updateGameHUD();
+  document.getElementById("gameQuestionArea").innerHTML = `
+    <div class="q-header"><span class="tag tag-orange">Trắc nghiệm nhanh</span><span class="tag tag-blue">Mức độ: ${q.mucDo}</span></div>
+    <div class="q-text">Câu ${gState.qIdx + 1}: ${q.de}</div>
+    <div class="options-grid">${q.phuongAn.map((pa, i) => `<button class="opt-btn" id="gOpt${i}" onclick="answerGameMCQ(${i})"><span class="opt-letter">${letters[i]}</span><span>${pa}</span></button>`).join("")}</div>
+    <div class="feedback-box" id="gameFeedback"></div>`;
+}
+function answerGameMCQ(chosenIdx) {
+  if (gState.answered) return;
+  gState.answered = true;
+  const q = gState.lesson.cauHoi[gState.qIdx], ok = chosenIdx === q.dapAn;
+  q.phuongAn.forEach((_, i) => {
+    const btn = document.getElementById("gOpt" + i); btn.disabled = true;
+    if (i === q.dapAn) btn.classList.add("correct"); else if (i === chosenIdx) btn.classList.add("wrong");
+  });
+  if (ok) { gState.score += 10; gState.correctCount += 1; gState.streak += 1; gState.maxStreak = Math.max(gState.maxStreak, gState.streak); playTone("ok"); }
+  else { gState.streak = 0; playTone("bad"); }
+  const fb = document.getElementById("gameFeedback");
+  fb.className = "feedback-box show " + (ok ? "is-right" : "is-wrong");
+  fb.innerHTML = `<b>${ok ? "🎉 Chính xác! (+10 điểm)" : "❌ Chưa chính xác!"}</b><br>💡 ${q.giaiThich}`;
+  document.getElementById("btnGameNext").disabled = false; updateGameHUD();
+}
+function nextGameQuestion() {
+  playTone("click");
+  if (gState.qIdx < gState.lesson.cauHoi.length - 1) { gState.qIdx += 1; renderGameQuestion(); }
+  else showGameResult();
+}
+function showGameResult() {
+  const total = gState.lesson.cauHoi.length, maxScore = total * 10, elapsedSec = Math.max(1, Math.round((Date.now() - gState.startTime) / 1000)), ratio = gState.correctCount / total;
+  let rank = "🌱 Tập Sự", trophy = "🧪", title = "Cố gắng thêm nhé!";
+  if (ratio >= 0.85) { rank = "🏆 Bậc Thầy Hóa Học"; trophy = "🏆"; title = "Xuất sắc!"; }
+  else if (ratio >= 0.6) { rank = "🌟 Nhà Hóa Học Tài Năng"; trophy = "🌟"; title = "Rất tốt!"; }
+  document.getElementById("gameTrophy").textContent = trophy;
+  document.getElementById("gameResultTitle").textContent = title;
+  document.getElementById("gameRankBadge").textContent = rank;
+  document.getElementById("resGameScore").textContent = `${gState.score} / ${maxScore}`;
+  document.getElementById("resGameCorrect").textContent = `${gState.correctCount} / ${total}`;
+  document.getElementById("resGameStreak").textContent = gState.maxStreak;
+  document.getElementById("resGameTime").textContent = formatSec(elapsedSec);
+  document.getElementById("gameHandbook").innerHTML = `<h3>📘 Cẩm Nang Ghi Nhớ – ${gState.lesson.ten}</h3><ul>${gState.lesson.camNang.map(i => `<li>${i}</li>`).join("")}</ul>`;
+  showScreen("screenGameResult"); playTone("win");
+  const stu = getStudentInfo();
+  sendToGoogleSheet({
+    hoTen: stu.name, lop: stu.cls, cheDo: "Khởi động nhanh", tenBai: gState.lesson.ten,
+    diemSo: Number(((gState.score / maxScore) * 10).toFixed(2)),
+    diemHienThi: `${gState.score}/${maxScore} (${gState.correctCount}/${total} câu)`,
+    chiTiet: `Đúng ${gState.correctCount}/${total}, Chuỗi: ${gState.maxStreak}`,
+    thoiGian: formatSec(elapsedSec), ngayGio: new Date().toLocaleString("vi-VN")
+  }, "gameSyncStatus");
+}
+
+function startExam(examIdx) {
+  playTone("click");
+  const exam = DATA_DE_THI[examIdx];
+  eState = { examIdx, exam, ans1: {}, ans2: {}, ans3: {}, submitted: false, startTime: Date.now(), remainSec: exam.thoiGianPhut * 60 };
+  exam.phan2.forEach((_, i) => { eState.ans2[i] = [null, null, null, null]; });
+  document.getElementById("examTitleChip").textContent = exam.ten;
+  document.getElementById("examResultSummary").style.display = "none";
+  document.getElementById("btnSubmitExam").style.display = "inline-flex";
+  document.getElementById("btnSubmitExamSide").style.display = "inline-flex";
+  renderExamBody(); updateExamProgress(); showScreen("screenExam");
+  if (examTimer) clearInterval(examTimer);
+  updateTimerUI();
+  examTimer = setInterval(() => {
+    eState.remainSec -= 1; updateTimerUI();
+    if (eState.remainSec <= 0) { clearInterval(examTimer); examTimer = null; submitExam(true); }
+  }, 1000);
+}
+function updateTimerUI() {
+  const chip = document.getElementById("examTimerChip");
+  chip.textContent = "⏱️ " + formatSec(Math.max(0, eState.remainSec));
+  chip.classList.toggle("danger", eState.remainSec <= 180);
+}
+function renderExamBody() {
+  const ex = eState.exam, p1W = ex.diemP1 || 0.25, p3W = ex.diemP3 || 0.25;
+  const letters = ["A", "B", "C", "D"], subLetters = ["a", "b", "c", "d"];
+  let html = ex.hangSo ? `<div class="const-strip">${ex.hangSo}</div>` : "";
+  html += `<div class="part-banner"><h3>PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (${ex.phan1.length} câu × ${p1W.toFixed(2).replace(".", ",")}đ = ${(ex.phan1.length * p1W).toFixed(2).replace(".", ",")} điểm)</h3><p>Mỗi câu hỏi thí sinh chỉ chọn một phương án đúng nhất.</p></div>`;
+  ex.phan1.forEach((q, i) => {
+    html += `<div class="q-card" id="exP1_${i}"><div class="q-header"><span class="tag tag-blue">Phần I • Câu ${i + 1}</span><span class="tag tag-teal">${q.mucDo}</span></div><div class="q-text">${q.de}</div><div class="options-grid${q.singleCol ? " single-col" : ""}">${q.pa.map((opt, oi) => `<button class="opt-btn" id="p1_${i}_${oi}" onclick="pickExamP1(${i}, ${oi})"><span class="opt-letter">${letters[oi]}</span><span>${opt}</span></button>`).join("")}</div><div class="feedback-box" id="fbP1_${i}"></div></div>`;
+  });
+  html += `<div class="part-banner"><h3>PHẦN II. Trắc nghiệm Đúng / Sai (${ex.phan2.length} câu × 1,0đ = ${ex.phan2.length},00 điểm)</h3><p>Thang điểm Bộ GD&amp;ĐT: 1 ý = 0,10; 2 ý = 0,25; 3 ý = 0,50; 4 ý = 1,00 điểm.</p></div>`;
+  ex.phan2.forEach((q, i) => {
+    html += `<div class="q-card" id="exP2_${i}"><div class="q-header"><span class="tag tag-purple">Phần II • Câu ${i + 1}</span><span class="tag tag-orange">Tối đa 1,0 điểm</span></div><div class="q-text">${q.de}</div><div class="tf-list">${q.y.map((item, yi) => `<div class="tf-row" id="p2row_${i}_${yi}"><div><b>${subLetters[yi]})</b> ${item.nd}</div><div class="tf-btns"><button class="tf-btn" id="p2_${i}_${yi}_t" onclick="pickExamP2(${i}, ${yi}, true)">Đúng</button><button class="tf-btn" id="p2_${i}_${yi}_f" onclick="pickExamP2(${i}, ${yi}, false)">Sai</button></div></div>`).join("")}</div><div class="feedback-box" id="fbP2_${i}"></div></div>`;
+  });
+  html += `<div class="part-banner"><h3>PHẦN III. Trắc nghiệm trả lời ngắn (${ex.phan3.length} câu × ${p3W.toFixed(2).replace(".", ",")}đ = ${(ex.phan3.length * p3W).toFixed(2).replace(".", ",")} điểm)</h3><p>Nhập kết quả dạng số (dấu phẩy hoặc dấu chấm đều được chấp nhận).</p></div>`;
+  ex.phan3.forEach((q, i) => {
+    html += `<div class="q-card" id="exP3_${i}"><div class="q-header"><span class="tag tag-teal">Phần III • Câu ${i + 1}</span><span class="tag tag-blue">${q.mucDo}</span></div><div class="q-text">${q.de}</div><div class="short-input-wrap"><input class="short-input" id="p3_${i}" type="text" maxlength="8" placeholder="Nhập đáp số..." oninput="inputExamP3(${i}, this.value)"><span id="p3AnsHint_${i}" style="font-size:13.5px; font-weight:700;"></span></div><div class="feedback-box" id="fbP3_${i}"></div></div>`;
+  });
+  document.getElementById("examQuestionsCol").innerHTML = html;
+  document.getElementById("navPart1").innerHTML = ex.phan1.map((_, i) => `<button class="nav-dot" id="dot1_${i}" onclick="scrollToEl('exP1_${i}')">${i + 1}</button>`).join("");
+  document.getElementById("navPart2").innerHTML = ex.phan2.map((_, i) => `<button class="nav-dot" id="dot2_${i}" onclick="scrollToEl('exP2_${i}')">${i + 1}</button>`).join("");
+  document.getElementById("navPart3").innerHTML = ex.phan3.map((_, i) => `<button class="nav-dot" id="dot3_${i}" onclick="scrollToEl('exP3_${i}')">${i + 1}</button>`).join("");
+}
+function scrollToEl(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+function pickExamP1(qIdx, optIdx) {
+  if (eState.submitted) return; playTone("click"); eState.ans1[qIdx] = optIdx;
+  for (let i = 0; i < 4; i++) document.getElementById(`p1_${qIdx}_${i}`).classList.toggle("selected", i === optIdx);
+  document.getElementById(`dot1_${qIdx}`).classList.add("done"); updateExamProgress();
+}
+function pickExamP2(qIdx, yIdx, val) {
+  if (eState.submitted) return; playTone("click"); eState.ans2[qIdx][yIdx] = val;
+  document.getElementById(`p2_${qIdx}_${yIdx}_t`).className = "tf-btn" + (val === true ? " picked-t" : "");
+  document.getElementById(`p2_${qIdx}_${yIdx}_f`).className = "tf-btn" + (val === false ? " picked-f" : "");
+  if (eState.ans2[qIdx].every(v => v !== null)) document.getElementById(`dot2_${qIdx}`).classList.add("done");
+  updateExamProgress();
+}
+function inputExamP3(qIdx, val) {
+  if (eState.submitted) return; eState.ans3[qIdx] = val;
+  document.getElementById(`dot3_${qIdx}`).classList.toggle("done", val.trim().length > 0); updateExamProgress();
+}
+function updateExamProgress() {
+  const ex = eState.exam, total = ex.phan1.length + ex.phan2.length + ex.phan3.length;
+  const d1 = Object.keys(eState.ans1).length, d2 = ex.phan2.filter((_, i) => eState.ans2[i].every(v => v !== null)).length, d3 = ex.phan3.filter((_, i) => (eState.ans3[i] || "").trim().length > 0).length;
+  document.getElementById("examDoneChip").textContent = `Đã làm: ${d1 + d2 + d3} / ${total}`;
+}
+function submitExam(autoTimeUp) {
+  if (eState.submitted) return;
+  if (!autoTimeUp && !confirm("Em chắc chắn muốn nộp bài và xem điểm chi tiết ngay bây giờ?")) return;
+  eState.submitted = true;
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  const elapsedSec = Math.max(1, Math.round((Date.now() - eState.startTime) / 1000)), ex = eState.exam;
+  const p1W = ex.diemP1 || 0.25, p3W = ex.diemP3 || 0.25;
+  let s1 = 0, c1 = 0, s2 = 0, c2Full = 0, s3 = 0, c3 = 0;
+  ex.phan1.forEach((q, i) => {
+    const picked = eState.ans1[i], ok = picked === q.da;
+    if (ok) { s1 += p1W; c1 += 1; }
+    for (let oi = 0; oi < 4; oi++) {
+      const btn = document.getElementById(`p1_${i}_${oi}`); btn.disabled = true; btn.classList.remove("selected");
+      if (oi === q.da) btn.classList.add("correct"); else if (oi === picked) btn.classList.add("wrong");
+    }
+    document.getElementById(`dot1_${i}`).className = "nav-dot " + (ok ? "ok" : "bad");
+    const fb = document.getElementById(`fbP1_${i}`); fb.className = "feedback-box show " + (ok ? "is-right" : "is-wrong");
+    fb.innerHTML = `<b>${ok ? `✅ Đúng (+${p1W.toFixed(2).replace(".", ",")}đ)` : "❌ Chưa đúng"}</b> • 💡 ${q.gt}`;
+  });
+  const tfScale = [0, 0.1, 0.25, 0.5, 1.0];
+  ex.phan2.forEach((q, i) => {
+    let subOk = 0;
+    q.y.forEach((item, yi) => {
+      const ok = eState.ans2[i][yi] === item.da; if (ok) subOk += 1;
+      document.getElementById(`p2_${i}_${yi}_t`).disabled = true; document.getElementById(`p2_${i}_${yi}_f`).disabled = true;
+      document.getElementById(`p2row_${i}_${yi}`).classList.add(ok ? "ok" : "bad");
+    });
+    const pt = tfScale[subOk]; s2 += pt; if (subOk === 4) c2Full += 1;
+    document.getElementById(`dot2_${i}`).className = "nav-dot " + (subOk === 4 ? "ok" : (subOk >= 1 ? "partial" : "bad"));
+    const fb = document.getElementById(`fbP2_${i}`); fb.className = "feedback-box show " + (subOk === 4 ? "is-right" : "is-wrong");
+    fb.innerHTML = `<b>Đúng ${subOk}/4 ý (+${pt.toFixed(2).replace(".", ",")}đ)</b><br>💡 ${q.gt}`;
+  });
+  ex.phan3.forEach((q, i) => {
+    const inp = document.getElementById(`p3_${i}`); inp.disabled = true;
+    const ok = normalizeNum(eState.ans3[i]) === normalizeNum(q.da);
+    if (ok) { s3 += p3W; c3 += 1; }
+    inp.classList.add(ok ? "ok" : "bad");
+    document.getElementById(`p3AnsHint_${i}`).innerHTML = ok ? `<span style="color:var(--green)">✅ Đáp số đúng: ${q.da}</span>` : `<span style="color:var(--red)">❌ Đáp số đúng: ${q.da}</span>`;
+    document.getElementById(`dot3_${i}`).className = "nav-dot " + (ok ? "ok" : "bad");
+    const fb = document.getElementById(`fbP3_${i}`); fb.className = "feedback-box show " + (ok ? "is-right" : "is-wrong");
+    fb.innerHTML = `<b>${ok ? `✅ Đúng (+${p3W.toFixed(2).replace(".", ",")}đ)` : "❌ Chưa đúng"}</b> • 💡 ${q.gt}`;
+  });
+  const totalScore = Number((s1 + s2 + s3).toFixed(2));
+  document.getElementById("btnSubmitExam").style.display = "none";
+  document.getElementById("btnSubmitExamSide").style.display = "none";
+  let rank = "🌱 Cần ôn lại kiến thức nền", trophy = "📘";
+  if (totalScore >= 8.5) { rank = "🏆 Xuất sắc (Mức Giỏi)"; trophy = "🏆"; }
+  else if (totalScore >= 6.5) { rank = "🌟 Khá tốt"; trophy = "🌟"; }
+  else if (totalScore >= 5.0) { rank = "👍 Đạt yêu cầu"; trophy = "👍"; }
+  const sumBox = document.getElementById("examResultSummary"); sumBox.style.display = "block";
+  sumBox.innerHTML = `
+    <div class="result-hero">
+      <div class="trophy">${trophy}</div>
+      <h2 style="color:var(--navy); font-size:20px;">KẾT QUẢ ${ex.ten.toUpperCase()}</h2>
+      <div class="rank-pill">${rank}</div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--red);">${totalScore.toFixed(2).replace(".", ",")} / 10</div><div class="stat-lbl">TỔNG ĐIỂM</div></div>
+        <div class="stat-box"><div class="stat-val">${s1.toFixed(2).replace(".", ",")} / ${(ex.phan1.length * p1W).toFixed(2).replace(".", ",")}</div><div class="stat-lbl">Phần I (${c1}/${ex.phan1.length})</div></div>
+        <div class="stat-box"><div class="stat-val">${s2.toFixed(2).replace(".", ",")} / ${ex.phan2.length},00</div><div class="stat-lbl">Phần II (trọn ${c2Full}/${ex.phan2.length})</div></div>
+        <div class="stat-box"><div class="stat-val">${s3.toFixed(2).replace(".", ",")} / ${(ex.phan3.length * p3W).toFixed(2).replace(".", ",")}</div><div class="stat-lbl">Phần III (${c3}/${ex.phan3.length})</div></div>
+      </div>
+      <div style="margin-bottom:10px; font-size:13.5px; color:var(--muted);">⏱️ Thời gian: <b>${formatSec(elapsedSec)}</b> • Kéo xuống để xem lời giải chi tiết.</div>
+      <div id="examSyncStatus" class="sync-banner sync-local"></div>
+      <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startExam(${eState.examIdx})">🔄 Làm lại đề</button>
+        <a class="btn btn-outline" href="../index.html" style="text-decoration:none;">📚 Chọn bài khác</a>
+      </div>
+    </div>`;
+  window.scrollTo({ top: 0, behavior: "smooth" }); playTone("win");
+  const stu = getStudentInfo();
+  sendToGoogleSheet({
+    hoTen: stu.name, lop: stu.cls, cheDo: "Luyện đề 3 phần", tenBai: ex.ten, diemSo: totalScore,
+    diemHienThi: `${totalScore.toFixed(2).replace(".", ",")}/10 điểm`,
+    chiTiet: `PI: ${s1.toFixed(2)} (${c1}/${ex.phan1.length}) | PII: ${s2.toFixed(2)} | PIII: ${s3.toFixed(2)} (${c3}/${ex.phan3.length})`,
+    thoiGian: formatSec(elapsedSec), ngayGio: new Date().toLocaleString("vi-VN")
+  }, "examSyncStatus");
+}
+
+renderHomeCards();
+loadStudentInfo();
+</script>
+</body>
+</html>

@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hóa học 12 (KNTT) – Bài 25: Nguyên tố nhóm IIA | Hóa học Thầy Thắng</title>
+<style>
+  :root {
+    --bg-1: #eef6ff;
+    --bg-2: #f4fbf8;
+    --bg-3: #fff8ee;
+    --card: #ffffff;
+    --navy: #0f294a;
+    --primary: #1d4ed8;
+    --primary-light: #dbeafe;
+    --teal: #0e7490;
+    --teal-light: #cffafe;
+    --orange: #f97316;
+    --orange-light: #ffedd5;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 20px;
+    --shadow: 0 12px 32px rgba(15, 41, 74, 0.09);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+    min-height: 100vh;
+    padding: 14px;
+    line-height: 1.58;
+    overflow-x: hidden;
+  }
+
+  .bg-bubbles {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .bubble {
+    position: absolute; border-radius: 50%; opacity: 0.28; filter: blur(2px);
+    animation: floatY 9s ease-in-out infinite;
+  }
+  .b1 { width: 180px; height: 180px; background: #93c5fd; top: -40px; left: -30px; }
+  .b2 { width: 140px; height: 140px; background: #5eead4; bottom: 8%; right: -25px; animation-delay: 2s; }
+  .b3 { width: 110px; height: 110px; background: #fdba74; top: 45%; left: 3%; animation-delay: 4s; }
+  .b4 { width: 120px; height: 120px; background: #c4b5fd; top: 10%; right: 8%; animation-delay: 1s; }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-16px) scale(1.04); }
+  }
+
+  .app-shell {
+    position: relative; z-index: 1;
+    max-width: 1000px; margin: 0 auto;
+    background: var(--card);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,0.85);
+    overflow: hidden;
+  }
+
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px 20px;
+    background: linear-gradient(90deg, #0f294a 0%, #1e3a8a 60%, #0e7490 100%);
+    color: #fff;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(255,255,255,0.16);
+    display: grid; place-items: center; font-size: 22px;
+    border: 1px solid rgba(255,255,255,0.28);
+  }
+  .brand-title { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
+  .brand-sub { font-size: 12px; opacity: 0.9; }
+
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.14);
+    color: #fff; padding: 7px 13px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all .18s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill-btn:hover { background: rgba(255,255,255,0.25); transform: translateY(-1px); }
+
+  .content { padding: 22px; }
+
+  /* Student Info Strip */
+  .student-bar {
+    display: grid; grid-template-columns: 1.4fr 0.8fr auto; gap: 10px; align-items: end;
+    background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 14px 16px; margin-bottom: 18px;
+  }
+  .field label {
+    display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%; padding: 9px 12px; border-radius: 10px;
+    border: 1.5px solid #cbd5e1; font-size: 14px; font-family: inherit; background: #fff;
+  }
+  .field input:focus, .field select:focus {
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,0.12);
+  }
+  .sheet-status {
+    font-size: 12px; padding: 8px 12px; border-radius: 10px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .sheet-on { background: var(--green-bg); color: #166534; }
+  .sheet-off { background: var(--amber-bg); color: #92400e; }
+
+  /* Lesson intro card */
+  .lesson-banner {
+    background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+    border: 1.5px solid #bae6fd;
+    border-left: 5px solid var(--teal);
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+  }
+  .lesson-banner .eyebrow {
+    font-size: 11.5px; font-weight: 800; color: #c67d28; letter-spacing: 0.4px; text-transform: uppercase;
+  }
+  .lesson-banner h2 {
+    font-size: 20px; color: var(--navy); margin: 3px 0 5px;
+  }
+  .lesson-banner p { font-size: 13.5px; color: #334155; }
+
+  /* Mode Switcher */
+  .mode-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+  }
+  .mode-tab {
+    border: 2px solid var(--border); background: #fff; border-radius: 18px;
+    padding: 16px; text-align: left; cursor: pointer; transition: all .2s ease;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .mode-tab:hover { transform: translateY(-2px); border-color: #93c5fd; }
+  .mode-tab.active-game {
+    border-color: var(--orange); background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+    box-shadow: 0 8px 20px rgba(249,115,22,0.14);
+  }
+  .mode-tab.active-exam {
+    border-color: var(--primary); background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+    box-shadow: 0 8px 20px rgba(29,78,216,0.14);
+  }
+  .mode-icon {
+    width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center;
+    font-size: 25px; flex-shrink: 0;
+  }
+  .mode-tab h3 { font-size: 16px; color: var(--navy); margin-bottom: 3px; }
+  .mode-tab p { font-size: 13px; color: var(--muted); }
+
+  /* Cards Grid */
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px;
+  }
+  .item-card {
+    border: 1.5px solid var(--border); border-radius: 18px; padding: 18px;
+    background: #fff; display: flex; flex-direction: column; justify-content: space-between;
+    transition: all .2s ease; position: relative; overflow: hidden;
+  }
+  .item-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,41,74,0.08); border-color: #93c5fd; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .tag-blue { background: var(--primary-light); color: var(--primary); }
+  .tag-teal { background: var(--teal-light); color: #0e7490; }
+  .tag-orange { background: var(--orange-light); color: #c2410c; }
+  .tag-purple { background: var(--purple-light); color: var(--purple); }
+  .item-card h4 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+  .item-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+
+  /* Buttons 3D tactile */
+  .btn {
+    border: none; border-radius: 13px; padding: 11px 18px; font-size: 14.5px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all .15s ease; font-family: inherit;
+  }
+  .btn:active { transform: translateY(2px); }
+  .btn-orange { background: var(--orange); color: #fff; box-shadow: 0 4px 0 #c2410c; }
+  .btn-orange:hover { background: #ea580c; }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 0 #1e40af; }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-teal { background: var(--teal); color: #fff; box-shadow: 0 4px 0 #155e75; }
+  .btn-teal:hover { background: #155e75; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
+  .btn-outline:hover { background: #f8fafc; border-color: var(--primary); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none; }
+
+  /* History box */
+  .history-box {
+    margin-top: 20px; background: #f8fafc; border: 1px dashed #cbd5e1;
+    border-radius: 16px; padding: 14px 16px;
+  }
+  .history-box h4 { font-size: 14px; color: var(--navy); margin-bottom: 8px; }
+  .history-list { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .history-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    background: #fff; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+  }
+
+  /* Chemistry formatting helpers */
+  .chem { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; white-space: nowrap; }
+  .chem sub, .chem sup { font-size: 0.72em; line-height: 0; }
+  .ox-wrap {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: bottom; line-height: 1.05; margin: 0 1px;
+  }
+  .ox-num { font-size: 0.68em; font-weight: 800; color: var(--red); }
+  .rxn-arrow {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 5px; line-height: 1;
+  }
+  .rxn-cond { font-size: 0.72em; color: var(--primary); font-weight: 700; margin-bottom: -2px; }
+
+  /* Constants strip & Data tables */
+  .const-strip {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #64748b;
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+    font-size: 13.5px; color: #334155; font-style: italic;
+  }
+  .data-table-wrap { overflow-x: auto; margin: 12px 0; }
+  .data-table {
+    width: 100%; border-collapse: collapse; font-size: 14px;
+    border: 1.5px solid #1b365d; background: #fff;
+  }
+  .data-table th {
+    background: #ebf1f8; color: #1b365d; font-weight: 700;
+    padding: 9px 10px; border: 1px solid #d0d7de; text-align: center;
+  }
+  .data-table td {
+    padding: 8px 10px; border: 1px solid #d0d7de; text-align: center; color: var(--text);
+  }
+  .data-table td:first-child, .data-table th:first-child { text-align: left; font-weight: 600; }
+
+  /* HUD & Screens */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn .25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hud {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 12px 16px; margin-bottom: 14px;
+  }
+  .hud-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 999px;
+    padding: 5px 12px; font-size: 13.5px; font-weight: 700; color: var(--navy);
+  }
+  .chip-timer { background: #eff6ff; border-color: #93c5fd; color: var(--primary); }
+  .chip-timer.danger { background: var(--red-bg); border-color: #fca5a5; color: var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+  .progress-track {
+    height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--orange), #f59e0b, var(--teal));
+    transition: width .35s ease;
+  }
+
+  /* Question Box */
+  .q-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 20px;
+    padding: 20px; margin-bottom: 16px;
+  }
+  .q-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+  }
+  .q-text { font-size: 15.8px; font-weight: 600; color: var(--navy); margin-bottom: 14px; }
+  .q-list { margin: 8px 0 8px 18px; font-weight: 500; }
+  .q-list li { margin-bottom: 4px; }
+
+  .svg-stage {
+    background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1.5px solid #dbeafe; border-radius: 16px; padding: 12px;
+    margin-bottom: 14px; display: flex; justify-content: center; align-items: center;
+  }
+  .svg-stage svg { max-width: 100%; height: auto; max-height: 170px; }
+
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .options-grid.single-col { grid-template-columns: 1fr; }
+  .opt-btn {
+    border: 2px solid var(--border); background: #fff; border-radius: 14px;
+    padding: 12px 14px; text-align: left; cursor: pointer; font-size: 14.8px;
+    display: flex; align-items: flex-start; gap: 10px; transition: all .16s ease;
+    font-family: inherit; color: var(--text);
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; transform: translateY(-1px); }
+  .opt-letter {
+    width: 28px; height: 28px; border-radius: 9px; background: #eff6ff; color: var(--primary);
+    font-weight: 800; display: grid; place-items: center; flex-shrink: 0; font-size: 13.5px;
+  }
+  .opt-btn.selected { border-color: var(--primary); background: #eff6ff; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-bg); color: #14532d; }
+  .opt-btn.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); color: #7f1d1d; animation: shake .3s ease; }
+  .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* Step Ordering Puzzle */
+  .order-slots { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+  .order-slot {
+    border: 2px dashed #94a3b8; border-radius: 12px; padding: 11px 14px;
+    background: #f8fafc; min-height: 48px; display: flex; align-items: center; gap: 10px;
+    cursor: pointer; transition: all .15s;
+  }
+  .order-slot.filled { border-style: solid; border-color: var(--primary); background: #eff6ff; }
+  .order-slot.correct { border-color: var(--green); background: var(--green-bg); }
+  .order-slot.wrong { border-color: var(--red); background: var(--red-bg); }
+  .slot-num {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff;
+    font-weight: 800; font-size: 13px; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .order-pool { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pool-chip {
+    border: 2px solid #cbd5e1; background: #fff; border-radius: 12px; padding: 11px 13px;
+    font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; transition: all .15s;
+    font-family: inherit; color: var(--text);
+  }
+  .pool-chip:hover:not(:disabled) { border-color: var(--orange); background: #fff7ed; }
+  .pool-chip:disabled { opacity: 0.35; cursor: default; }
+
+  /* Matching Mini-game */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-item {
+    border: 2px solid var(--border); background: #fff; border-radius: 12px; padding: 11px 13px;
+    font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; transition: all .15s;
+    font-family: inherit;
+  }
+  .match-item.picked { border-color: var(--orange); background: #fff7ed; box-shadow: 0 0 0 3px rgba(249,115,22,0.16); }
+  .match-item.paired { border-color: var(--teal); background: var(--teal-light); color: #115e59; }
+  .match-item.correct { border-color: var(--green); background: var(--green-bg); }
+  .match-item.wrong { border-color: var(--red); background: var(--red-bg); }
+
+  /* Feedback box */
+  .feedback-box {
+    display: none; margin-top: 14px; padding: 14px 16px; border-radius: 14px; font-size: 14.2px;
+    border-left: 5px solid var(--teal); background: #f0fdfa;
+  }
+  .feedback-box.show { display: block; animation: fadeIn .2s ease; }
+  .feedback-box.is-wrong { border-left-color: var(--red); background: #fef2f2; }
+  .feedback-box.is-right { border-left-color: var(--green); background: #f0fdf4; }
+
+  /* Exam Mode Layout */
+  .exam-layout { display: grid; grid-template-columns: 1fr 236px; gap: 16px; align-items: start; }
+  .exam-sidebar {
+    position: sticky; top: 14px; background: #f8fafc; border: 1.5px solid var(--border);
+    border-radius: 18px; padding: 14px;
+  }
+  .exam-sidebar h4 { font-size: 13.5px; color: var(--navy); margin-bottom: 10px; }
+  .nav-group-title { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 8px 0 5px; text-transform: uppercase; }
+  .nav-dots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .nav-dot {
+    height: 30px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff;
+    font-size: 12px; font-weight: 700; cursor: pointer; color: var(--navy);
+  }
+  .nav-dot.done { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .nav-dot.ok { background: var(--green); border-color: var(--green); color: #fff; }
+  .nav-dot.partial { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .nav-dot.bad { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .part-banner {
+    background: linear-gradient(90deg, #eff6ff, #f0fdfa);
+    border-left: 5px solid var(--teal);
+    padding: 12px 15px; border-radius: 12px; margin: 18px 0 12px;
+  }
+  .part-banner:first-child { margin-top: 0; }
+  .part-banner h3 { font-size: 15.5px; color: var(--navy); }
+  .part-banner p { font-size: 12.5px; color: var(--muted); }
+
+  /* True/False table */
+  .tf-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .tf-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+    padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 12px; background: #fcfcfd;
+  }
+  .tf-row.ok { border-color: var(--green); background: #f0fdf4; }
+  .tf-row.bad { border-color: var(--red); background: #fef2f2; }
+  .tf-btns { display: flex; gap: 6px; }
+  .tf-btn {
+    padding: 6px 13px; border-radius: 9px; border: 1.5px solid #cbd5e1; background: #fff;
+    font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+  .tf-btn.picked-t { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .tf-btn.picked-f { background: var(--orange); border-color: var(--orange); color: #fff; }
+
+  /* Short answer */
+  .short-input-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+  .short-input {
+    width: 190px; padding: 10px 14px; border-radius: 12px; border: 2px solid #cbd5e1;
+    font-size: 16px; font-weight: 700; color: var(--navy); font-family: inherit;
+  }
+  .short-input:focus { outline: none; border-color: var(--primary); }
+  .short-input.ok { border-color: var(--green); background: var(--green-bg); }
+  .short-input.bad { border-color: var(--red); background: var(--red-bg); }
+
+  /* Result Panel */
+  .result-hero {
+    text-align: center; padding: 24px 18px; border-radius: 22px;
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 55%, #fff7ed 100%);
+    border: 2px solid #dbeafe; margin-bottom: 18px;
+  }
+  .trophy { font-size: 56px; margin-bottom: 6px; }
+  .rank-pill {
+    display: inline-block; padding: 6px 16px; border-radius: 999px;
+    background: var(--navy); color: #fff; font-weight: 800; font-size: 14px; margin: 8px 0 14px;
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;
+    max-width: 700px; margin: 0 auto 16px;
+  }
+  .stat-box {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px;
+  }
+  .stat-val { font-size: 21px; font-weight: 800; color: var(--primary); }
+  .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .handbook {
+    background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 18px;
+    padding: 18px; margin-bottom: 18px;
+  }
+  .handbook h3 { color: #92400e; font-size: 16.5px; margin-bottom: 10px; }
+  .handbook ul { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; }
+
+  .sync-banner {
+    padding: 11px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+    margin: 12px auto 0; max-width: 580px;
+  }
+  .sync-ok { background: var(--green-bg); color: #166534; }
+  .sync-wait { background: var(--primary-light); color: #1e40af; }
+  .sync-local { background: var(--amber-bg); color: #92400e; }
+
+  .confetti-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 99; overflow: hidden; }
+  .confetti {
+    position: absolute; top: -16px; width: 10px; height: 14px; border-radius: 3px;
+    animation: fall 2.6s linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(540deg); opacity: 0.2; }
+  }
+
+  .app-footer {
+    text-align: center; padding: 12px 18px; font-size: 12px; color: var(--muted);
+    background: #f8fafc; border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 820px) {
+    .student-bar { grid-template-columns: 1fr; }
+    .mode-tabs, .options-grid, .order-pool, .match-grid, .exam-layout { grid-template-columns: 1fr; }
+    .exam-sidebar { position: static; order: -1; }
+    .content { padding: 14px; }
+    .topbar { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-bubbles">
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+</div>
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<div class="app-shell">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">⚗️</div>
+      <div>
+        <div class="brand-title">HÓA HỌC THẦY THẮNG • Trường THPT số 1 Bảo Thắng</div>
+        <div class="brand-sub">Hóa học 12 (KNTT) • Chương 7 • Bài 25: Nguyên tố nhóm IIA</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="pill-btn" href="../index.html" style="text-decoration:none;">📚 Danh mục bài</a>
+      <button class="pill-btn" id="btnSound" onclick="toggleSound()">🔊 Âm thanh: Bật</button>
+      <button class="pill-btn" id="btnHome" onclick="goHome()" style="display:none;">🏠 Trang chủ</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- MÀN HÌNH 1: TRANG CHỦ -->
+    <section id="screenHome" class="screen active">
+      <div class="student-bar">
+        <div class="field">
+          <label for="inpName">👤 Họ và tên học sinh (để ghi nhận điểm)</label>
+          <input id="inpName" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" oninput="saveStudentInfo()">
+        </div>
+        <div class="field">
+          <label for="inpClass">🏫 Lớp</label>
+          <select id="inpClass" onchange="saveStudentInfo()">
+            <option value="12A1" selected>12A1</option>
+            <option value="12A2">12A2</option>
+            <option value="12A3">12A3</option>
+            <option value="12A4">12A4</option>
+            <option value="12A5">12A5</option>
+            <option value="12A6">12A6</option>
+            <option value="12A7">12A7</option>
+            <option value="12A8">12A8</option>
+            <option value="Khác">Lớp khác</option>
+          </select>
+        </div>
+        <div id="sheetBadge" class="sheet-status sheet-off">🟡 Tự luyện (chưa gắn Sheet)</div>
+      </div>
+
+      <div class="lesson-banner">
+        <div class="eyebrow">CHƯƠNG 7 • NGUYÊN TỐ NHÓM IA VÀ NHÓM IIA</div>
+        <h2>Bài 25. Nguyên tố nhóm IIA</h2>
+        <p><b>Mục tiêu:</b> Nắm vững cấu tạo, tính chất vật lí, tính chất hóa học của đơn chất và hợp chất kim loại nhóm IIA (độ tan hydroxide/muối, độ bền nhiệt muối carbonate và nitrate); vận dụng giải quyết các vấn đề thực tiễn về thạch cao, đá vôi và làm mềm nước cứng.</p>
+      </div>
+
+      <div class="mode-tabs">
+        <button class="mode-tab active-exam" id="tabExam" onclick="switchHomeTab('exam')">
+          <div class="mode-icon" style="background:#dbeafe;">📝</div>
+          <div>
+            <h3>Chế độ 2: Luyện đề chuẩn 3 phần</h3>
+            <p>18 câu Phần I (4,5đ) + 4 câu Đúng/Sai (4,0đ) + 6 câu Trả lời ngắn (1,5đ) • 50 phút.</p>
+          </div>
+        </button>
+        <button class="mode-tab" id="tabGame" onclick="switchHomeTab('game')">
+          <div class="mode-icon" style="background:#ffedd5;">🎮</div>
+          <div>
+            <h3>Chế độ 1: Học & Game theo bài</h3>
+            <p>8 thử thách tương tác kèm sơ đồ SVG, xếp thứ tự, ghép cặp & Cẩm nang ghi nhớ.</p>
+          </div>
+        </button>
+      </div>
+
+      <div id="listExam" class="cards-grid"></div>
+      <div id="listGame" class="cards-grid" style="display:none;"></div>
+
+      <div class="history-box" id="historyBox" style="display:none;">
+        <h4>📊 Lịch sử làm bài gần đây trên thiết bị này</h4>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 2: CHƠI GAME THEO BÀI -->
+    <section id="screenGame" class="screen">
+      <div class="hud">
+        <div class="hud-chips">
+          <span class="chip" id="gameLessonTitle">Bài 25. Nguyên tố nhóm IIA</span>
+          <span class="chip" id="gameProgressTxt">Câu 1 / 8</span>
+        </div>
+        <div class="hud-chips">
+          <span class="chip" id="gameScoreTxt">⭐ 0 điểm</span>
+          <span class="chip" id="gameStreakTxt">🔥 Chuỗi: 0</span>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="gameProgressFill"></div></div>
+
+      <div class="q-card" id="gameQuestionArea"></div>
+
+      <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="goHome()">⬅️ Về Trang chủ</button>
+        <button class="btn btn-orange" id="btnGameNext" onclick="nextGameQuestion()" disabled>Tiếp theo ➡️</button>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 3: KẾT QUẢ GAME + CẨM NANG -->
+    <section id="screenGameResult" class="screen">
+      <div class="result-hero">
+        <div class="trophy" id="gameTrophy">🏆</div>
+        <h2 id="gameResultTitle" style="color:var(--navy); font-size:22px;">Hoàn thành xuất sắc!</h2>
+        <div class="rank-pill" id="gameRankBadge">Danh hiệu</div>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-val" id="resGameScore">0 / 80</div><div class="stat-lbl">Tổng điểm</div></div>
+          <div class="stat-box"><div class="stat-val" id="resGameCorrect">0 / 8</div><div class="stat-lbl">Số câu đúng</div></div>
+          <div class="stat-box"><div class="stat-val" id="resGameStreak">0</div><div class="stat-lbl">Chuỗi dài nhất</div></div>
+          <div class="stat-box"><div class="stat-val" id="resGameTime">00:00</div><div class="stat-lbl">Thời gian</div></div>
+        </div>
+        <div id="gameSyncStatus" class="sync-banner sync-local"></div>
+      </div>
+
+      <div class="handbook" id="gameHandbook"></div>
+
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-orange" onclick="replayGame()">🔄 Chơi lại thử thách</button>
+        <button class="btn btn-primary" onclick="startExam(0)">📝 Chuyển sang Luyện đề 28 câu</button>
+        <button class="btn btn-outline" onclick="goHome()">🏠 Về Trang chủ</button>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 4: LUYỆN ĐỀ 3 PHẦN -->
+    <section id="screenExam" class="screen">
+      <div class="hud">
+        <div class="hud-chips">
+          <span class="chip" id="examTitleChip">Bài 25. Nguyên tố nhóm IIA</span>
+          <span class="chip" id="examDoneChip">Đã làm: 0 / 28</span>
+        </div>
+        <div class="hud-chips">
+          <span class="chip chip-timer" id="examTimerChip">⏱️ 50:00</span>
+          <button class="btn btn-teal" id="btnSubmitExam" onclick="submitExam(false)" style="padding:8px 15px; font-size:13.5px;">📤 Nộp bài & Chấm điểm</button>
+        </div>
+      </div>
+
+      <div id="examResultSummary" style="display:none;"></div>
+
+      <div class="exam-layout">
+        <div id="examQuestionsCol"></div>
+        <aside class="exam-sidebar">
+          <h4>🧭 Bảng chuyển câu nhanh</h4>
+          <div class="nav-group-title">Phần I – Trắc nghiệm (18 câu)</div>
+          <div class="nav-dots" id="navPart1"></div>
+          <div class="nav-group-title">Phần II – Đúng / Sai (4 câu)</div>
+          <div class="nav-dots" id="navPart2"></div>
+          <div class="nav-group-title">Phần III – Trả lời ngắn (6 câu)</div>
+          <div class="nav-dots" id="navPart3"></div>
+          <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-teal" id="btnSubmitExamSide" onclick="submitExam(false)">📤 Nộp bài</button>
+            <button class="btn btn-outline" onclick="goHome()">🏠 Thoát ra Trang chủ</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    HÓA HỌC THẦY THẮNG • Trường THPT số 1 Bảo Thắng • Tài liệu dạy thêm & Ôn tập chuẩn Chương trình GDPT 2018
+  </footer>
+</div>
+
+<script>
+/* ============================================================================
+   1. CẤU HÌNH KẾT NỐI GOOGLE SHEET (THẦY CHỈ CẦN DÁN LINK VÀO 1 DÒNG DUY NHẤT)
+   ============================================================================ */
+const GOOGLE_SHEET_WEBAPP_URL = ""; // Ví dụ: "https://script.google.com/macros/s/AKfycb.../exec"
+
+/* ============================================================================
+   2. KHO HÌNH VẼ SVG TRỰC QUAN BÀI 25: NGUYÊN TỐ NHÓM IIA (100% OFFLINE)
+   ============================================================================ */
+const CHEM_SVG = {
+  flameIIA: `<svg viewBox="0 0 420 135" xmlns="http://www.w3.org/2000/svg">
+    <rect x="6" y="6" width="408" height="123" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="210" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#0f294a">THỬ MÀU NGỌN LỬA ĐẶC TRƯNG HỢP CHẤT NHÓM IIA</text>
+    <!-- Ca2+ -->
+    <g transform="translate(75, 76)">
+      <path d="M0 -34 C16 -14 18 6 0 18 C-18 6 -16 -14 0 -34 Z" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M0 -18 C8 -6 8 6 0 14 C-8 6 -8 -6 0 -18 Z" fill="#fde047"/>
+      <text x="0" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">Ca²⁺: Đỏ cam</text>
+    </g>
+    <!-- Sr2+ -->
+    <g transform="translate(210, 76)">
+      <path d="M0 -34 C16 -14 18 6 0 18 C-18 6 -16 -14 0 -34 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+      <path d="M0 -18 C8 -6 8 6 0 14 C-8 6 -8 -6 0 -18 Z" fill="#fca5a5"/>
+      <text x="0" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">Sr²⁺: Đỏ son</text>
+    </g>
+    <!-- Ba2+ -->
+    <g transform="translate(345, 76)">
+      <path d="M0 -34 C16 -14 18 6 0 18 C-18 6 -16 -14 0 -34 Z" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+      <path d="M0 -18 C8 -6 8 6 0 14 C-8 6 -8 -6 0 -18 Z" fill="#bbf7d0"/>
+      <text x="0" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">Ba²⁺: Màu lục</text>
+    </g>
+  </svg>`,
+
+  solubilityTrend: `<svg viewBox="0 0 420 135" xmlns="http://www.w3.org/2000/svg">
+    <rect x="6" y="6" width="408" height="123" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <text x="210" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f294a">QUY LUẬT NGƯỢC CHIỀU ĐỘ TAN Ở 20 °C (Mg → Ca → Sr → Ba)</text>
+    <!-- Row 1: M(OH)2 -->
+    <rect x="20" y="38" width="120" height="34" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="80" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">M(OH)₂</text>
+    <line x1="152" y1="55" x2="380" y2="55" stroke="#16a34a" stroke-width="4"/>
+    <polygon points="392,55 378,47 378,63" fill="#16a34a"/>
+    <text x="270" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">TĂNG DẦN: 0,00125 → 0,173 → 1,77 → 3,89 g/100g H₂O</text>
+    <!-- Row 2: MSO4 -->
+    <rect x="20" y="84" width="120" height="34" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="80" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">MSO₄</text>
+    <line x1="152" y1="101" x2="380" y2="101" stroke="#dc2626" stroke-width="4"/>
+    <polygon points="392,101 378,93 378,109" fill="#dc2626"/>
+    <text x="270" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">GIẢM DẦN: 33,7 → 0,20 → 0,0132 → 0,0028 g/100g H₂O</text>
+  </svg>`,
+
+  carbonateThermal: `<svg viewBox="0 0 420 135" xmlns="http://www.w3.org/2000/svg">
+    <rect x="6" y="6" width="408" height="123" rx="14" fill="#ffffff" stroke="#fde68a" stroke-width="2"/>
+    <text x="210" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">ĐỘ BỀN NHIỆT MUỐI CARBONATE: MCO₃(s) → MO(s) + CO₂(g)</text>
+    <rect x="28" y="80" width="66" height="32" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="61" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">MgCO₃</text>
+    <text x="61" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">540 °C</text>
+
+    <rect x="122" y="66" width="66" height="46" rx="6" fill="#fdba74" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="155" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">CaCO₃</text>
+    <text x="155" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">900 °C</text>
+
+    <rect x="216" y="52" width="66" height="60" rx="6" fill="#fb923c" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="249" y="88" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">SrCO₃</text>
+    <text x="249" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">1150 °C</text>
+
+    <rect x="310" y="38" width="66" height="74" rx="6" fill="#ea580c" stroke="#9a3412" stroke-width="1.5"/>
+    <text x="343" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">BaCO₃</text>
+    <text x="343" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">1360 °C</text>
+  </svg>`,
+
+  hardWaterCycle: `<svg viewBox="0 0 420 135" xmlns="http://www.w3.org/2000/svg">
+    <rect x="6" y="6" width="408" height="123" rx="14" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+    <text x="210" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0e7490">PHÂN LOẠI NƯỚC CỨNG (NHIỀU Ca²⁺, Mg²⁺) &amp; LÀM MỀM</text>
+    <rect x="18" y="38" width="120" height="76" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="78" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">Tạm thời</text>
+    <text x="78" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Anion: HCO₃⁻</text>
+    <text x="78" y="96" text-anchor="middle" font-size="11" fill="#0e7490">Đun sôi / Ca(OH)₂</text>
+
+    <rect x="150" y="38" width="120" height="76" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="210" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Vĩnh cửu</text>
+    <text x="210" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Anion: Cl⁻, SO₄²⁻</text>
+    <text x="210" y="96" text-anchor="middle" font-size="11" fill="#b45309">Na₂CO₃ / Na₃PO₄</text>
+
+    <rect x="282" y="38" width="120" height="76" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="342" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">Toàn phần</text>
+    <text x="342" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Cả hai loại trên</text>
+    <text x="342" y="96" text-anchor="middle" font-size="11" fill="#15803d">Na₂CO₃ / Trao đổi ion</text>
+  </svg>`
+};
+
+/* ============================================================================
+   3. DỮ LIỆU CHẾ ĐỘ 1: HỌC & GAME THEO BÀI (BÀI 25: NGUYÊN TỐ NHÓM IIA)
+   ============================================================================ */
+const DATA_BAI_HOC = [
+  {
+    id: "hoa12_bai25_game",
+    chuong: "Chương 7 • Hóa học 12 (KNTT)",
+    ten: "Bài 25: Nguyên tố nhóm IIA (Khởi động & Củng cố)",
+    moTa: "8 thử thách tương tác kèm sơ đồ SVG: màu ngọn lửa, quy luật độ tan ngược chiều, độ bền nhiệt muối carbonate, nước cứng, xếp thứ tự & ghép cặp.",
+    thoiLuong: "8 – 10 phút",
+    cauHoi: [
+      {
+        loai: "mcq", mucDo: "Biết",
+        svg: "flameIIA",
+        de: "Khi đốt nóng muối của các kim loại nhóm IIA trên ngọn lửa không màu, cặp ion – màu ngọn lửa nào sau đây đúng?",
+        phuongAn: [
+          "<span class='chem'>Ca<sup>2+</sup></span> màu lục; <span class='chem'>Ba<sup>2+</sup></span> màu đỏ cam.",
+          "<span class='chem'>Ca<sup>2+</sup></span> màu đỏ cam; <span class='chem'>Sr<sup>2+</sup></span> màu đỏ son; <span class='chem'>Ba<sup>2+</sup></span> màu lục.",
+          "<span class='chem'>Sr<sup>2+</sup></span> màu vàng tươi; <span class='chem'>Ba<sup>2+</sup></span> màu tím nhạt.",
+          "<span class='chem'>Mg<sup>2+</sup></span> màu đỏ son; <span class='chem'>Ca<sup>2+</sup></span> màu lục."
+        ],
+        dapAn: 1,
+        giaiThich: "Hợp chất của calcium cho ngọn lửa màu đỏ cam, strontium cho màu đỏ son và barium cho màu lục."
+      },
+      {
+        loai: "mcq", mucDo: "Hiểu",
+        svg: "solubilityTrend",
+        de: "Quan sát sơ đồ quy luật độ tan ở 20 °C. Nhận xét nào sau đây mô tả đúng sự biến đổi độ tan từ Mg đến Ba?",
+        phuongAn: [
+          "Độ tan của cả hydroxide <span class='chem'>M(OH)<sub>2</sub></span> và muối <span class='chem'>MSO<sub>4</sub></span> đều tăng dần.",
+          "Độ tan của cả hydroxide <span class='chem'>M(OH)<sub>2</sub></span> và muối <span class='chem'>MSO<sub>4</sub></span> đều giảm dần.",
+          "Độ tan của <span class='chem'>M(OH)<sub>2</sub></span> tăng dần, còn độ tan của <span class='chem'>MSO<sub>4</sub></span> giảm dần.",
+          "Độ tan của <span class='chem'>M(OH)<sub>2</sub></span> giảm dần, còn độ tan của <span class='chem'>MSO<sub>4</sub></span> tăng dần."
+        ],
+        dapAn: 2,
+        giaiThich: "Từ Mg đến Ba, độ tan của hydroxide M(OH)₂ tăng dần (Mg(OH)₂ không tan → Ba(OH)₂ tan tốt), trong khi độ tan của muối sulfate MSO₄ giảm mạnh (MgSO₄ tan tốt → BaSO₄ hầu như không tan)."
+      },
+      {
+        loai: "mcq", mucDo: "Hiểu",
+        svg: "carbonateThermal",
+        de: "Dựa vào sơ đồ nhiệt độ bắt đầu phân hủy các muối carbonate nhóm IIA, muối nào bền với nhiệt nhất?",
+        phuongAn: [
+          "<span class='chem'>MgCO<sub>3</sub></span>",
+          "<span class='chem'>CaCO<sub>3</sub></span>",
+          "<span class='chem'>SrCO<sub>3</sub></span>",
+          "<span class='chem'>BaCO<sub>3</sub></span>"
+        ],
+        dapAn: 3,
+        giaiThich: "Theo chiều từ MgCO₃ đến BaCO₃, ΔrH°₂₉₈ và nhiệt độ bắt đầu phân hủy đều tăng dần (540 °C → 1360 °C), nên BaCO₃ bền nhiệt nhất."
+      },
+      {
+        loai: "mcq", mucDo: "Hiểu",
+        svg: "hardWaterCycle",
+        de: "Hóa chất nào sau đây có thể dùng để làm mềm đồng thời cả nước có tính cứng tạm thời, vĩnh cửu và toàn phần?",
+        phuongAn: [
+          "Dung dịch <span class='chem'>HCl</span>",
+          "Dung dịch <span class='chem'>Na<sub>2</sub>CO<sub>3</sub></span> hoặc <span class='chem'>Na<sub>3</sub>PO<sub>4</sub></span>",
+          "Dung dịch <span class='chem'>NaCl</span>",
+          "Dung dịch <span class='chem'>Ca(OH)<sub>2</sub></span>"
+        ],
+        dapAn: 1,
+        giaiThich: "Ion CO₃²⁻ (từ Na₂CO₃) hoặc PO₄³⁻ (từ Na₃PO₄) kết tủa trực tiếp cả Ca²⁺ và Mg²⁺ không phụ thuộc anion đi kèm nên làm mềm được mọi loại nước cứng."
+      },
+      {
+        loai: "mcq", mucDo: "Biết",
+        de: "Ở nhiệt độ thường, nhóm kim loại nào sau đây đều phản ứng nhanh với nước tạo dung dịch base và giải phóng khí <span class='chem'>H<sub>2</sub></span>?",
+        phuongAn: [
+          "Be, Mg, Ca",
+          "Be, Ca, Ba",
+          "Ca, Sr, Ba",
+          "Mg, Sr, Ba"
+        ],
+        dapAn: 2,
+        giaiThich: "Be không phản ứng với nước ở mọi nhiệt độ; Mg phản ứng rất chậm ở nhiệt độ thường (nhanh hơn khi đun nóng); còn Ca, Sr, Ba phản ứng mạnh với nước ngay ở nhiệt độ thường."
+      },
+      {
+        loai: "mcq", mucDo: "Hiểu",
+        de: "Vì sao <span class='chem'>BaSO<sub>4</sub></span> được dùng làm thuốc cản quang đường uống khi chụp X-quang dạ dày, mặc dù ion <span class='chem'>Ba<sup>2+</sup></span> rất độc?",
+        phuongAn: [
+          "Vì <span class='chem'>BaSO<sub>4</sub></span> dễ tan trong nước nên nhanh chóng bị đào thải.",
+          "Vì <span class='chem'>BaSO<sub>4</sub></span> hầu như không tan trong nước và không phản ứng với dịch vị dạ dày (<span class='chem'>HCl</span>).",
+          "Vì <span class='chem'>BaSO<sub>4</sub></span> chuyển hóa thành <span class='chem'>BaCO<sub>3</sub></span> không độc trong dạ dày.",
+          "Vì <span class='chem'>BaSO<sub>4</sub></span> trung hòa toàn bộ acid <span class='chem'>HCl</span> trong dịch vị."
+        ],
+        dapAn: 1,
+        giaiThich: "BaSO₄ có độ tan cực nhỏ (0,0028 g/100 g H₂O) và bền với acid HCl trong dịch vị nên không giải phóng ion Ba²⁺ tự do, đảm bảo an toàn."
+      },
+      {
+        loai: "order", mucDo: "Hiểu",
+        de: "Xếp 4 muối carbonate kim loại nhóm IIA theo chiều <b>TĂNG DẦN độ bền nhiệt</b> (từ dễ bị nhiệt phân nhất đến bền nhiệt nhất):",
+        buocDung: [
+          "<span class='chem'>MgCO<sub>3</sub></span> (bắt đầu phân hủy ở 540 °C)",
+          "<span class='chem'>CaCO<sub>3</sub></span> (bắt đầu phân hủy ở 900 °C)",
+          "<span class='chem'>SrCO<sub>3</sub></span> (bắt đầu phân hủy ở 1150 °C)",
+          "<span class='chem'>BaCO<sub>3</sub></span> (bắt đầu phân hủy ở 1360 °C)"
+        ],
+        giaiThich: "Từ MgCO₃ đến BaCO₃, bán kính cation M²⁺ tăng dần, khả năng làm phân cực anion CO₃²⁻ giảm dần nên độ bền nhiệt tăng dần: MgCO₃ < CaCO₃ < SrCO₃ < BaCO₃."
+      },
+      {
+        loai: "match", mucDo: "VD",
+        de: "Ghép mỗi hợp chất kim loại nhóm IIA ở cột trái với ứng dụng/thành phần đặc trưng tương ứng ở cột phải:",
+        capDung: [
+          { trai: "<span class='chem'>CaCO<sub>3</sub>·MgCO<sub>3</sub></span>", phai: "Quặng dolomite (cải tạo ao nuôi, luyện kim)" },
+          { trai: "<span class='chem'>CaSO<sub>4</sub>·0,5H<sub>2</sub>O</span>", phai: "Thạch cao nung (bó bột y tế, đúc tượng)" },
+          { trai: "<span class='chem'>MgO</span> (t<sub>nc</sub> = 2852 °C)", phai: "Sản xuất gạch chịu lửa trong lò công nghiệp" },
+          { trai: "<span class='chem'>BaSO<sub>4</sub></span>", phai: "Thuốc cản quang đường uống chụp X-quang dạ dày" }
+        ],
+        giaiThich: "Ghi nhớ các hợp chất thực tiễn trọng tâm của nhóm IIA trong SGK Hóa 12 KNTT: dolomite (CaCO₃·MgCO₃), thạch cao nung (CaSO₄·0,5H₂O), gạch chịu lửa (MgO) và thuốc cản quang (BaSO₄)."
+      }
+    ],
+    camNang: [
+      "<b>Cấu tạo &amp; Tính chất đơn chất:</b> Cấu hình electron lớp ngoài cùng <span class='chem'>ns<sup>2</sup></span>, số oxi hóa duy nhất <b>+2</b>. Mạng tinh thể: Be, Mg (lục phương); Ca, Sr (lập phương tâm diện); Ba (lập phương tâm khối). Tính khử tăng dần từ Be → Ba.",
+      "<b>Phản ứng với nước:</b> Be không phản ứng; Mg phản ứng rất chậm ở nhiệt độ thường; Ca, Sr, Ba phản ứng mạnh tạo <span class='chem'>M(OH)<sub>2</sub></span> và <span class='chem'>H<sub>2</sub></span>.",
+      "<b>Quy luật độ tan (20 °C):</b> Độ tan <span class='chem'>M(OH)<sub>2</sub></span> <b>tăng dần</b> từ Mg → Ba; ngược lại độ tan <span class='chem'>MSO<sub>4</sub></span> <b>giảm mạnh</b> từ Mg → Ba.",
+      "<b>Độ bền nhiệt muối carbonate &amp; nitrate:</b> Độ bền nhiệt <span class='chem'>MCO<sub>3</sub></span> tăng dần từ <span class='chem'>MgCO<sub>3</sub></span> (540 °C) đến <span class='chem'>BaCO<sub>3</sub></span> (1360 °C). Nhiệt phân <span class='chem'>M(NO<sub>3</sub>)<sub>2</sub></span> tạo <span class='chem'>MO + NO<sub>2</sub> + O<sub>2</sub></span>.",
+      "<b>Nước cứng &amp; Làm mềm:</b> Nước cứng chứa nhiều <span class='chem'>Ca<sup>2+</sup>, Mg<sup>2+</sup></span>. Tính cứng tạm thời (<span class='chem'>HCO<sub>3</sub><sup>−</sup></span>) làm mềm bằng đun sôi hoặc <span class='chem'>Ca(OH)<sub>2</sub></span> vừa đủ; tính cứng vĩnh cửu (<span class='chem'>Cl<sup>−</sup>, SO<sub>4</sub><sup>2−</sup></span>) và toàn phần dùng <span class='chem'>Na<sub>2</sub>CO<sub>3</sub></span>, <span class='chem'>Na<sub>3</sub>PO<sub>4</sub></span> hoặc trao đổi ion."
+    ]
+  }
+];
+
+/* ============================================================================
+   4. DỮ LIỆU CHẾ ĐỘ 2: LUYỆN ĐỀ CHUẨN 3 PHẦN (TỪ ĐỀ WORD BÀI 25 – 28 CÂU)
+   ============================================================================ */
+const DATA_DE_THI = [
+  {
+    id: "de_bai25_nhom_iia",
+    ten: "Đề ôn tập Bài 25: Nguyên tố nhóm IIA",
+    moTa: "Đề chuẩn cấu trúc Bộ GD&ĐT (50 phút): Phần I gồm 18 câu TN (4,5đ), Phần II gồm 4 câu Đúng/Sai tích hợp bảng số liệu & thực nghiệm (4,0đ), Phần III gồm 6 câu Trả lời ngắn (1,5đ).",
+    thoiGianPhut: 50,
+    diemP1: 0.25,
+    diemP3: 0.25,
+    hangSo: "Cho biết nguyên tử khối (amu): H = 1; C = 12; O = 16; Na = 23; S = 32; Cl = 35,5; Ca = 40; Ba = 137. Thể tích mol khí ở điều kiện chuẩn (25 °C, 1 bar) là 24,79 L/mol.",
+    phan1: [
+      {
+        mucDo: "Biết • HH1.1",
+        de: "Ở trạng thái cơ bản, nguyên tử các nguyên tố kim loại nhóm IIA có cấu hình electron lớp ngoài cùng chung là gì?",
+        pa: [
+          "<span class='chem'>ns<sup>1</sup></span>.",
+          "<span class='chem'>ns<sup>2</sup></span>.",
+          "<span class='chem'>ns<sup>2</sup>np<sup>1</sup></span>.",
+          "<span class='chem'>ns<sup>2</sup>np<sup>2</sup></span>."
+        ],
+        da: 1,
+        gt: "Các nguyên tố nhóm IIA thuộc khối nguyên tố s, có 2 electron hóa trị ở lớp ngoài cùng với cấu hình chung là <span class='chem'>ns<sup>2</sup></span> (n ≥ 2)."
+      },
+      {
+        mucDo: "Biết • HH1.1",
+        de: "Trong các hợp chất hóa học, các nguyên tố kim loại nhóm IIA thể hiện số oxi hóa đặc trưng duy nhất nào sau đây?",
+        pa: ["+1.", "+3.", "+2.", "−2."],
+        da: 2,
+        gt: "Nguyên tử kim loại nhóm IIA dễ nhường 2 electron hóa trị ở lớp ngoài cùng để đạt cấu hình bền vững của khí hiếm gần nhất nên có số oxi hóa đặc trưng duy nhất là +2 trong các hợp chất."
+      },
+      {
+        mucDo: "Biết • HH1.1",
+        de: "Nguyên tố kim loại kiềm thổ X nằm ở chu kì 3, có số hiệu nguyên tử Z = 12 (cấu hình electron <span class='chem'>[Ne]3s<sup>2</sup></span>). Tên gọi của nguyên tố X theo danh pháp IUPAC là gì?",
+        pa: ["Magnesium.", "Beryllium.", "Calcium.", "Strontium."],
+        da: 0,
+        gt: "Nguyên tố có Z = 12, thuộc chu kì 3, nhóm IIA là magnesium (Mg)."
+      },
+      {
+        mucDo: "Biết • HH1.2",
+        de: "Ở điều kiện chuẩn, hai kim loại đầu nhóm IIA là beryllium (Be) và magnesium (Mg) đều kết tinh theo kiểu mạng tinh thể nào sau đây?",
+        pa: ["Lập phương tâm khối.", "Lập phương tâm diện.", "Lập phương đơn giản.", "Lục phương."],
+        da: 3,
+        gt: "Trong nhóm IIA, Be và Mg có mạng tinh thể lục phương; Ca và Sr có mạng lập phương tâm diện; Ba có mạng lập phương tâm khối."
+      },
+      {
+        mucDo: "Biết • HH1.1",
+        de: "Khi đốt nóng tinh thể muối strontium chloride (<span class='chem'>SrCl<sub>2</sub></span>) trên ngọn lửa đèn khí không màu, ngọn lửa xuất hiện màu sắc đặc trưng nào sau đây?",
+        pa: ["Màu lục.", "Màu đỏ son.", "Màu đỏ cam.", "Màu vàng tươi."],
+        da: 1,
+        gt: "Màu ngọn lửa đặc trưng của hợp chất kim loại nhóm IIA: <span class='chem'>Ca<sup>2+</sup></span> màu đỏ cam, <span class='chem'>Sr<sup>2+</sup></span> màu đỏ son, <span class='chem'>Ba<sup>2+</sup></span> màu lục."
+      },
+      {
+        mucDo: "Biết • HH1.1",
+        de: "Quặng dolomite nghiền nhỏ được sử dụng rộng rãi để cải tạo ao nuôi trồng thủy sản và làm phụ gia trong luyện kim. Công thức hóa học thành phần chính của quặng dolomite là gì?",
+        pa: [
+          "<span class='chem'>CaCO<sub>3</sub></span>.",
+          "<span class='chem'>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></span>.",
+          "<span class='chem'>CaCO<sub>3</sub>·MgCO<sub>3</sub></span>.",
+          "<span class='chem'>MgCl<sub>2</sub>·6H<sub>2</sub>O</span>."
+        ],
+        da: 2,
+        gt: "Quặng dolomite có thành phần chính là muối kép calcium magnesium carbonate, công thức hóa học <span class='chem'>CaCO<sub>3</sub>·MgCO<sub>3</sub></span>."
+      },
+      {
+        mucDo: "Hiểu • HH1.4",
+        singleCol: true,
+        de: "Ở 20 °C, độ tan trong nước của các hydroxide kim loại nhóm IIA từ <span class='chem'>Mg(OH)<sub>2</sub></span> đến <span class='chem'>Ba(OH)<sub>2</sub></span> biến đổi theo quy luật nào sau đây?",
+        pa: [
+          "Tăng dần từ <span class='chem'>Mg(OH)<sub>2</sub></span> đến <span class='chem'>Ba(OH)<sub>2</sub></span>.",
+          "Giảm dần từ <span class='chem'>Mg(OH)<sub>2</sub></span> đến <span class='chem'>Ba(OH)<sub>2</sub></span>.",
+          "Đều không tan trong nước ở 20 °C.",
+          "Tăng từ <span class='chem'>Mg(OH)<sub>2</sub></span> đến <span class='chem'>Ca(OH)<sub>2</sub></span> rồi giảm đến <span class='chem'>Ba(OH)<sub>2</sub></span>."
+        ],
+        da: 0,
+        gt: "Ở 20 °C, độ tan (g/100 g <span class='chem'>H<sub>2</sub>O</span>) của các hydroxide tăng dần từ <span class='chem'>Mg(OH)<sub>2</sub></span> (0,00125) → <span class='chem'>Ca(OH)<sub>2</sub></span> (0,173) → <span class='chem'>Sr(OH)<sub>2</sub></span> (1,77) → <span class='chem'>Ba(OH)<sub>2</sub></span> (3,89)."
+      },
+      {
+        mucDo: "Biết • HH1.1",
+        de: "Trong công nghiệp sản xuất vật liệu chịu nhiệt, hợp chất nào sau đây được dùng để chế tạo gạch chịu lửa nhờ có nhiệt độ nóng chảy rất cao (2852 °C)?",
+        pa: [
+          "<span class='chem'>Mg(OH)<sub>2</sub></span>.",
+          "<span class='chem'>Ca(OH)<sub>2</sub></span>.",
+          "<span class='chem'>CaCO<sub>3</sub></span>.",
+          "<span class='chem'>MgO</span>."
+        ],
+        da: 3,
+        gt: "Magnesium oxide (<span class='chem'>MgO</span>) là hợp chất ion có năng lượng mạng tinh thể lớn, nhiệt độ nóng chảy rất cao (2852 °C) nên được dùng sản xuất gạch chịu lửa."
+      },
+      {
+        mucDo: "Biết • HH1.1",
+        de: "Theo khái niệm hóa học, nguồn nước tự nhiên chứa nhiều cặp cation nào sau đây được phân loại là nước cứng?",
+        pa: [
+          "<span class='chem'>Na<sup>+</sup></span>(aq) và <span class='chem'>K<sup>+</sup></span>(aq).",
+          "<span class='chem'>Ca<sup>2+</sup></span>(aq) và <span class='chem'>Mg<sup>2+</sup></span>(aq).",
+          "<span class='chem'>Al<sup>3+</sup></span>(aq) và <span class='chem'>Fe<sup>3+</sup></span>(aq).",
+          "<span class='chem'>Cu<sup>2+</sup></span>(aq) và <span class='chem'>Zn<sup>2+</sup></span>(aq)."
+        ],
+        da: 1,
+        gt: "Nước cứng là nước tự nhiên chứa nhiều các cation <span class='chem'>Ca<sup>2+</sup></span> và <span class='chem'>Mg<sup>2+</sup></span>."
+      },
+      {
+        mucDo: "Hiểu • HH1.4",
+        singleCol: true,
+        de: "Nhận định nào sau đây <b>không đúng</b> khi nói về nguyên tắc và phương pháp làm mềm nước cứng?",
+        pa: [
+          "Dùng dung dịch <span class='chem'>Ca(OH)<sub>2</sub></span> vừa đủ làm mất hoàn toàn tính cứng vĩnh cửu.",
+          "Nguyên tắc làm mềm nước cứng là làm giảm nồng độ cation <span class='chem'>Ca<sup>2+</sup></span> và <span class='chem'>Mg<sup>2+</sup></span>.",
+          "Dùng dung dịch <span class='chem'>Na<sub>3</sub>PO<sub>4</sub></span> có thể làm mềm nước có tính cứng toàn phần.",
+          "Phương pháp trao đổi ion giúp loại bỏ <span class='chem'>Ca<sup>2+</sup></span> và <span class='chem'>Mg<sup>2+</sup></span> khỏi nước cứng."
+        ],
+        da: 0,
+        gt: "Dung dịch <span class='chem'>Ca(OH)<sub>2</sub></span> không tạo kết tủa với các muối <span class='chem'>CaCl<sub>2</sub></span>, <span class='chem'>CaSO<sub>4</sub></span> nên không làm giảm tổng nồng độ <span class='chem'>Ca<sup>2+</sup></span> của nước có tính cứng vĩnh cửu."
+      },
+      {
+        mucDo: "Hiểu • HH1.4",
+        de: "Theo chiều tăng dần của điện tích hạt nhân từ beryllium (Be) đến barium (Ba), tính khử của các đơn chất kim loại nhóm IIA biến đổi như thế nào?",
+        pa: [
+          "Giảm dần từ Be đến Ba.",
+          "Giữ nguyên không đổi từ Be đến Ba.",
+          "Tăng dần từ Be đến Ba.",
+          "Giảm từ Be đến Ca rồi tăng đến Ba."
+        ],
+        da: 2,
+        gt: "Đi từ Be đến Ba, bán kính nguyên tử tăng, năng lượng ion hóa giảm và thế điện cực chuẩn E°(<span class='chem'>M<sup>2+</sup>/M</span>) giảm dần từ −1,99 V xuống −2,92 V nên tính khử của đơn chất kim loại tăng dần."
+      },
+      {
+        mucDo: "Hiểu • HH1.3",
+        singleCol: true,
+        de: "Hang Sơn Đoòng (Quảng Bình) nổi tiếng với hệ thống thạch nhũ tự nhiên phát triển qua hàng triệu năm. Phương trình hóa học nào sau đây biểu diễn quá trình tạo thành thạch nhũ trong hang động đá vôi?",
+        pa: [
+          "<span class='chem'>CaCO<sub>3</sub></span>(s) + <span class='chem'>CO<sub>2</sub></span>(g) + <span class='chem'>H<sub>2</sub>O</span>(l) → <span class='chem'>Ca(HCO<sub>3</sub>)<sub>2</sub></span>(aq).",
+          "<span class='chem'>Ca(OH)<sub>2</sub></span>(aq) + <span class='chem'>CO<sub>2</sub></span>(g) → <span class='chem'>CaCO<sub>3</sub></span>(s) + <span class='chem'>H<sub>2</sub>O</span>(l).",
+          "<span class='chem'>CaCl<sub>2</sub></span>(aq) + <span class='chem'>Na<sub>2</sub>CO<sub>3</sub></span>(aq) → <span class='chem'>CaCO<sub>3</sub></span>(s) + 2<span class='chem'>NaCl</span>(aq).",
+          "<span class='chem'>Ca(HCO<sub>3</sub>)<sub>2</sub></span>(aq) → <span class='chem'>CaCO<sub>3</sub></span>(s) + <span class='chem'>CO<sub>2</sub></span>(g) + <span class='chem'>H<sub>2</sub>O</span>(l)."
+        ],
+        da: 3,
+        gt: "Nước chứa <span class='chem'>Ca(HCO<sub>3</sub>)<sub>2</sub></span> nhỏ giọt từ trần hang động xuống, trải qua quá trình phân hủy chậm tạo kết tủa <span class='chem'>CaCO<sub>3</sub></span> lắng đọng thành thạch nhũ: <span class='chem'>Ca(HCO<sub>3</sub>)<sub>2</sub></span>(aq) → <span class='chem'>CaCO<sub>3</sub></span>(s) + <span class='chem'>CO<sub>2</sub></span>(g) + <span class='chem'>H<sub>2</sub>O</span>(l)."
+      },
+      {
+        mucDo: "Hiểu • HH1.6",
+        singleCol: true,
+        de: "Nguyên nhân nào giải thích vì sao beryllium (Be) không phản ứng với nước ngay cả khi đun nóng, trong khi calcium (Ca) và barium (Ba) phản ứng mạnh với nước ở nhiệt độ thường?",
+        pa: [
+          "Do Be có khối lượng riêng lớn hơn Ca nên chìm xuống đáy bình phản ứng.",
+          "Do Be có thế điện cực chuẩn lớn hơn nhiều và có lớp màng oxide <span class='chem'>BeO</span> bền bảo vệ.",
+          "Do nguyên tử Be có bán kính lớn nhất nhóm nên khó nhường electron hóa trị.",
+          "Do thế điện cực chuẩn E°(<span class='chem'>Be<sup>2+</sup>/Be</span>) mang giá trị dương lớn hơn 0 V."
+        ],
+        da: 1,
+        gt: "Beryllium có bán kính nguyên tử nhỏ, E°(<span class='chem'>Be<sup>2+</sup>/Be</span>) = −1,99 V lớn hơn đáng kể so với Ca (−2,84 V) và Ba (−2,92 V), đồng thời bề mặt Be có lớp màng <span class='chem'>BeO</span> rất bền ngăn cản tiếp xúc với nước."
+      },
+      {
+        mucDo: "Hiểu • HH1.5",
+        de: "Khi nung nóng tinh thể magnesium nitrate khan <span class='chem'>Mg(NO<sub>3</sub>)<sub>2</sub></span>(s) trong ống nghiệm chịu nhiệt đến khi phản ứng phân hủy xảy ra hoàn toàn, hỗn hợp khí thoát ra gồm những khí nào sau đây?",
+        pa: [
+          "<span class='chem'>N<sub>2</sub></span>(g) và <span class='chem'>O<sub>2</sub></span>(g).",
+          "<span class='chem'>NO</span>(g) và <span class='chem'>O<sub>2</sub></span>(g).",
+          "<span class='chem'>NO<sub>2</sub></span>(g) và <span class='chem'>O<sub>2</sub></span>(g).",
+          "<span class='chem'>N<sub>2</sub>O</span>(g) và <span class='chem'>NO<sub>2</sub></span>(g)."
+        ],
+        da: 2,
+        gt: "Muối nitrate của kim loại nhóm IIA nhiệt phân tạo oxide kim loại, khí <span class='chem'>NO<sub>2</sub></span> (màu nâu đỏ) và khí <span class='chem'>O<sub>2</sub></span>: 2<span class='chem'>Mg(NO<sub>3</sub>)<sub>2</sub></span>(s) <span class='rxn-arrow'><span class='rxn-cond'>t°</span><span>→</span></span> 2<span class='chem'>MgO</span>(s) + 4<span class='chem'>NO<sub>2</sub></span>(g) + <span class='chem'>O<sub>2</sub></span>(g)."
+      },
+      {
+        mucDo: "Hiểu • HH1.6",
+        singleCol: true,
+        de: "Trong gia đình, để tẩy lớp cặn đá vôi (<span class='chem'>CaCO<sub>3</sub></span>, <span class='chem'>MgCO<sub>3</sub></span>) bám ở đáy ấm đun nước, người ta thường ngâm ấm với giấm ăn (dung dịch <span class='chem'>CH<sub>3</sub>COOH</span> 5%). Cơ sở hóa học của cách làm này là gì?",
+        pa: [
+          "<span class='chem'>CH<sub>3</sub>COOH</span> phản ứng với <span class='chem'>CaCO<sub>3</sub></span>, <span class='chem'>MgCO<sub>3</sub></span> tạo muối acetate tan và khí <span class='chem'>CO<sub>2</sub></span>.",
+          "<span class='chem'>CH<sub>3</sub>COOH</span> tạo phức chất tan trực tiếp với tinh thể <span class='chem'>CaCO<sub>3</sub></span> mà không sinh khí.",
+          "<span class='chem'>CH<sub>3</sub>COOH</span> khử cation <span class='chem'>Ca<sup>2+</sup></span> và <span class='chem'>Mg<sup>2+</sup></span> trong lớp cặn về muối <span class='chem'>Ca(HCO<sub>3</sub>)<sub>2</sub></span> kết tủa.",
+          "<span class='chem'>CH<sub>3</sub>COOH</span> xúc tác cho phản ứng nhiệt phân <span class='chem'>CaCO<sub>3</sub></span> xảy ra ngay ở nhiệt độ phòng."
+        ],
+        da: 0,
+        gt: "Acetic acid (<span class='chem'>CH<sub>3</sub>COOH</span>) mạnh hơn carbonic acid nên hòa tan được lớp cặn carbonate thành muối acetate tan và giải phóng khí <span class='chem'>CO<sub>2</sub></span>: <span class='chem'>CaCO<sub>3</sub></span>(s) + 2<span class='chem'>CH<sub>3</sub>COOH</span>(aq) → <span class='chem'>(CH<sub>3</sub>COO)<sub>2</sub>Ca</span>(aq) + <span class='chem'>CO<sub>2</sub></span>(g) + <span class='chem'>H<sub>2</sub>O</span>(l)."
+      },
+      {
+        mucDo: "Hiểu • HH2.3",
+        de: "Trong phòng thí nghiệm có hai lọ mất nhãn chứa riêng biệt dung dịch <span class='chem'>MgCl<sub>2</sub></span> 0,1 M và dung dịch <span class='chem'>BaCl<sub>2</sub></span> 0,1 M. Có thể phân biệt trực tiếp hai dung dịch trên bằng thuốc thử nào sau đây?",
+        pa: [
+          "Dung dịch <span class='chem'>HCl</span> 0,1 M.",
+          "Dung dịch <span class='chem'>NaCl</span> 0,1 M.",
+          "Dung dịch <span class='chem'>KNO<sub>3</sub></span> 0,1 M.",
+          "Dung dịch <span class='chem'>NaOH</span> 0,1 M."
+        ],
+        da: 3,
+        gt: "Nhỏ dung dịch <span class='chem'>NaOH</span> 0,1 M vào hai mẫu thử: ống chứa <span class='chem'>MgCl<sub>2</sub></span> xuất hiện kết tủa trắng <span class='chem'>Mg(OH)<sub>2</sub></span>, còn ống chứa <span class='chem'>BaCl<sub>2</sub></span> không có hiện tượng vì <span class='chem'>Ba(OH)<sub>2</sub></span> tan tốt trong nước."
+      },
+      {
+        mucDo: "VD • HH3.1",
+        singleCol: true,
+        de: "Khi xử lí nước sinh hoạt bị nhiễm chua (cần nâng pH từ 5,0 lên khoảng 6,5 – 7,5), đề xuất kèm lí do nào sau đây là hợp lí?",
+        pa: [
+          "Dùng <span class='chem'>Ca(OH)<sub>2</sub></span> vì <span class='chem'>Ca(OH)<sub>2</sub></span> là base, phản ứng trung hòa ion <span class='chem'>H<sup>+</sup></span>(aq) làm tăng pH.",
+          "Dùng <span class='chem'>NaCl</span> vì dung dịch <span class='chem'>NaCl</span> có pH = 7 nên tự động kéo pH nước chua về 7.",
+          "Dùng <span class='chem'>NH<sub>4</sub>Cl</span> vì ion <span class='chem'>NH<sub>4</sub><sup>+</sup></span>(aq) thủy phân tạo môi trường base làm tăng pH.",
+          "Dùng <span class='chem'>CaCl<sub>2</sub></span> vì ion <span class='chem'>Ca<sup>2+</sup></span>(aq) phản ứng trực tiếp với ion <span class='chem'>H<sup>+</sup></span>(aq) làm tăng pH."
+        ],
+        da: 0,
+        gt: "<span class='chem'>Ca(OH)<sub>2</sub></span> phân li ra ion <span class='chem'>OH<sup>−</sup></span> giúp trung hòa ion <span class='chem'>H<sup>+</sup></span> dư trong nước chua, nâng pH lên khoảng trung tính. Các muối <span class='chem'>NaCl</span>, <span class='chem'>CaCl<sub>2</sub></span> trung tính không trung hòa được acid, còn <span class='chem'>NH<sub>4</sub>Cl</span> thủy phân tạo môi trường acid làm giảm pH."
+      },
+      {
+        mucDo: "VD • HH3.1",
+        singleCol: true,
+        de: "Tại các khu vực có nguồn nước sinh hoạt nhiễm cứng, người dân được khuyến cáo sử dụng chất giặt rửa tổng hợp thay cho xà phòng tự nhiên (chứa muối sodium stearate <span class='chem'>C<sub>17</sub>H<sub>35</sub>COONa</span>). Nguyên nhân hóa học của khuyến cáo này là gì?",
+        pa: [
+          "Xà phòng tự nhiên làm tăng mạnh nồng độ <span class='chem'>Ca<sup>2+</sup></span> và <span class='chem'>Mg<sup>2+</sup></span> trong nguồn nước.",
+          "Chất giặt rửa tổng hợp kết tủa hoàn toàn <span class='chem'>Ca<sup>2+</sup></span> và <span class='chem'>Mg<sup>2+</sup></span> thành muối carbonate.",
+          "Muối của acid béo tạo kết tủa với <span class='chem'>Ca<sup>2+</sup></span>, <span class='chem'>Mg<sup>2+</sup></span> còn chất giặt rửa tổng hợp không tạo kết tủa.",
+          "Xà phòng tự nhiên bị thủy phân hoàn toàn thành glycerol trong môi trường nước cứng."
+        ],
+        da: 2,
+        gt: "Gốc carboxylate <span class='chem'>C<sub>17</sub>H<sub>35</sub>COO<sup>−</sup></span> trong xà phòng kết hợp với <span class='chem'>Ca<sup>2+</sup></span>, <span class='chem'>Mg<sup>2+</sup></span> tạo kết tủa muối <span class='chem'>(C<sub>17</sub>H<sub>35</sub>COO)<sub>2</sub>Ca</span>, <span class='chem'>(C<sub>17</sub>H<sub>35</sub>COO)<sub>2</sub>Mg</span> bám vào sợi vải làm giảm tác dụng giặt rửa; trong khi muối của chất giặt rửa tổng hợp với <span class='chem'>Ca<sup>2+</sup></span>, <span class='chem'>Mg<sup>2+</sup></span> vẫn tan trong nước."
+      }
+    ],
+
+    phan2: [
+      {
+        de: `Một nhóm nghiên cứu khảo sát độ bền nhiệt của bốn muối carbonate kim loại nhóm IIA theo phản ứng <span class='chem'>MCO<sub>3</sub></span>(s) <span class='rxn-arrow'><span class='rxn-cond'>t°</span><span>→</span></span> <span class='chem'>MO</span>(s) + <span class='chem'>CO<sub>2</sub></span>(g) ở áp suất 1 bar. Giá trị biến thiên enthalpy chuẩn (Δ<sub>r</sub>H°<sub>298</sub>, theo SGK Hóa học 12) và nhiệt độ bắt đầu phân hủy (t, °C) được tổng hợp trong bảng dưới đây:
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Thông số khảo sát</th>
+                <th><span class="chem">MgCO<sub>3</sub></span>(s)</th>
+                <th><span class="chem">CaCO<sub>3</sub></span>(s)</th>
+                <th><span class="chem">SrCO<sub>3</sub></span>(s)</th>
+                <th><span class="chem">BaCO<sub>3</sub></span>(s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Δ<sub>r</sub>H°<sub>298</sub> (kJ)</td>
+                <td>+100,7</td>
+                <td>+179,2</td>
+                <td>+234,6</td>
+                <td>+271,5</td>
+              </tr>
+              <tr>
+                <td>Nhiệt độ bắt đầu phân hủy (°C)</td>
+                <td>540</td>
+                <td>900</td>
+                <td>1150</td>
+                <td>1360</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        Các phát biểu sau đây đúng hay sai?`,
+        y: [
+          { nd: "Phản ứng nhiệt phân cả bốn muối carbonate kim loại nhóm IIA trong bảng đều là phản ứng thu nhiệt.", da: true },
+          { nd: "Theo chiều tăng điện tích hạt nhân của kim loại từ Mg đến Ba, độ bền nhiệt của muối carbonate tăng dần.", da: true },
+          { nd: "Ở nhiệt độ 800 °C dưới áp suất 1 bar, cả bốn muối carbonate trong bảng đều bị phân hủy.", da: false },
+          { nd: "Ở điều kiện chuẩn, nhiệt lượng cần cung cấp để phân hủy 1 mol <span class='chem'>CaCO<sub>3</sub></span>(s) lớn hơn để phân hủy 1 mol <span class='chem'>BaCO<sub>3</sub></span>(s).", da: false }
+        ],
+        gt: "<b>a) Đúng:</b> Cả bốn phản ứng nhiệt phân đều có Δ<sub>r</sub>H°<sub>298</sub> &gt; 0 (từ +100,7 kJ đến +271,5 kJ) → thu nhiệt.<br><b>b) Đúng:</b> Từ <span class='chem'>MgCO<sub>3</sub></span> đến <span class='chem'>BaCO<sub>3</sub></span>, cả Δ<sub>r</sub>H°<sub>298</sub> và nhiệt độ bắt đầu phân hủy (540 → 1360 °C) đều tăng dần.<br><b>c) Sai:</b> Ở 800 °C, chỉ có <span class='chem'>MgCO<sub>3</sub></span> (bắt đầu phân hủy ở 540 °C) bị phân hủy; các muối còn lại chỉ bắt đầu phân hủy từ 900 °C trở lên.<br><b>d) Sai:</b> Phân hủy 1 mol <span class='chem'>CaCO<sub>3</sub></span>(s) cần thu 179,2 kJ, nhỏ hơn so với 1 mol <span class='chem'>BaCO<sub>3</sub></span>(s) là 271,5 kJ."
+      },
+      {
+        de: `Độ tan trong nước (S, tính bằng gam chất tan trong 100 gam <span class='chem'>H<sub>2</sub>O</span> ở 20 °C) của bốn muối sulfate kim loại nhóm IIA được ghi nhận trong bảng sau (theo SGK Hóa học 12):
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Muối sulfate</th>
+                <th><span class="chem">MgSO<sub>4</sub></span></th>
+                <th><span class="chem">CaSO<sub>4</sub></span></th>
+                <th><span class="chem">SrSO<sub>4</sub></span></th>
+                <th><span class="chem">BaSO<sub>4</sub></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Độ tan S (g/100 g <span class="chem">H<sub>2</sub>O</span> ở 20 °C)</td>
+                <td>33,7</td>
+                <td>0,20</td>
+                <td>0,0132</td>
+                <td>0,0028</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        Trong chẩn đoán hình ảnh y học, bệnh nhân uống hỗn dịch chứa <span class='chem'>BaSO<sub>4</sub></span> tinh khiết làm chất cản quang trước khi chụp X-quang dạ dày (biết dịch vị dạ dày chứa acid <span class='chem'>HCl</span> khoảng 0,05 M và ion tự do <span class='chem'>Ba<sup>2+</sup></span>(aq) rất độc). Các phát biểu sau đây đúng hay sai?`,
+        y: [
+          { nd: "Ở 20 °C, độ tan trong nước của các muối sulfate kim loại nhóm IIA giảm dần từ <span class='chem'>MgSO<sub>4</sub></span> đến <span class='chem'>BaSO<sub>4</sub></span>.", da: true },
+          { nd: "Khi thêm cùng thể tích dung dịch <span class='chem'>Na<sub>2</sub>SO<sub>4</sub></span> 0,05 M vào hai ống nghiệm riêng biệt chứa <span class='chem'>CaCl<sub>2</sub></span> 0,05 M và <span class='chem'>BaCl<sub>2</sub></span> 0,05 M, ống chứa <span class='chem'>CaCl<sub>2</sub></span> tạo kết tủa nhiều hơn.", da: false },
+          { nd: "Trong môi trường dịch vị dạ dày chứa acid <span class='chem'>HCl</span>, muối <span class='chem'>BaSO<sub>4</sub></span>(s) hầu như không bị hòa tan giải phóng ion <span class='chem'>Ba<sup>2+</sup></span>(aq).", da: true },
+          { nd: "Có thể thay thế bột <span class='chem'>BaSO<sub>4</sub></span>(s) bằng bột <span class='chem'>BaCO<sub>3</sub></span>(s) tinh khiết để làm thuốc cản quang đường uống trong chụp X-quang dạ dày.", da: false }
+        ],
+        gt: "<b>a) Đúng:</b> Độ tan giảm mạnh từ 33,7 g/100 g <span class='chem'>H<sub>2</sub>O</span> (<span class='chem'>MgSO<sub>4</sub></span>) xuống 0,0028 g/100 g <span class='chem'>H<sub>2</sub>O</span> (<span class='chem'>BaSO<sub>4</sub></span>).<br><b>b) Sai:</b> Độ tan của <span class='chem'>BaSO<sub>4</sub></span> nhỏ hơn rất nhiều so với <span class='chem'>CaSO<sub>4</sub></span> nên ống chứa <span class='chem'>BaCl<sub>2</sub></span> tạo kết tủa nhanh và nhiều hơn rõ rệt.<br><b>c) Đúng:</b> <span class='chem'>BaSO<sub>4</sub></span> hầu như không tan trong nước và không phản ứng với dung dịch <span class='chem'>HCl</span> trong dịch vị dạ dày nên an toàn.<br><b>d) Sai:</b> <span class='chem'>BaCO<sub>3</sub></span> phản ứng với <span class='chem'>HCl</span> trong dạ dày (<span class='chem'>BaCO<sub>3</sub></span> + 2<span class='chem'>HCl</span> → <span class='chem'>BaCl<sub>2</sub></span> + <span class='chem'>CO<sub>2</sub></span> + <span class='chem'>H<sub>2</sub>O</span>), giải phóng ion <span class='chem'>Ba<sup>2+</sup></span>(aq) gây ngộ độc cấp tính."
+      },
+      {
+        de: "Trong công nghiệp sản xuất vật liệu xây dựng và chỉnh hình y tế, thạch cao sống (<span class='chem'>CaSO<sub>4</sub>·2H<sub>2</sub>O</span>) được nung trong lò ở nhiệt độ kiểm soát 150 – 180 °C để thu được bột thạch cao nung. Khi trộn bột thạch cao nung với nước, hỗn hợp nhanh chóng đông cứng trở lại thành tinh thể <span class='chem'>CaSO<sub>4</sub>·2H<sub>2</sub>O</span>. Các phát biểu sau đây đúng hay sai?",
+        y: [
+          { nd: "Thành phần hóa học chính của thạch cao nung dùng để bó bột y tế và đúc tượng là <span class='chem'>CaSO<sub>4</sub>·0,5H<sub>2</sub>O</span>.", da: true },
+          { nd: "Việc nâng nhiệt độ lò nung thạch cao sống lên 600 °C sẽ giúp bột thạch cao thu được đóng rắn nhanh hơn khi trộn nước.", da: false },
+          { nd: "Bột thạch cao nung sau khi sản xuất cần được bảo quản trong bao bì kín, tránh tiếp xúc với hơi ẩm không khí.", da: true },
+          { nd: "Khi nung 172 kg thạch cao sống tinh khiết ở 160 °C, nếu khối lượng chất rắn giảm 21,6 kg thì hiệu suất tạo <span class='chem'>CaSO<sub>4</sub>·0,5H<sub>2</sub>O</span> đạt 60%.", da: false }
+        ],
+        gt: "<b>a) Đúng:</b> Nung <span class='chem'>CaSO<sub>4</sub>·2H<sub>2</sub>O</span> ở 150 – 180 °C thu được thạch cao nung <span class='chem'>CaSO<sub>4</sub>·0,5H<sub>2</sub>O</span>.<br><b>b) Sai:</b> Nung quá nhiệt ở 600 °C (&gt; 400 °C) tạo thạch cao khan <span class='chem'>CaSO<sub>4</sub></span>, mất hẳn khả năng đóng rắn với nước.<br><b>c) Đúng:</b> Tiếp xúc hơi ẩm làm <span class='chem'>CaSO<sub>4</sub>·0,5H<sub>2</sub>O</span> hút nước thành <span class='chem'>CaSO<sub>4</sub>·2H<sub>2</sub>O</span> bị vón cục, mất tác dụng.<br><b>d) Sai:</b> n(<span class='chem'>CaSO<sub>4</sub>·2H<sub>2</sub>O</span>) = 172/172 = 1,0 kmol. Tách 1,5 <span class='chem'>H<sub>2</sub>O</span>: n(<span class='chem'>H<sub>2</sub>O</span>) = 21,6/18 = 1,2 kmol ⇒ n(pư) = 1,2/1,5 = 0,8 kmol ⇒ H = 80%."
+      },
+      {
+        de: `Một nhóm học sinh được giao 1,0 L mẫu nước cứng X chứa các ion với nồng độ: [<span class='chem'>Ca<sup>2+</sup></span>] = 0,002 M; [<span class='chem'>Mg<sup>2+</sup></span>] = 0,002 M; [<span class='chem'>HCO<sub>3</sub><sup>−</sup></span>] = 0,005 M và [<span class='chem'>Cl<sup>−</sup></span>] = x M (bỏ qua sự điện li của nước). Nhóm đề xuất giả thuyết: <i>"Khi đun sôi mẫu nước X thì mẫu nước mất hoàn toàn tính cứng"</i>. Để kiểm chứng, nhóm thực hiện thí nghiệm sau:
+        <ul class="q-list">
+          <li><b>Bước 1:</b> Đun sôi 200 mL mẫu nước X thấy xuất hiện kết tủa trắng, lọc bỏ kết tủa thu được dung dịch Y.</li>
+          <li><b>Bước 2:</b> Thêm dung dịch <span class='chem'>Na<sub>2</sub>CO<sub>3</sub></span> dư vào dung dịch Y thấy tiếp tục xuất hiện kết tủa trắng.</li>
+        </ul>
+        Các phát biểu sau đây đúng hay sai?`,
+        y: [
+          { nd: "Theo định luật bảo toàn điện tích, nồng độ ion chloride trong mẫu nước X là x = 0,003 M.", da: true },
+          { nd: "Kết tủa trắng thu được sau Bước 1 chỉ gồm một chất duy nhất là <span class='chem'>MgCO<sub>3</sub></span>(s).", da: false },
+          { nd: "Kết quả thí nghiệm thu được ở Bước 2 hoàn toàn phù hợp với giả thuyết ban đầu của nhóm học sinh.", da: false },
+          { nd: "Quy trình hai bước thí nghiệm mà nhóm học sinh thực hiện phù hợp để kiểm chứng giả thuyết đã đề xuất.", da: true }
+        ],
+        gt: "<b>a) Đúng:</b> Bảo toàn điện tích: 2[<span class='chem'>Ca<sup>2+</sup></span>] + 2[<span class='chem'>Mg<sup>2+</sup></span>] = [<span class='chem'>HCO<sub>3</sub><sup>−</sup></span>] + [<span class='chem'>Cl<sup>−</sup></span>] ⇒ 2(0,002) + 2(0,002) = 0,005 + x ⇒ x = 0,003 M.<br><b>b) Sai:</b> Khi đun sôi: 2<span class='chem'>HCO<sub>3</sub><sup>−</sup></span> <span class='rxn-arrow'><span class='rxn-cond'>t°</span><span>→</span></span> <span class='chem'>CO<sub>3</sub><sup>2−</sup></span> + <span class='chem'>CO<sub>2</sub></span>↑ + <span class='chem'>H<sub>2</sub>O</span>. Ion <span class='chem'>CO<sub>3</sub><sup>2−</sup></span> kết tủa với cả <span class='chem'>Ca<sup>2+</sup></span> và <span class='chem'>Mg<sup>2+</sup></span> tạo hỗn hợp <span class='chem'>CaCO<sub>3</sub></span> và <span class='chem'>MgCO<sub>3</sub></span>.<br><b>c) Sai:</b> Ở Bước 2 vẫn có kết tủa trắng chứng tỏ trong dung dịch Y vẫn còn <span class='chem'>Ca<sup>2+</sup></span>, <span class='chem'>Mg<sup>2+</sup></span> (tính cứng vĩnh cửu do chứa <span class='chem'>Cl<sup>−</sup></span>), bác bỏ giả thuyết ban đầu.<br><b>d) Đúng:</b> Bước 1 loại tính cứng tạm thời; Bước 2 dùng <span class='chem'>Na<sub>2</sub>CO<sub>3</sub></span> dư kiểm chứng xem nước lọc Y còn <span class='chem'>Ca<sup>2+</sup></span>, <span class='chem'>Mg<sup>2+</sup></span> hay không."
+      }
+    ],
+
+    phan3: [
+      {
+        mucDo: "Hiểu • HH1.4",
+        de: `Thực hiện năm thí nghiệm trộn lần lượt từng cặp dung dịch sau ở điều kiện thường:
+        <ul class="q-list">
+          <li>(1) <span class='chem'>K<sub>2</sub>CO<sub>3</sub></span> và <span class='chem'>Ca(OH)<sub>2</sub></span>;</li>
+          <li>(2) <span class='chem'>Na<sub>3</sub>PO<sub>4</sub></span> và <span class='chem'>BaCl<sub>2</sub></span>;</li>
+          <li>(3) <span class='chem'>Mg(HCO<sub>3</sub>)<sub>2</sub></span> và <span class='chem'>H<sub>2</sub>SO<sub>4</sub></span> loãng;</li>
+          <li>(4) <span class='chem'>NaHCO<sub>3</sub></span> và <span class='chem'>Ba(OH)<sub>2</sub></span>;</li>
+          <li>(5) <span class='chem'>Ba(OH)<sub>2</sub></span> và <span class='chem'>HNO<sub>3</sub></span>.</li>
+        </ul>
+        Có bao nhiêu thí nghiệm thu được kết tủa sau khi trộn?`,
+        da: "3",
+        gt: "(1) Tạo <span class='chem'>CaCO<sub>3</sub></span>↓; (2) Tạo <span class='chem'>Ba<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></span>↓; (3) Chỉ tạo khí <span class='chem'>CO<sub>2</sub></span>↑, không kết tủa; (4) Tạo <span class='chem'>BaCO<sub>3</sub></span>↓; (5) Phản ứng trung hòa tạo <span class='chem'>Ba(NO<sub>3</sub>)<sub>2</sub></span> tan, không kết tủa. Vậy có <b>3</b> thí nghiệm tạo kết tủa là (1), (2), (4)."
+      },
+      {
+        mucDo: "VD • HH3.1",
+        de: "Hòa tan hoàn toàn 5,48 gam kim loại barium (Ba) vào lượng nước dư ở điều kiện chuẩn (25 °C, 1 bar), sau khi phản ứng kết thúc thu được V lít khí hydrogen. <i>(Không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần trăm)</i>. Giá trị của V là bao nhiêu?",
+        da: "0,99",
+        gt: "n(Ba) = 5,48 / 137 = 0,04 mol. Phương trình: <span class='chem'>Ba</span>(s) + 2<span class='chem'>H<sub>2</sub>O</span>(l) → <span class='chem'>Ba(OH)<sub>2</sub></span>(aq) + <span class='chem'>H<sub>2</sub></span>(g)↑ ⇒ n(<span class='chem'>H<sub>2</sub></span>) = 0,04 mol ⇒ V = 0,04 × 24,79 = 0,9916 L ≈ <b>0,99</b>."
+      },
+      {
+        mucDo: "Hiểu • HH3.1",
+        de: `Cho năm phát biểu sau đây về ứng dụng của các hợp chất chứa calcium:
+        <ul class="q-list">
+          <li>(1) Đá vôi dùng làm vật liệu xây dựng, sản xuất vôi sống và xi măng.</li>
+          <li>(2) Vôi sống dùng để khử chua đất trồng, sát trùng và tẩy uế.</li>
+          <li>(3) Khoáng vật apatite được khai thác chủ yếu để sản xuất phân đạm.</li>
+          <li>(4) Nước vôi được sử dụng trong xử lí nước thải và khử chua đất nông nghiệp.</li>
+          <li>(5) Thạch cao khan (<span class='chem'>CaSO<sub>4</sub></span>) được dùng trực tiếp để bó bột cố định xương trong y tế.</li>
+        </ul>
+        Có bao nhiêu phát biểu đúng trong năm phát biểu trên?`,
+        da: "3",
+        gt: "(1), (2), (4) Đúng. (3) Sai vì apatite dùng sản xuất phân lân (không phải phân đạm). (5) Sai vì chất dùng bó bột là thạch cao nung (<span class='chem'>CaSO<sub>4</sub>·0,5H<sub>2</sub>O</span>), không phải thạch cao khan. Vậy có <b>3</b> phát biểu đúng."
+      },
+      {
+        mucDo: "VD • HH2.4",
+        de: "Trong phòng thí nghiệm, để xác định nồng độ dung dịch nước vôi trong <span class='chem'>Ca(OH)<sub>2</sub></span>, một học sinh lấy chính xác 25,0 mL dung dịch <span class='chem'>Ca(OH)<sub>2</sub></span> đem chuẩn độ bằng dung dịch <span class='chem'>HCl</span> 0,045 M với chỉ thị phenolphthalein thì tiêu tốn trung bình 18,4 mL dung dịch <span class='chem'>HCl</span>. Cho biết 1 mol = 10<sup>3</sup> mmol. <i>(Không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần mười)</i>. Nồng độ của dung dịch <span class='chem'>Ca(OH)<sub>2</sub></span> (theo đơn vị mmol/L) là bao nhiêu?",
+        da: "16,6",
+        gt: "n(<span class='chem'>HCl</span>) = 0,0184 × 0,045 = 0,828 mmol. Phản ứng: <span class='chem'>Ca(OH)<sub>2</sub></span> + 2<span class='chem'>HCl</span> → <span class='chem'>CaCl<sub>2</sub></span> + 2<span class='chem'>H<sub>2</sub>O</span> ⇒ n(<span class='chem'>Ca(OH)<sub>2</sub></span>) = 0,828 / 2 = 0,414 mmol ⇒ C<sub>M</sub> = 0,414 / 0,025 = 16,56 mmol/L ≈ <b>16,6</b>."
+      },
+      {
+        mucDo: "VD • HH3.1",
+        de: "Một hợp tác xã nông nghiệp cần 84 kg vôi sống (<span class='chem'>CaO</span>) để cải tạo, khử chua cho khu đất canh tác. Lượng vôi sống này được sản xuất bằng cách nung đá vôi tự nhiên (chứa 80% <span class='chem'>CaCO<sub>3</sub></span> về khối lượng, còn lại là tạp chất trơ) với hiệu suất phản ứng nung vôi đạt 75%. <i>(Không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng đơn vị)</i>. Khối lượng đá vôi tự nhiên (theo đơn vị kg) cần đưa vào lò nung là bao nhiêu?",
+        da: "250",
+        gt: "n(<span class='chem'>CaO</span>) = 84 / 56 = 1,5 kmol. Theo phương trình <span class='chem'>CaCO<sub>3</sub></span> <span class='rxn-arrow'><span class='rxn-cond'>t°</span><span>→</span></span> <span class='chem'>CaO</span> + <span class='chem'>CO<sub>2</sub></span>↑ ⇒ m(<span class='chem'>CaCO<sub>3</sub></span> lí thuyết) = 1,5 × 100 = 150 kg ⇒ m(đá vôi) = 150 / (0,75 × 0,80) = <b>250</b> kg."
+      },
+      {
+        mucDo: "VD • HH3.3",
+        de: "Một trạm cấp nước cần làm mềm 10 m<sup>3</sup> mẫu nước chứa đồng thời <span class='chem'>CaCl<sub>2</sub></span> nồng độ 0,0022 M và <span class='chem'>MgSO<sub>4</sub></span> nồng độ 0,0014 M bằng cách hòa tan lượng vừa đủ soda công nghiệp (chứa 95% <span class='chem'>Na<sub>2</sub>CO<sub>3</sub></span> về khối lượng, còn lại là tạp chất trơ) để kết tủa hoàn toàn các ion <span class='chem'>Ca<sup>2+</sup></span> và <span class='chem'>Mg<sup>2+</sup></span> dưới dạng muối carbonate. <i>(Không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần trăm)</i>. Khối lượng soda công nghiệp (theo đơn vị kg) cần dùng là bao nhiêu?",
+        da: "4,02",
+        gt: "10 m<sup>3</sup> = 10 000 L. Tổng số mol cation gây cứng: n(<span class='chem'>Ca<sup>2+</sup></span>) + n(<span class='chem'>Mg<sup>2+</sup></span>) = 10 000 × (0,0022 + 0,0014) = 36 mol ⇒ n(<span class='chem'>Na<sub>2</sub>CO<sub>3</sub></span>) = 36 mol ⇒ m(<span class='chem'>Na<sub>2</sub>CO<sub>3</sub></span>) = 36 × 106 = 3816 g = 3,816 kg ⇒ m(soda 95%) = 3,816 / 0,95 = 4,0168... kg ≈ <b>4,02</b>."
+      }
+    ]
+  }
+];
+
+/* ============================================================================
+   5. ÂM THANH WEB AUDIO API (100% OFFLINE) & TIỆN ÍCH CHUNG
+   ============================================================================ */
+let soundOn = true;
+let audioCtx = null;
+
+function playTone(type) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if (type === "click") {
+      osc.type = "sine"; osc.frequency.setValueAtTime(520, now);
+      gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now); osc.stop(now + 0.08);
+    } else if (type === "ok") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(783.99, now + 0.16);
+      gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.start(now); osc.stop(now + 0.34);
+    } else if (type === "bad") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(155, now + 0.22);
+      gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now); osc.stop(now + 0.24);
+    } else if (type === "win") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(f, now + idx * 0.1);
+        g.gain.setValueAtTime(0.13, now + idx * 0.1);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.3);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now + idx * 0.1); o.stop(now + idx * 0.1 + 0.32);
+      });
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("btnSound").textContent = soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+  if (soundOn) playTone("click");
+}
+
+function launchConfetti() {
+  const wrap = document.getElementById("confettiWrap");
+  wrap.innerHTML = "";
+  const colors = ["#f97316", "#2563eb", "#0e7490", "#eab308", "#ec4899", "#22c55e"];
+  for (let i = 0; i < 38; i++) {
+    const d = document.createElement("div");
+    d.className = "confetti";
+    d.style.left = Math.random() * 100 + "vw";
+    d.style.background = colors[i % colors.length];
+    d.style.animationDelay = (Math.random() * 0.7) + "s";
+    d.style.animationDuration = (2 + Math.random() * 1.4) + "s";
+    wrap.appendChild(d);
+  }
+  setTimeout(() => { wrap.innerHTML = ""; }, 3800);
+}
+
+function formatSec(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function normalizeNum(val) {
+  return String(val || "").trim().replace(/\s+/g, "").replace(",", ".").replace(/^\+/, "");
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ============================================================================
+   6. LƯU THÔNG TIN HS & ĐỒNG BỘ GOOGLE SHEET
+   ============================================================================ */
+const STORAGE_INFO_KEY = "hoa12_b25_student_info";
+const STORAGE_HIST_KEY = "hoa12_b25_history";
+
+function loadStudentInfo() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_INFO_KEY) || "{}");
+    if (saved.name) document.getElementById("inpName").value = saved.name;
+    if (saved.cls) document.getElementById("inpClass").value = saved.cls;
+  } catch (e) {}
+  const badge = document.getElementById("sheetBadge");
+  if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith("https://")) {
+    badge.className = "sheet-status sheet-on";
+    badge.textContent = "🟢 Đã kết nối Google Sheet GV";
+  } else {
+    badge.className = "sheet-status sheet-off";
+    badge.textContent = "🟡 Tự luyện (chưa gắn Sheet)";
+  }
+  renderHistory();
+}
+
+function saveStudentInfo() {
+  try {
+    localStorage.setItem(STORAGE_INFO_KEY, JSON.stringify({
+      name: document.getElementById("inpName").value.trim(),
+      cls: document.getElementById("inpClass").value
+    }));
+  } catch (e) {}
+}
+
+function getStudentInfo() {
+  const name = document.getElementById("inpName").value.trim() || "Học sinh (chưa nhập tên)";
+  const cls = document.getElementById("inpClass").value || "12A";
+  return { name, cls };
+}
+
+function saveLocalHistory(record) {
+  try {
+    const list = JSON.parse(localStorage.getItem(STORAGE_HIST_KEY) || "[]");
+    list.unshift(record);
+    localStorage.setItem(STORAGE_HIST_KEY, JSON.stringify(list.slice(0, 6)));
+  } catch (e) {}
+}
+
+function renderHistory() {
+  try {
+    const list = JSON.parse(localStorage.getItem(STORAGE_HIST_KEY) || "[]");
+    const box = document.getElementById("historyBox");
+    const el = document.getElementById("historyList");
+    if (!list.length) { box.style.display = "none"; return; }
+    box.style.display = "block";
+    el.innerHTML = list.map(r => `
+      <div class="history-row">
+        <span><b>${r.tenBai}</b> (${r.cheDo}) • ${r.hoTen} – ${r.lop}</span>
+        <span><b>${r.diemHienThi}</b> • ⏱️ ${r.thoiGian} • ${r.ngayGio}</span>
+      </div>
+    `).join("");
+  } catch (e) {}
+}
+
+async function sendToGoogleSheet(payload, statusElId) {
+  const box = document.getElementById(statusElId);
+  saveLocalHistory(payload);
+  if (!GOOGLE_SHEET_WEBAPP_URL || !GOOGLE_SHEET_WEBAPP_URL.startsWith("https://")) {
+    if (box) {
+      box.className = "sync-banner sync-local";
+      box.textContent = "ℹ️ Kết quả đã lưu trên thiết bị này. (Giáo viên dán URL Apps Script để tự động thu điểm về Google Sheet).";
+    }
+    return;
+  }
+  if (box) {
+    box.className = "sync-banner sync-wait";
+    box.textContent = "⏳ Đang gửi kết quả lên bảng điểm Google Sheet của giáo viên...";
+  }
+  try {
+    await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    if (box) {
+      box.className = "sync-banner sync-ok";
+      box.textContent = `✅ Đã gửi điểm của ${payload.hoTen} (${payload.lop}) về Google Sheet của giáo viên thành công!`;
+    }
+  } catch (err) {
+    if (box) {
+      box.className = "sync-banner sync-local";
+      box.textContent = "⚠️ Không thể kết nối mạng lúc này. Điểm đã được lưu tạm trên thiết bị.";
+    }
+  }
+}
+
+/* ============================================================================
+   7. ĐIỀU HƯỚNG MÀN HÌNH & TRANG CHỦ
+   ============================================================================ */
+let examTimer = null;
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.getElementById("btnHome").style.display = (id === "screenHome") ? "none" : "inline-flex";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  playTone("click");
+  renderHistory();
+  showScreen("screenHome");
+}
+
+function switchHomeTab(mode) {
+  playTone("click");
+  const tGame = document.getElementById("tabGame");
+  const tExam = document.getElementById("tabExam");
+  const lGame = document.getElementById("listGame");
+  const lExam = document.getElementById("listExam");
+  if (mode === "game") {
+    tGame.className = "mode-tab active-game";
+    tExam.className = "mode-tab";
+    lGame.style.display = "grid";
+    lExam.style.display = "none";
+  } else {
+    tGame.className = "mode-tab";
+    tExam.className = "mode-tab active-exam";
+    lGame.style.display = "none";
+    lExam.style.display = "grid";
+  }
+}
+
+function renderHomeCards() {
+  document.getElementById("listGame").innerHTML = DATA_BAI_HOC.map((b, idx) => `
+    <div class="item-card">
+      <div>
+        <div class="tag-row">
+          <span class="tag tag-orange">🎮 Game tương tác</span>
+          <span class="tag tag-teal">${b.chuong}</span>
+        </div>
+        <h4>${b.ten}</h4>
+        <p>${b.moTa}</p>
+      </div>
+      <button class="btn btn-orange" onclick="startGame(${idx})">🚀 Bắt đầu thử thách (${b.cauHoi.length} câu)</button>
+    </div>
+  `).join("");
+
+  document.getElementById("listExam").innerHTML = DATA_DE_THI.map((d, idx) => {
+    const tongCau = d.phan1.length + d.phan2.length + d.phan3.length;
+    return `
+      <div class="item-card">
+        <div>
+          <div class="tag-row">
+            <span class="tag tag-blue">📝 Đề 3 phần chuẩn Bộ GD&ĐT</span>
+            <span class="tag tag-purple">⏱️ ${d.thoiGianPhut} phút</span>
+            <span class="tag tag-teal">🎯 Thang 10,0 điểm</span>
+          </div>
+          <h4>${d.ten}</h4>
+          <p>${d.moTa}</p>
+        </div>
+        <button class="btn btn-primary" onclick="startExam(${idx})">✍️ Bắt đầu làm đề (${tongCau} câu)</button>
+      </div>
+    `;
+  }).join("");
+}
+
+/* ============================================================================
+   8. ENGINE CHẾ ĐỘ 1: GAME TƯƠNG TÁC THEO BÀI
+   ============================================================================ */
+let gState = null;
+
+function startGame(lessonIdx) {
+  playTone("click");
+  const lesson = DATA_BAI_HOC[lessonIdx];
+  gState = {
+    lessonIdx, lesson, qIdx: 0, score: 0, correctCount: 0,
+    streak: 0, maxStreak: 0, startTime: Date.now(), answered: false,
+    orderPicked: [], orderPool: [],
+    matchLeftIdx: null, matchPairs: {}, matchRightShuffled: []
+  };
+  document.getElementById("gameLessonTitle").textContent = lesson.ten;
+  showScreen("screenGame");
+  renderGameQuestion();
+}
+
+function replayGame() {
+  if (gState) startGame(gState.lessonIdx);
+}
+
+function updateGameHUD() {
+  const total = gState.lesson.cauHoi.length;
+  document.getElementById("gameProgressTxt").textContent = `Câu ${gState.qIdx + 1} / ${total}`;
+  document.getElementById("gameScoreTxt").textContent = `⭐ ${gState.score} điểm`;
+  document.getElementById("gameStreakTxt").textContent = `🔥 Chuỗi: ${gState.streak}`;
+  document.getElementById("gameProgressFill").style.width = `${((gState.qIdx + (gState.answered ? 1 : 0)) / total) * 100}%`;
+}
+
+function renderGameQuestion() {
+  gState.answered = false;
+  const q = gState.lesson.cauHoi[gState.qIdx];
+  const area = document.getElementById("gameQuestionArea");
+  const nextBtn = document.getElementById("btnGameNext");
+  nextBtn.disabled = true;
+  nextBtn.textContent = (gState.qIdx === gState.lesson.cauHoi.length - 1) ? "Xem kết quả 🏆" : "Tiếp theo ➡️";
+  updateGameHUD();
+
+  const loaiLabel = q.loai === "mcq" ? "Trắc nghiệm nhanh" : (q.loai === "order" ? "Xếp thứ tự quy luật" : "Ghép cặp tương ứng");
+  let html = `
+    <div class="q-header">
+      <span class="tag tag-orange">${loaiLabel}</span>
+      <span class="tag tag-blue">Mức độ: ${q.mucDo}</span>
+    </div>
+    <div class="q-text">Câu ${gState.qIdx + 1}: ${q.de}</div>
+  `;
+  if (q.svg && CHEM_SVG[q.svg]) {
+    html += `<div class="svg-stage">${CHEM_SVG[q.svg]}</div>`;
+  }
+
+  if (q.loai === "mcq") {
+    const letters = ["A", "B", "C", "D"];
+    html += `<div class="options-grid">
+      ${q.phuongAn.map((pa, i) => `
+        <button class="opt-btn" id="gOpt${i}" onclick="answerGameMCQ(${i})">
+          <span class="opt-letter">${letters[i]}</span>
+          <span>${pa}</span>
+        </button>
+      `).join("")}
+    </div>`;
+  } else if (q.loai === "order") {
+    gState.orderPicked = [];
+    gState.orderPool = shuffleArr(q.buocDung.map((txt, idx) => ({ txt, origIdx: idx })));
+    html += `<p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Bấm lần lượt vào các thẻ bên dưới để điền vào vị trí 1 → ${q.buocDung.length} (bấm vào ô đã điền để gỡ ra):</p>
+      <div class="order-slots" id="orderSlots"></div>
+      <div class="order-pool" id="orderPool"></div>`;
+  } else if (q.loai === "match") {
+    gState.matchLeftIdx = null;
+    gState.matchPairs = {};
+    gState.matchRightShuffled = shuffleArr(q.capDung.map((c, idx) => ({ phai: c.phai, origIdx: idx })));
+    html += `<p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Bấm chọn 1 thẻ ở <b>Cột trái</b> rồi bấm thẻ tương ứng ở <b>Cột phải</b> để ghép đủ ${q.capDung.length} cặp:</p>
+      <div class="match-grid" id="matchGrid"></div>`;
+  }
+
+  html += `<div class="feedback-box" id="gameFeedback"></div>`;
+  area.innerHTML = html;
+
+  if (q.loai === "order") renderOrderUI();
+  if (q.loai === "match") renderMatchUI();
+}
+
+function finishGameQuestion(isRight, extraMsg) {
+  gState.answered = true;
+  if (isRight) {
+    gState.score += 10;
+    gState.correctCount += 1;
+    gState.streak += 1;
+    if (gState.streak > gState.maxStreak) gState.maxStreak = gState.streak;
+    playTone("ok");
+  } else {
+    gState.streak = 0;
+    playTone("bad");
+  }
+  const q = gState.lesson.cauHoi[gState.qIdx];
+  const fb = document.getElementById("gameFeedback");
+  fb.className = "feedback-box show " + (isRight ? "is-right" : "is-wrong");
+  fb.innerHTML = `<b>${isRight ? "🎉 Chính xác! (+10 điểm)" : "❌ Chưa chính xác rồi!"}</b> ${extraMsg || ""}<br><span style="color:var(--text);">💡 <b>Giải thích:</b> ${q.giaiThich}</span>`;
+  document.getElementById("btnGameNext").disabled = false;
+  updateGameHUD();
+}
+
+function answerGameMCQ(chosenIdx) {
+  if (gState.answered) return;
+  const q = gState.lesson.cauHoi[gState.qIdx];
+  q.phuongAn.forEach((_, i) => {
+    const btn = document.getElementById("gOpt" + i);
+    btn.disabled = true;
+    if (i === q.dapAn) btn.classList.add("correct");
+    else if (i === chosenIdx) btn.classList.add("wrong");
+  });
+  finishGameQuestion(chosenIdx === q.dapAn);
+}
+
+function renderOrderUI() {
+  const q = gState.lesson.cauHoi[gState.qIdx];
+  const slotsEl = document.getElementById("orderSlots");
+  const poolEl = document.getElementById("orderPool");
+  slotsEl.innerHTML = q.buocDung.map((_, sIdx) => {
+    const item = gState.orderPicked[sIdx];
+    let cls = "order-slot" + (item ? " filled" : "");
+    if (gState.answered && item) cls += (item.origIdx === sIdx ? " correct" : " wrong");
+    return `<div class="${cls}" onclick="removeOrderSlot(${sIdx})">
+      <span class="slot-num">${sIdx + 1}</span>
+      <span>${item ? item.txt : "<i style='color:#94a3b8'>Chọn vị trí số " + (sIdx + 1) + "...</i>"}</span>
+    </div>`;
+  }).join("");
+
+  poolEl.innerHTML = gState.orderPool.map((item, pIdx) => {
+    const used = gState.orderPicked.some(p => p.origIdx === item.origIdx);
+    return `<button class="pool-chip" ${used || gState.answered ? "disabled" : ""} onclick="pickOrderPool(${pIdx})">${item.txt}</button>`;
+  }).join("");
+}
+
+function pickOrderPool(pIdx) {
+  if (gState.answered) return;
+  playTone("click");
+  const item = gState.orderPool[pIdx];
+  gState.orderPicked.push(item);
+  const q = gState.lesson.cauHoi[gState.qIdx];
+  if (gState.orderPicked.length === q.buocDung.length) {
+    const allOk = gState.orderPicked.every((it, idx) => it.origIdx === idx);
+    renderOrderUI();
+    finishGameQuestion(allOk, allOk ? "" : "Thứ tự đúng: MgCO₃ → CaCO₃ → SrCO₃ → BaCO₃.");
+  } else {
+    renderOrderUI();
+  }
+}
+
+function removeOrderSlot(sIdx) {
+  if (gState.answered || !gState.orderPicked[sIdx]) return;
+  playTone("click");
+  gState.orderPicked.splice(sIdx, 1);
+  renderOrderUI();
+}
+
+function renderMatchUI() {
+  const q = gState.lesson.cauHoi[gState.qIdx];
+  const grid = document.getElementById("matchGrid");
+  const leftHtml = q.capDung.map((c, lIdx) => {
+    const pairedRightOrig = gState.matchPairs[lIdx];
+    let cls = "match-item";
+    if (gState.matchLeftIdx === lIdx) cls += " picked";
+    else if (pairedRightOrig !== undefined) {
+      cls += gState.answered ? (pairedRightOrig === lIdx ? " correct" : " wrong") : " paired";
+    }
+    const badge = pairedRightOrig !== undefined ? ` <span style="float:right;font-size:12px;">(#${lIdx + 1})</span>` : "";
+    return `<button class="${cls}" ${gState.answered ? "disabled" : ""} onclick="pickMatchLeft(${lIdx})">${c.trai}${badge}</button>`;
+  }).join("");
+
+  const rightHtml = gState.matchRightShuffled.map((r) => {
+    const pairedLeft = Object.keys(gState.matchPairs).find(k => gState.matchPairs[k] === r.origIdx);
+    let cls = "match-item";
+    if (pairedLeft !== undefined) {
+      cls += gState.answered ? (Number(pairedLeft) === r.origIdx ? " correct" : " wrong") : " paired";
+    }
+    const badge = pairedLeft !== undefined ? ` <span style="float:right;font-size:12px;">(#${Number(pairedLeft) + 1})</span>` : "";
+    return `<button class="${cls}" ${gState.answered ? "disabled" : ""} onclick="pickMatchRight(${r.origIdx})">${r.phai}${badge}</button>`;
+  }).join("");
+
+  grid.innerHTML = `<div class="match-col">${leftHtml}</div><div class="match-col">${rightHtml}</div>`;
+}
+
+function pickMatchLeft(lIdx) {
+  if (gState.answered) return;
+  playTone("click");
+  gState.matchLeftIdx = lIdx;
+  renderMatchUI();
+}
+
+function pickMatchRight(rOrigIdx) {
+  if (gState.answered || gState.matchLeftIdx === null) return;
+  playTone("click");
+  Object.keys(gState.matchPairs).forEach(k => {
+    if (gState.matchPairs[k] === rOrigIdx) delete gState.matchPairs[k];
+  });
+  gState.matchPairs[gState.matchLeftIdx] = rOrigIdx;
+  gState.matchLeftIdx = null;
+
+  const q = gState.lesson.cauHoi[gState.qIdx];
+  if (Object.keys(gState.matchPairs).length === q.capDung.length) {
+    const allOk = q.capDung.every((_, idx) => gState.matchPairs[idx] === idx);
+    renderMatchUI();
+    finishGameQuestion(allOk);
+  } else {
+    renderMatchUI();
+  }
+}
+
+function nextGameQuestion() {
+  playTone("click");
+  if (gState.qIdx < gState.lesson.cauHoi.length - 1) {
+    gState.qIdx += 1;
+    renderGameQuestion();
+  } else {
+    showGameResult();
+  }
+}
+
+function showGameResult() {
+  const total = gState.lesson.cauHoi.length;
+  const maxScore = total * 10;
+  const elapsedSec = Math.max(1, Math.round((Date.now() - gState.startTime) / 1000));
+  const ratio = gState.correctCount / total;
+
+  let rank = "🌱 Tập Sự Phòng Thí Nghiệm", trophy = "🧪", title = "Cố gắng thêm nhé!";
+  if (ratio >= 0.85) { rank = "🏆 Bậc Thầy Hóa Học 12"; trophy = "🏆"; title = "Xuất sắc tuyệt đối!"; }
+  else if (ratio >= 0.6) { rank = "🌟 Nhà Hóa Học Tài Năng"; trophy = "🌟"; title = "Rất tốt! Tiếp tục phát huy nhé!"; }
+
+  document.getElementById("gameTrophy").textContent = trophy;
+  document.getElementById("gameResultTitle").textContent = title;
+  document.getElementById("gameRankBadge").textContent = rank;
+  document.getElementById("resGameScore").textContent = `${gState.score} / ${maxScore}`;
+  document.getElementById("resGameCorrect").textContent = `${gState.correctCount} / ${total}`;
+  document.getElementById("resGameStreak").textContent = gState.maxStreak;
+  document.getElementById("resGameTime").textContent = formatSec(elapsedSec);
+
+  document.getElementById("gameHandbook").innerHTML = `
+    <h3>📘 Cẩm Nang Ghi Nhớ – ${gState.lesson.ten}</h3>
+    <ul>${gState.lesson.camNang.map(item => `<li>${item}</li>`).join("")}</ul>
+  `;
+
+  showScreen("screenGameResult");
+  playTone("win");
+  launchConfetti();
+
+  const stu = getStudentInfo();
+  const payload = {
+    hoTen: stu.name,
+    lop: stu.cls,
+    cheDo: "Game theo bài",
+    tenBai: gState.lesson.ten,
+    diemSo: Number(((gState.score / maxScore) * 10).toFixed(2)),
+    diemHienThi: `${gState.score}/${maxScore} điểm (${gState.correctCount}/${total} câu)`,
+    chiTiet: `Đúng ${gState.correctCount}/${total}, Chuỗi tối đa: ${gState.maxStreak}`,
+    thoiGian: formatSec(elapsedSec),
+    ngayGio: new Date().toLocaleString("vi-VN")
+  };
+  sendToGoogleSheet(payload, "gameSyncStatus");
+}
+
+/* ============================================================================
+   9. ENGINE CHẾ ĐỘ 2: LUYỆN ĐỀ 3 PHẦN CHUẨN BỘ GD&ĐT (HỖ TRỢ 18+4+6 = 10,0Đ)
+   ============================================================================ */
+let eState = null;
+
+function startExam(examIdx) {
+  playTone("click");
+  const exam = DATA_DE_THI[examIdx];
+  eState = {
+    examIdx, exam,
+    ans1: {},
+    ans2: {},
+    ans3: {},
+    submitted: false,
+    startTime: Date.now(),
+    remainSec: exam.thoiGianPhut * 60
+  };
+  exam.phan2.forEach((_, i) => { eState.ans2[i] = [null, null, null, null]; });
+
+  document.getElementById("examTitleChip").textContent = exam.ten;
+  document.getElementById("examResultSummary").style.display = "none";
+  document.getElementById("btnSubmitExam").style.display = "inline-flex";
+  document.getElementById("btnSubmitExamSide").style.display = "inline-flex";
+
+  renderExamBody();
+  updateExamProgress();
+  showScreen("screenExam");
+
+  if (examTimer) clearInterval(examTimer);
+  updateTimerUI();
+  examTimer = setInterval(() => {
+    eState.remainSec -= 1;
+    updateTimerUI();
+    if (eState.remainSec <= 0) {
+      clearInterval(examTimer);
+      examTimer = null;
+      submitExam(true);
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const chip = document.getElementById("examTimerChip");
+  chip.textContent = "⏱️ " + formatSec(Math.max(0, eState.remainSec));
+  if (eState.remainSec <= 180) chip.classList.add("danger");
+  else chip.classList.remove("danger");
+}
+
+function renderExamBody() {
+  const ex = eState.exam;
+  const p1W = ex.diemP1 || 0.25;
+  const p3W = ex.diemP3 || (ex.phan1.length === 18 ? 0.25 : 0.5);
+  const p1Max = (ex.phan1.length * p1W).toFixed(2).replace(".", ",");
+  const p3Max = (ex.phan3.length * p3W).toFixed(2).replace(".", ",");
+  const letters = ["A", "B", "C", "D"];
+  const subLetters = ["a", "b", "c", "d"];
+  let html = "";
+
+  if (ex.hangSo) {
+    html += `<div class="const-strip">${ex.hangSo}</div>`;
+  }
+
+  // PHẦN I
+  html += `<div class="part-banner">
+    <h3>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (${ex.phan1.length} câu × ${p1W.toFixed(2).replace(".", ",")}đ = ${p1Max} điểm)</h3>
+    <p>Mỗi câu hỏi thí sinh chỉ chọn một phương án đúng nhất.</p>
+  </div>`;
+  ex.phan1.forEach((q, i) => {
+    const gridCls = q.singleCol ? "options-grid single-col" : "options-grid";
+    html += `<div class="q-card" id="exP1_${i}">
+      <div class="q-header"><span class="tag tag-blue">Phần I • Câu ${i + 1}</span><span class="tag tag-teal">${q.mucDo}</span></div>
+      <div class="q-text">${q.de}</div>
+      <div class="${gridCls}">
+        ${q.pa.map((opt, oi) => `
+          <button class="opt-btn" id="p1_${i}_${oi}" onclick="pickExamP1(${i}, ${oi})">
+            <span class="opt-letter">${letters[oi]}</span><span>${opt}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="feedback-box" id="fbP1_${i}"></div>
+    </div>`;
+  });
+
+  // PHẦN II
+  html += `<div class="part-banner">
+    <h3>PHẦN II. Câu trắc nghiệm Đúng / Sai (${ex.phan2.length} câu × 1,0đ = ${ex.phan2.length},00 điểm)</h3>
+    <p>Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng hoặc Sai. (Thang điểm Bộ GD&ĐT: 1 ý = 0,10; 2 ý = 0,25; 3 ý = 0,50; 4 ý = 1,00 điểm).</p>
+  </div>`;
+  ex.phan2.forEach((q, i) => {
+    html += `<div class="q-card" id="exP2_${i}">
+      <div class="q-header"><span class="tag tag-purple">Phần II • Câu ${i + 1}</span><span class="tag tag-orange">Tối đa 1,0 điểm</span></div>
+      <div class="q-text">${q.de}</div>
+      <div class="tf-list">
+        ${q.y.map((item, yi) => `
+          <div class="tf-row" id="p2row_${i}_${yi}">
+            <div><b>${subLetters[yi]})</b> ${item.nd}</div>
+            <div class="tf-btns">
+              <button class="tf-btn" id="p2_${i}_${yi}_t" onclick="pickExamP2(${i}, ${yi}, true)">Đúng</button>
+              <button class="tf-btn" id="p2_${i}_${yi}_f" onclick="pickExamP2(${i}, ${yi}, false)">Sai</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="feedback-box" id="fbP2_${i}"></div>
+    </div>`;
+  });
+
+  // PHẦN III
+  html += `<div class="part-banner">
+    <h3>PHẦN III. Câu trắc nghiệm trả lời ngắn (${ex.phan3.length} câu × ${p3W.toFixed(2).replace(".", ",")}đ = ${p3Max} điểm)</h3>
+    <p>Thí sinh nhập kết quả dạng số tối đa 4 kí tự (dùng dấu phẩy hoặc dấu chấm đều được hệ thống chấp nhận).</p>
+  </div>`;
+  ex.phan3.forEach((q, i) => {
+    html += `<div class="q-card" id="exP3_${i}">
+      <div class="q-header"><span class="tag tag-teal">Phần III • Câu ${i + 1}</span><span class="tag tag-blue">${q.mucDo}</span></div>
+      <div class="q-text">${q.de}</div>
+      <div class="short-input-wrap">
+        <input class="short-input" id="p3_${i}" type="text" maxlength="8" placeholder="Nhập đáp số..." oninput="inputExamP3(${i}, this.value)">
+        <span id="p3AnsHint_${i}" style="font-size:13.5px; font-weight:700;"></span>
+      </div>
+      <div class="feedback-box" id="fbP3_${i}"></div>
+    </div>`;
+  });
+
+  document.getElementById("examQuestionsCol").innerHTML = html;
+
+  // Sidebar navigator
+  document.getElementById("navPart1").innerHTML = ex.phan1.map((_, i) => `<button class="nav-dot" id="dot1_${i}" onclick="scrollToEl('exP1_${i}')">${i + 1}</button>`).join("");
+  document.getElementById("navPart2").innerHTML = ex.phan2.map((_, i) => `<button class="nav-dot" id="dot2_${i}" onclick="scrollToEl('exP2_${i}')">${i + 1}</button>`).join("");
+  document.getElementById("navPart3").innerHTML = ex.phan3.map((_, i) => `<button class="nav-dot" id="dot3_${i}" onclick="scrollToEl('exP3_${i}')">${i + 1}</button>`).join("");
+}
+
+function scrollToEl(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function pickExamP1(qIdx, optIdx) {
+  if (eState.submitted) return;
+  playTone("click");
+  eState.ans1[qIdx] = optIdx;
+  for (let i = 0; i < 4; i++) {
+    document.getElementById(`p1_${qIdx}_${i}`).classList.toggle("selected", i === optIdx);
+  }
+  document.getElementById(`dot1_${qIdx}`).classList.add("done");
+  updateExamProgress();
+}
+
+function pickExamP2(qIdx, yIdx, val) {
+  if (eState.submitted) return;
+  playTone("click");
+  eState.ans2[qIdx][yIdx] = val;
+  document.getElementById(`p2_${qIdx}_${yIdx}_t`).className = "tf-btn" + (val === true ? " picked-t" : "");
+  document.getElementById(`p2_${qIdx}_${yIdx}_f`).className = "tf-btn" + (val === false ? " picked-f" : "");
+  if (eState.ans2[qIdx].every(v => v !== null)) {
+    document.getElementById(`dot2_${qIdx}`).classList.add("done");
+  }
+  updateExamProgress();
+}
+
+function inputExamP3(qIdx, val) {
+  if (eState.submitted) return;
+  eState.ans3[qIdx] = val;
+  document.getElementById(`dot3_${qIdx}`).classList.toggle("done", val.trim().length > 0);
+  updateExamProgress();
+}
+
+function updateExamProgress() {
+  const ex = eState.exam;
+  const total = ex.phan1.length + ex.phan2.length + ex.phan3.length;
+  const d1 = Object.keys(eState.ans1).length;
+  const d2 = ex.phan2.filter((_, i) => eState.ans2[i].every(v => v !== null)).length;
+  const d3 = ex.phan3.filter((_, i) => (eState.ans3[i] || "").trim().length > 0).length;
+  document.getElementById("examDoneChip").textContent = `Đã làm: ${d1 + d2 + d3} / ${total}`;
+}
+
+function submitExam(autoTimeUp) {
+  if (eState.submitted) return;
+  if (!autoTimeUp && !confirm("Em chắc chắn muốn nộp bài và xem điểm chi tiết ngay bây giờ?")) return;
+
+  eState.submitted = true;
+  if (examTimer) { clearInterval(examTimer); examTimer = null; }
+  const elapsedSec = Math.max(1, Math.round((Date.now() - eState.startTime) / 1000));
+  const ex = eState.exam;
+  const p1W = ex.diemP1 || 0.25;
+  const p3W = ex.diemP3 || (ex.phan1.length === 18 ? 0.25 : 0.5);
+  const p1Max = (ex.phan1.length * p1W).toFixed(2).replace(".", ",");
+  const p2Max = (ex.phan2.length * 1.0).toFixed(2).replace(".", ",");
+  const p3Max = (ex.phan3.length * p3W).toFixed(2).replace(".", ",");
+
+  // Chấm Phần I
+  let s1 = 0, c1 = 0;
+  ex.phan1.forEach((q, i) => {
+    const picked = eState.ans1[i];
+    const ok = picked === q.da;
+    if (ok) { s1 += p1W; c1 += 1; }
+    for (let oi = 0; oi < 4; oi++) {
+      const btn = document.getElementById(`p1_${i}_${oi}`);
+      btn.disabled = true; btn.classList.remove("selected");
+      if (oi === q.da) btn.classList.add("correct");
+      else if (oi === picked) btn.classList.add("wrong");
+    }
+    const dot = document.getElementById(`dot1_${i}`);
+    dot.className = "nav-dot " + (ok ? "ok" : "bad");
+    const fb = document.getElementById(`fbP1_${i}`);
+    fb.className = "feedback-box show " + (ok ? "is-right" : "is-wrong");
+    fb.innerHTML = `<b>${ok ? `✅ Đúng (+${p1W.toFixed(2).replace(".", ",")}đ)` : "❌ Chưa đúng"}</b> • 💡 ${q.gt}`;
+  });
+
+  // Chấm Phần II (Thang Bộ GD&ĐT: 1→0.1, 2→0.25, 3→0.5, 4→1.0)
+  const tfScale = [0, 0.1, 0.25, 0.5, 1.0];
+  let s2 = 0, c2Full = 0;
+  ex.phan2.forEach((q, i) => {
+    let subOk = 0;
+    q.y.forEach((item, yi) => {
+      const picked = eState.ans2[i][yi];
+      const ok = picked === item.da;
+      if (ok) subOk += 1;
+      document.getElementById(`p2_${i}_${yi}_t`).disabled = true;
+      document.getElementById(`p2_${i}_${yi}_f`).disabled = true;
+      document.getElementById(`p2row_${i}_${yi}`).classList.add(ok ? "ok" : "bad");
+    });
+    const pt = tfScale[subOk];
+    s2 += pt;
+    if (subOk === 4) c2Full += 1;
+    const dot = document.getElementById(`dot2_${i}`);
+    dot.className = "nav-dot " + (subOk === 4 ? "ok" : (subOk >= 1 ? "partial" : "bad"));
+    const fb = document.getElementById(`fbP2_${i}`);
+    fb.className = "feedback-box show " + (subOk === 4 ? "is-right" : "is-wrong");
+    fb.innerHTML = `<b>Đúng ${subOk}/4 ý (+${pt.toFixed(2).replace(".", ",")}đ)</b><br>💡 ${q.gt}`;
+  });
+
+  // Chấm Phần III
+  let s3 = 0, c3 = 0;
+  ex.phan3.forEach((q, i) => {
+    const inp = document.getElementById(`p3_${i}`);
+    inp.disabled = true;
+    const ok = normalizeNum(eState.ans3[i]) === normalizeNum(q.da);
+    if (ok) { s3 += p3W; c3 += 1; }
+    inp.classList.add(ok ? "ok" : "bad");
+    document.getElementById(`p3AnsHint_${i}`).innerHTML = ok
+      ? `<span style="color:var(--green)">✅ Đáp số đúng: ${q.da}</span>`
+      : `<span style="color:var(--red)">❌ Đáp số đúng là: ${q.da}</span>`;
+    const dot = document.getElementById(`dot3_${i}`);
+    dot.className = "nav-dot " + (ok ? "ok" : "bad");
+    const fb = document.getElementById(`fbP3_${i}`);
+    fb.className = "feedback-box show " + (ok ? "is-right" : "is-wrong");
+    fb.innerHTML = `<b>${ok ? `✅ Đúng (+${p3W.toFixed(2).replace(".", ",")}đ)` : "❌ Chưa đúng"}</b> • 💡 ${q.gt}`;
+  });
+
+  const totalScore = Number((s1 + s2 + s3).toFixed(2));
+  document.getElementById("btnSubmitExam").style.display = "none";
+  document.getElementById("btnSubmitExamSide").style.display = "none";
+
+  let rank = "🌱 Cần ôn lại kiến thức nền", trophy = "📘";
+  if (totalScore >= 8.5) { rank = "🏆 Xuất sắc (Mức Giỏi)"; trophy = "🏆"; }
+  else if (totalScore >= 6.5) { rank = "🌟 Khá tốt"; trophy = "🌟"; }
+  else if (totalScore >= 5.0) { rank = "👍 Đạt yêu cầu"; trophy = "👍"; }
+
+  const sumBox = document.getElementById("examResultSummary");
+  sumBox.style.display = "block";
+  sumBox.innerHTML = `
+    <div class="result-hero">
+      <div class="trophy">${trophy}</div>
+      <h2 style="color:var(--navy); font-size:21px;">KẾT QUẢ ${ex.ten.toUpperCase()}</h2>
+      <div class="rank-pill">${rank}</div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" style="color:var(--red);">${totalScore.toFixed(2).replace(".", ",")} / 10</div><div class="stat-lbl">TỔNG ĐIỂM</div></div>
+        <div class="stat-box"><div class="stat-val">${s1.toFixed(2).replace(".", ",")} / ${p1Max}</div><div class="stat-lbl">Phần I (${c1}/${ex.phan1.length} câu)</div></div>
+        <div class="stat-box"><div class="stat-val">${s2.toFixed(2).replace(".", ",")} / ${p2Max}</div><div class="stat-lbl">Phần II (trọn ${c2Full}/${ex.phan2.length})</div></div>
+        <div class="stat-box"><div class="stat-val">${s3.toFixed(2).replace(".", ",")} / ${p3Max}</div><div class="stat-lbl">Phần III (${c3}/${ex.phan3.length} câu)</div></div>
+      </div>
+      <div style="margin-bottom:10px; font-size:13.5px; color:var(--muted);">⏱️ Thời gian làm bài: <b>${formatSec(elapsedSec)}</b> • Kéo xuống dưới để xem lời giải chi tiết từng câu.</div>
+      <div id="examSyncStatus" class="sync-banner sync-local"></div>
+      <div style="margin-top:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startExam(${eState.examIdx})">🔄 Làm lại đề này</button>
+        <button class="btn btn-orange" onclick="startGame(0)">🎮 Chơi Game ôn nhanh</button>
+        <button class="btn btn-outline" onclick="goHome()">🏠 Về Trang chủ</button>
+      </div>
+    </div>
+  `;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  playTone("win");
+  if (totalScore >= 8) launchConfetti();
+
+  const stu = getStudentInfo();
+  const payload = {
+    hoTen: stu.name,
+    lop: stu.cls,
+    cheDo: "Luyện đề 3 phần",
+    tenBai: ex.ten,
+    diemSo: totalScore,
+    diemHienThi: `${totalScore.toFixed(2).replace(".", ",")}/10 điểm`,
+    chiTiet: `PI: ${s1.toFixed(2)} (${c1}/${ex.phan1.length}) | PII: ${s2.toFixed(2)} | PIII: ${s3.toFixed(2)} (${c3}/${ex.phan3.length})`,
+    thoiGian: formatSec(elapsedSec),
+    ngayGio: new Date().toLocaleString("vi-VN")
+  };
+  sendToGoogleSheet(payload, "examSyncStatus");
+}
+
+// Khởi chạy ban đầu
+renderHomeCards();
+loadStudentInfo();
+</script>
+</body>
+</html>
