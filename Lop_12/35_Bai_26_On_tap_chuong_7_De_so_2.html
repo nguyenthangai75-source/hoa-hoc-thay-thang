@@ -237,6 +237,16 @@
   .analytics-panel, .result-hero, .handbook { break-inside:avoid; }
 }
 
+
+/* === IFRAME-SAFE IN-PAGE CONFIRM MODAL & TOAST (FIX GOOGLE SITES BLOCKING confirm/alert) === */
+.modal-backdrop { position:fixed; inset:0; background:rgba(15,41,74,0.58); z-index:99999; display:flex; align-items:center; justify-content:center; padding:16px; animation:fadeIn .18s ease; }
+.modal-card { background:#fff; border-radius:20px; max-width:430px; width:100%; padding:22px 20px; box-shadow:0 20px 50px rgba(15,41,74,0.28); border:2px solid #dbeafe; text-align:center; }
+.modal-card h3 { color:#0f294a; font-size:18px; margin:0 0 8px; }
+.modal-card p { color:#334155; font-size:14.2px; margin:0 0 14px; line-height:1.5; }
+.modal-warn { background:#fff7ed; border:1.5px solid #fdba74; color:#9a3412; border-radius:12px; padding:9px 12px; font-size:13.2px; font-weight:700; margin-bottom:14px; }
+.modal-actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.toast-msg { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#0f294a; color:#fff; padding:11px 18px; border-radius:12px; font-size:13.8px; font-weight:700; z-index:99999; box-shadow:0 10px 28px rgba(0,0,0,0.25); max-width:92vw; text-align:center; }
+
 </style>
 </head>
 <body>
@@ -979,6 +989,68 @@ loadStudentInfo();
         sumBox.appendChild(box);
       } catch(e){}
       return res;
+    };
+  }
+})();
+
+
+/* === IFRAME-SAFE SUBMIT MODAL & TOAST (ZERO window.confirm BLOCKING) === */
+(function(){
+  if (window.__iframeSafeSubmitInstalled) return;
+  window.__iframeSafeSubmitInstalled = true;
+
+  window.__showToast = function(msg) {
+    const old = document.getElementById("__toastMsg"); if (old) old.remove();
+    const d = document.createElement("div");
+    d.id = "__toastMsg"; d.className = "toast-msg"; d.textContent = msg;
+    document.body.appendChild(d);
+    setTimeout(() => { if (d.parentNode) d.remove(); }, 3400);
+  };
+
+  window.__closeSubmitModal = function() {
+    const m = document.getElementById("__submitConfirmModal");
+    if (m) m.remove();
+  };
+
+  window.__confirmSubmitNow = function() {
+    window.__closeSubmitModal();
+    if (typeof window.__realSubmitExam === "function") {
+      window.__realSubmitExam(true);
+    }
+  };
+
+  if (typeof window.submitExam === "function") {
+    window.__realSubmitExam = window.submitExam;
+    window.submitExam = function(autoTimeUp, autoReason) {
+      if (!eState || eState.submitted) return;
+      if (autoTimeUp) {
+        return window.__realSubmitExam(true, autoReason);
+      }
+      // Show in-page modal (100% works in Google Sites / Zalo / Safari cross-origin iframes)
+      window.__closeSubmitModal();
+      const ex = eState.exam;
+      const total = ex.phan1.length + ex.phan2.length + ex.phan3.length;
+      const d1 = Object.keys(eState.ans1 || {}).length;
+      const d2 = ex.phan2.filter((_, i) => (eState.ans2[i] || []).every(v => v !== null)).length;
+      const d3 = ex.phan3.filter((_, i) => (eState.ans3[i] || "").trim().length > 0).length;
+      const done = d1 + d2 + d3;
+      const remain = total - done;
+
+      const wrap = document.createElement("div");
+      wrap.id = "__submitConfirmModal";
+      wrap.className = "modal-backdrop";
+      wrap.innerHTML =
+        '<div class="modal-card">' +
+          '<div style="font-size:38px;margin-bottom:6px;">📤</div>' +
+          '<h3>Xác nhận nộp bài &amp; chấm điểm?</h3>' +
+          '<p>Em đã hoàn thành <b>' + done + ' / ' + total + ' câu</b>. Sau khi nộp, hệ thống sẽ chấm điểm, hiển thị <b>Bảng tổng hợp phân tích</b> và gửi kết quả cho Giáo viên.</p>' +
+          (remain > 0 ? '<div class="modal-warn">⚠️ Em còn ' + remain + ' câu chưa làm đủ. Em vẫn muốn nộp ngay chứ?</div>' : '') +
+          '<div class="modal-actions">' +
+            '<button class="btn btn-teal" onclick="__confirmSubmitNow()">✅ Xác nhận nộp bài ngay</button>' +
+            '<button class="btn btn-outline" onclick="__closeSubmitModal()">⬅️ Quay lại kiểm tra</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(wrap);
     };
   }
 })();
