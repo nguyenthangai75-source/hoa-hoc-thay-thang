@@ -16,7 +16,7 @@
     color: var(--text); min-height: 100vh; padding: 14px; line-height: 1.55;
   }
   .shell {
-    max-width: 1040px; margin: 0 auto; background: #fff; border-radius: 24px;
+    width: 100%; max-width: 1560px; margin: 0 auto; background: #fff; border-radius: 20px;
     box-shadow: 0 12px 32px rgba(15,41,74,0.09); overflow: hidden; border: 1px solid #e2e8f0;
   }
   .hero {
@@ -40,7 +40,7 @@
     padding: 9px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 14px; min-width: 240px; font-family: inherit;
   }
   .grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; padding: 20px 22px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; padding: 24px;
   }
   .card {
     border: 1.5px solid var(--border); border-radius: 18px; padding: 18px; background: #fff;
@@ -84,7 +84,7 @@
   <footer>HÓA HỌC THẦY THẮNG • Trường THPT số 1 Bảo Thắng • Hệ thống Cổng Luyện Đề Tự Động</footer>
 </div>
 <script>
-const ITEMS = [{"href": "Lop_12/32_Bai_24_Nguyen_to_nhom_IA.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 7: NGUYÊN TỐ NHÓM IA VÀ NHÓM IIA", "ten": "ĐỀ ÔN TẬP: BÀI 24. NGUYÊN TỐ NHÓM IA", "so_cau": 28, "thoi_gian": 50}, {"href": "Lop_12/34_Bai_26_On_tap_chuong_7.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "ĐỀ ÔN TẬP: BÀI 26. ÔN TẬP CHƯƠNG 7", "ten": "34. Bài 26. Ôn tập chương 7", "so_cau": 28, "thoi_gian": 50}, {"href": "Lop_12/35_Bai_26_On_tap_chuong_7_De_so_2.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "Đề số 2 mở rộng và nâng cao năng lực thực nghiệm Chương 7: Khảo sát độ tan theo nhiệt độ, vận hành bể điện phân màng ngăn công nghiệp, chuẩn độ phức chất kiểm định lõi lọc nước, cơ chế tái khoáng hóa men răng, quy trình nhiệt luyện chân không Pidgeon và định lượng calcium huyết thanh.", "ten": "35. Bài 26. Ôn tập chương 7 (Đề số 2)", "so_cau": 28, "thoi_gian": 50}, {"href": "Lop_12/Bai_25_Nguyen_to_nhom_IIA.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "Hóa học 12 (GDPT 2018)", "ten": "Hóa học 12 (KNTT) – Bài 25: Nguyên tố nhóm IIA", "so_cau": 28, "thoi_gian": 50}];
+const ITEMS = [{"href": "Lop_12/32_Bai_24_Nguyen_to_nhom_IA.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA", "ten": "Bài 24. Nguyên tố nhóm IA", "so_cau": 28, "thoi_gian": 50}, {"href": "Lop_12/34_Bai_26_On_tap_chuong_7.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA", "ten": "Bài 26. Ôn tập chương 7 (Đề số 1)", "so_cau": 28, "thoi_gian": 50}, {"href": "Lop_12/35_Bai_26_On_tap_chuong_7_De_so_2.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA", "ten": "Bài 26. Ôn tập chương 7 (Đề số 2)", "so_cau": 28, "thoi_gian": 50}, {"href": "Lop_12/Bai_25_Nguyen_to_nhom_IIA.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA (Kèm 4 sơ đồ SVG)", "ten": "Bài 25. Nguyên tố nhóm IIA", "so_cau": 28, "thoi_gian": 50}];
 let activeLop = "ALL";
 function setLop(lop, btn) {
   activeLop = lop;
