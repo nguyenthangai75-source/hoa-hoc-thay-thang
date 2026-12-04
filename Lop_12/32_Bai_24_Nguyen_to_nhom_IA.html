@@ -362,6 +362,7 @@ const EXAM_META = {"href": "Lop_12/32_Bai_24_Nguyen_to_nhom_IA.html", "lop": "Lo
 const STORAGE_INFO_KEY = "hoahoc_thaythang_student";
 const STORAGE_HIST_KEY = "hoa12_32_Bai_24_Nguyen_to_nhom_history";
 const STORAGE_COMPLETED_KEY = "hoahoc_thaythang_completed";
+const STORAGE_PENDING_KEY = "hoahoc_thaythang_pending_sync";
 
 let soundOn = true, audioCtx = null, examTimer = null, gState = null, eState = null;
 
@@ -540,6 +541,35 @@ function renderHistory() {
     el.innerHTML = list.map(r => `<div class="history-row"><span><b>${r.tenBai}</b> (${r.cheDo}) • ${r.hoTen} – ${r.lop}</span><span><b>${r.diemHienThi}</b> • ⏱️ ${r.thoiGian} • ${r.ngayGio}</span></div>`).join("");
   } catch (e) {}
 }
+function queuePendingSync(payload) {
+  try {
+    const q = JSON.parse(localStorage.getItem(STORAGE_PENDING_KEY) || "[]");
+    q.push(payload);
+    localStorage.setItem(STORAGE_PENDING_KEY, JSON.stringify(q.slice(-20)));
+  } catch (e) {}
+}
+async function flushPendingSync() {
+  if (!GOOGLE_SHEET_WEBAPP_URL || !GOOGLE_SHEET_WEBAPP_URL.startsWith("https://") || !navigator.onLine) return;
+  let q = [];
+  try { q = JSON.parse(localStorage.getItem(STORAGE_PENDING_KEY) || "[]"); } catch (e) { return; }
+  if (!q.length) return;
+  const remain = [];
+  let sentCount = 0;
+  for (const item of q) {
+    try {
+      await fetch(GOOGLE_SHEET_WEBAPP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(item) });
+      sentCount += 1;
+    } catch (e) {
+      remain.push(item);
+    }
+  }
+  try { localStorage.setItem(STORAGE_PENDING_KEY, JSON.stringify(remain)); } catch (e) {}
+  if (sentCount > 0) {
+    const badge = document.getElementById("sheetBadge");
+    if (badge) { badge.className = "sheet-status sheet-on"; badge.textContent = `🟢 Đã gửi bù ${sentCount} bài lên Sheet GV`; }
+  }
+}
+window.addEventListener("online", flushPendingSync);
 async function sendToGoogleSheet(payload, statusElId) {
   const box = document.getElementById(statusElId);
   saveLocalHistory(payload);
@@ -547,12 +577,19 @@ async function sendToGoogleSheet(payload, statusElId) {
     if (box) { box.className = "sync-banner sync-local"; box.textContent = "ℹ️ Kết quả đã lưu trên thiết bị này."; }
     return;
   }
+  if (!navigator.onLine) {
+    queuePendingSync(payload);
+    if (box) { box.className = "sync-banner sync-local"; box.textContent = "📶 Đang mất mạng — Điểm đã lưu vào hàng đợi và sẽ TỰ ĐỘNG gửi bù lên bảng điểm Thầy Thắng ngay khi có lại Wi-Fi/4G!"; }
+    return;
+  }
   if (box) { box.className = "sync-banner sync-wait"; box.textContent = "⏳ Đang gửi điểm lên Google Sheet của giáo viên..."; }
   try {
     await fetch(GOOGLE_SHEET_WEBAPP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
     if (box) { box.className = "sync-banner sync-ok"; box.textContent = `✅ Đã gửi điểm của ${payload.hoTen} (${payload.lop}) về Google Sheet thành công!`; }
+    flushPendingSync();
   } catch (err) {
-    if (box) { box.className = "sync-banner sync-local"; box.textContent = "⚠️ Không thể kết nối mạng. Điểm đã lưu trên thiết bị."; }
+    queuePendingSync(payload);
+    if (box) { box.className = "sync-banner sync-local"; box.textContent = "📶 Mạng gián đoạn — Điểm đã lưu vào hàng đợi và sẽ TỰ ĐỘNG gửi bù ngay khi có mạng!"; }
   }
 }
 function showScreen(id) {
@@ -818,6 +855,7 @@ function submitExam(autoTimeUp) {
 
 renderHomeCards();
 loadStudentInfo();
+flushPendingSync();
 </script>
 </body>
 </html>
