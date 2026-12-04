@@ -6,7 +6,9 @@
     "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA",
     "ten": "Bài 24. Nguyên tố nhóm IA",
     "so_cau": 28,
-    "thoi_gian": 50
+    "thoi_gian": 50,
+    "hienThi": true,
+    "linkRieng": false
   },
   {
     "href": "Lop_12/34_Bai_26_On_tap_chuong_7.html",
@@ -15,7 +17,9 @@
     "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA",
     "ten": "Bài 26. Ôn tập chương 7 (Đề số 1)",
     "so_cau": 28,
-    "thoi_gian": 50
+    "thoi_gian": 50,
+    "hienThi": false,
+    "linkRieng": false
   },
   {
     "href": "Lop_12/35_Bai_26_On_tap_chuong_7_De_so_2.html",
@@ -24,7 +28,9 @@
     "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA",
     "ten": "Bài 26. Ôn tập chương 7 (Đề số 2)",
     "so_cau": 28,
-    "thoi_gian": 50
+    "thoi_gian": 50,
+    "hienThi": false,
+    "linkRieng": false
   },
   {
     "href": "Lop_12/Bai_25_Nguyen_to_nhom_IIA.html",
@@ -33,6 +39,8 @@
     "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA (Kèm 4 sơ đồ SVG)",
     "ten": "Bài 25. Nguyên tố nhóm IIA",
     "so_cau": 28,
-    "thoi_gian": 50
+    "thoi_gian": 50,
+    "hienThi": true,
+    "linkRieng": false
   }
 ]
