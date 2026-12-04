@@ -209,6 +209,56 @@
     .exam-sidebar { position: static; order: -1; }
     .content { padding: 14px; }
   }
+
+/* === POST-SUBMISSION ANALYTICS DASHBOARD (UPGRADE) === */
+.analytics-panel { background:#fff; border:1.5px solid #cbd5e1; border-radius:18px; padding:18px; margin:16px 0; text-align:left; box-shadow:0 6px 20px rgba(15,41,74,0.06); }
+.analytics-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:1.5px solid #e2e8f0; padding-bottom:11px; margin-bottom:14px; }
+.analytics-head h3 { font-size:16.5px; color:#0f294a; margin:0; }
+.analytics-meta { font-size:12.5px; color:#64748b; font-weight:600; }
+.analytics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:14px; }
+.an-card { background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:14px; padding:13px 15px; }
+.an-card h4 { font-size:13.8px; color:#0f294a; margin:0 0 9px; }
+.bar-list { display:flex; flex-direction:column; gap:8px; }
+.bar-row-top { display:flex; justify-content:space-between; font-size:12.6px; font-weight:700; margin-bottom:3px; color:#1e293b; gap:8px; }
+.bar-track { height:9px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:999px; transition:width .4s ease; }
+.bar-good { background:linear-gradient(90deg,#16a34a,#22c55e); }
+.bar-mid { background:linear-gradient(90deg,#d97706,#f59e0b); }
+.bar-weak { background:linear-gradient(90deg,#dc2626,#ef4444); }
+.sw-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+.sw-box { border-radius:13px; padding:11px 13px; font-size:13.2px; }
+.sw-strong { background:#f0fdf4; border:1.5px solid #bbf7d0; color:#14532d; }
+.sw-weak { background:#fef2f2; border:1.5px solid #fecaca; color:#7f1d1d; }
+.sw-box h5 { font-size:13.3px; margin:0 0 5px; }
+.sw-box ul { padding-left:18px; margin:0; display:flex; flex-direction:column; gap:3px; }
+.coach-box { background:linear-gradient(135deg,#eff6ff 0%,#f0fdfa 100%); border:1.5px solid #93c5fd; border-left:5px solid #1d4ed8; border-radius:13px; padding:13px 15px; margin-bottom:14px; }
+.coach-box h4 { font-size:14px; color:#0f294a; margin:0 0 7px; }
+.coach-box ul { padding-left:18px; margin:0; display:flex; flex-direction:column; gap:5px; font-size:13.5px; color:#1e293b; }
+.filter-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+.filter-group { display:flex; flex-wrap:wrap; gap:6px; }
+.filter-pill { border:1.5px solid #cbd5e1; background:#fff; color:#0f294a; padding:6px 12px; border-radius:999px; font-size:12.6px; font-weight:700; cursor:pointer; font-family:inherit; }
+.filter-pill.active { background:#0f294a; border-color:#0f294a; color:#fff; }
+.review-table-wrap { overflow-x:auto; border:1.5px solid #e2e8f0; border-radius:13px; }
+.review-table { width:100%; border-collapse:collapse; font-size:12.8px; background:#fff; }
+.review-table th { background:#f1f5f9; color:#0f294a; text-align:left; padding:8px 10px; font-weight:800; border-bottom:1.5px solid #e2e8f0; white-space:nowrap; }
+.review-table td { padding:8px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
+.review-table tr:last-child td { border-bottom:none; }
+.review-table tr.row-bad { background:#fff5f5; }
+.review-table tr.row-partial { background:#fffbeb; }
+.status-pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:800; white-space:nowrap; }
+.st-ok { background:#dcfce7; color:#166534; }
+.st-partial { background:#fef3c7; color:#92400e; }
+.st-bad { background:#fee2e2; color:#991b1b; }
+.jump-link { border:1px solid #93c5fd; background:#eff6ff; color:#1d4ed8; padding:3px 9px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.jump-link:hover { background:#1d4ed8; color:#fff; }
+@media (max-width:820px){ .sw-grid { grid-template-columns:1fr; } }
+@media print {
+  body { background:#fff !important; }
+  .top-actions, .exam-sidebar, .btn, .filter-bar, .jump-link, .wm-overlay, .bg-bubbles, .confetti-wrap { display:none !important; }
+  .exam-layout { grid-template-columns:1fr !important; }
+  .analytics-panel, .result-hero, .handbook { break-inside:avoid; }
+}
+
 </style>
 </head>
 <body>
@@ -709,7 +759,7 @@ function showGameResult() {
   document.getElementById("gameHandbook").innerHTML = `<h3>📘 Cẩm Nang Ghi Nhớ – ${gState.lesson.ten}</h3><ul>${gState.lesson.camNang.map(i => `<li>${i}</li>`).join("")}</ul>`;
   showScreen("screenGameResult"); playTone("win");
   const stu = getStudentInfo();
-  markStudentCompleted(stu.name, stu.cls, totalScore);
+  markStudentCompleted(stu.name, stu.cls, Number(((gState.score / maxScore) * 10).toFixed(2)));
   updateAccessGateUI();
   sendToGoogleSheet({
     hoTen: stu.name, lop: stu.cls, cheDo: "Khởi động nhanh", tenBai: gState.lesson.ten,
@@ -998,6 +1048,246 @@ function submitExam(autoTimeUp, autoReason) {
 renderHomeCards();
 loadStudentInfo();
 flushPendingSync();
+
+/* === POST-SUBMISSION ANALYTICS ENGINE (AUTO-ENHANCER) === */
+(function(){
+  if (window.__analyticsEnhancerInstalled) return;
+  window.__analyticsEnhancerInstalled = true;
+
+  function stripTxt(h){ const d=document.createElement("div"); d.innerHTML=h||""; return (d.textContent||d.innerText||"").trim(); }
+  function bCls(p){ return p>=75?"bar-good":(p>=50?"bar-mid":"bar-weak"); }
+  function pLv(raw){
+    const s=String(raw||"").toLowerCase();
+    if(s.includes("vdc")||s.includes("vận dụng cao")) return "VDC";
+    if(s.includes("vd")||s.includes("vận dụng")) return "VD";
+    if(s.includes("biết")||s.includes("nb")||s.includes("nhận biết")) return "NB";
+    return "TH";
+  }
+  function pComp(raw){
+    const s=String(raw||"").toUpperCase();
+    if(s.includes("HH1")) return "HH1 – Nhận thức hóa học";
+    if(s.includes("HH2")) return "HH2 – Tìm hiểu thế giới tự nhiên";
+    if(s.includes("HH3")) return "HH3 – Vận dụng kiến thức, kĩ năng";
+    return "";
+  }
+  function renderBars(list){
+    return '<div class="bar-list">'+list.map(e=>'<div><div class="bar-row-top"><span>'+e.label+'</span><span>'+(e.valText||(e.ok+'/'+e.total))+' ('+e.pct+'%)</span></div><div class="bar-track"><div class="bar-fill '+bCls(e.pct)+'" style="width:'+e.pct+'%"></div></div></div>').join('')+'</div>';
+  }
+  function computeBD(items){
+    const lvMap={NB:{label:"Nhận biết (Biết)",ok:0,total:0},TH:{label:"Thông hiểu (Hiểu)",ok:0,total:0},VD:{label:"Vận dụng (VD)",ok:0,total:0},VDC:{label:"Vận dụng cao (VDC)",ok:0,total:0}};
+    const cpMap={};
+    items.forEach(it=>{
+      const lv=pLv(it.mucDo); lvMap[lv].total++; if(it.ok) lvMap[lv].ok++;
+      const cp=it.chuDe||pComp(it.mucDo);
+      if(cp){ if(!cpMap[cp]) cpMap[cp]={label:cp,ok:0,total:0}; cpMap[cp].total++; if(it.ok) cpMap[cp].ok++; }
+    });
+    const byLevel=["NB","TH","VD","VDC"].map(k=>Object.assign({key:k},lvMap[k],{pct:lvMap[k].total?Math.round(lvMap[k].ok/lvMap[k].total*100):0})).filter(x=>x.total>0);
+    const byComp=Object.values(cpMap).map(c=>Object.assign({},c,{pct:c.total?Math.round(c.ok/c.total*100):0})).sort((a,b)=>a.pct-b.pct);
+    return {byLevel,byComp};
+  }
+  function makeCoach(o){
+    const tips=[], lvNB=o.byLevel.find(x=>x.key==="NB"), lvTH=o.byLevel.find(x=>x.key==="TH"), lvVD=o.byLevel.find(x=>x.key==="VD");
+    const avgSec=Math.round(o.elapsedSec/Math.max(1,o.totalQ));
+    if(o.ratio>=0.85) tips.push("<b>Đánh giá chung:</b> Em <b>"+o.stuName+"</b> nắm rất vững kiến thức và xử lí xuất sắc hầu hết dạng câu hỏi.");
+    else if(o.ratio>=0.65) tips.push("<b>Đánh giá chung:</b> Em <b>"+o.stuName+"</b> có nền tảng khá tốt; chỉ cần rà lại các câu sai/chưa trọn điểm bên dưới để bứt phá lên mức Giỏi (≥ 8,5).");
+    else if(o.ratio>=0.5) tips.push("<b>Đánh giá chung:</b> Em <b>"+o.stuName+"</b> đạt mức trung bình; cần ôn chắc lại kiến thức cơ bản và chữa ngay các câu sai bên dưới.");
+    else tips.push("<b>Đánh giá chung:</b> Kết quả chưa đạt mục tiêu. Em <b>"+o.stuName+"</b> nên đọc kỹ lời giải từng câu sai và ôn lại bài trước khi làm lại.");
+    if(lvNB && lvNB.pct<75) tips.push("<b>Ưu tiên số 1 – Củng cố Nhận biết ("+lvNB.pct+"%):</b> Còn mất điểm ở khái niệm/công thức nền tảng; hãy ôn thuộc phần cốt lõi SGK trước.");
+    else if(lvTH && lvTH.pct<70) tips.push("<b>Trọng tâm nâng điểm – Thông hiểu ("+lvTH.pct+"%):</b> Cần rèn kỹ năng phân tích bảng số liệu, hiện tượng thí nghiệm và tránh bẫy suy luận.");
+    else if(lvVD && lvVD.pct<75) tips.push("<b>Bước bứt phá – Vận dụng ("+lvVD.pct+"%):</b> Nền tảng NB–TH đã ổn; hãy luyện sâu các bài toán bảo toàn, tính toán thực chứng ở Phần II (ý d) và Phần III.");
+    if(o.partStats && o.partStats.length){
+      const w=o.partStats.slice().sort((a,b)=>a.pct-b.pct)[0];
+      if(w.pct<75) tips.push("<b>Phần mất điểm nhiều nhất:</b> <b>"+w.label+"</b> ("+w.valText+" – "+w.pct+"%). Lưu ý Phần II (Đúng/Sai) chấm lũy tiến: sai 1 ý đã mất 0,5 điểm nên cần xét kỹ từng mệnh đề.");
+    }
+    const wk=o.byComp.filter(c=>c.pct<65);
+    if(wk.length) tips.push("<b>Mảng năng lực / chủ đề cần ôn gấp:</b> "+wk.slice(0,2).map(c=>"<u>"+c.label+"</u> ("+c.ok+"/"+c.total+" – "+c.pct+"%)").join(", ")+".");
+    if(o.maxTimeMin){
+      const pctT=Math.round((o.elapsedSec/(o.maxTimeMin*60))*100);
+      if(pctT<35 && o.ratio<0.7) tips.push("<b>Nhịp độ làm bài ("+avgSec+" giây/câu):</b> Nộp khá vội (mới dùng "+pctT+"% quỹ giờ) nhưng sai nhiều — lần sau nên kiểm tra kỹ trước khi nộp.");
+      else if(pctT>=95) tips.push("<b>Quản lí thời gian ("+avgSec+" giây/câu):</b> Làm sát hết giờ — cần tăng tốc các câu Biết/Hiểu ở Phần I để dành thời gian cho Phần II và III.");
+      else tips.push("<b>Nhịp độ làm bài:</b> Trung bình <b>"+avgSec+" giây/câu</b> (dùng "+pctT+"% quỹ giờ) — tốc độ hợp lí.");
+    }
+    if(o.leaveCount>0) tips.push("<b>Tính tập trung:</b> Hệ thống ghi nhận "+o.leaveCount+" lần rời màn hình; hãy giữ tập trung tuyệt đối trên màn hình bài thi ở lượt sau nhé.");
+    return tips;
+  }
+
+  window.__filterExamRev = function(onlyWrong){
+    const a=document.getElementById("btnExamFilterAll"), b=document.getElementById("btnExamFilterWrong");
+    if(a) a.classList.toggle("active", !onlyWrong);
+    if(b) b.classList.toggle("active", onlyWrong);
+    document.querySelectorAll("#examQuestionsCol .q-card").forEach(card=>{
+      card.style.display=(onlyWrong && card.getAttribute("data-status")==="ok")?"none":"";
+    });
+  };
+  window.__jumpExamCard = function(elId){
+    const el=document.getElementById(elId); if(!el) return;
+    if(el.style.display==="none") window.__filterExamRev(false);
+    el.scrollIntoView({behavior:"smooth", block:"center"});
+  };
+  window.__filterGameRev = function(onlyWrong){
+    const a=document.getElementById("btnGameFilterAll"), b=document.getElementById("btnGameFilterWrong");
+    if(a) a.classList.toggle("active", !onlyWrong);
+    if(b) b.classList.toggle("active", onlyWrong);
+    document.querySelectorAll("#gameReviewTbody tr").forEach(tr=>{
+      tr.style.display=(onlyWrong && tr.getAttribute("data-ok")==="1")?"none":"";
+    });
+  };
+
+  let gameRecords = [], qStartTs = Date.now();
+  const origStartGame = window.startGame;
+  if (typeof origStartGame === "function") {
+    window.startGame = function(){ gameRecords = []; qStartTs = Date.now(); return origStartGame.apply(this, arguments); };
+  }
+  const origRenderGQ = window.renderGameQuestion;
+  if (typeof origRenderGQ === "function") {
+    window.renderGameQuestion = function(){ qStartTs = Date.now(); return origRenderGQ.apply(this, arguments); };
+  }
+  const origAnsMCQ = window.answerGameMCQ;
+  if (typeof origAnsMCQ === "function") {
+    window.answerGameMCQ = function(chosenIdx){
+      const wasAns = gState && gState.answered;
+      const res = origAnsMCQ.apply(this, arguments);
+      if (!wasAns && gState) {
+        const q = gState.lesson.cauHoi[gState.qIdx], letters = ["A","B","C","D"];
+        gameRecords.push({
+          cauSo: gState.qIdx + 1, mucDo: q.mucDo || "Hiểu", chuDe: q.chuDe || "", de: q.de,
+          traLoiHS: letters[chosenIdx] + ". " + q.phuongAn[chosenIdx],
+          dapAnDung: letters[q.dapAn] + ". " + q.phuongAn[q.dapAn],
+          ok: chosenIdx === q.dapAn, spentSec: Math.max(1, Math.round((Date.now()-qStartTs)/1000)),
+          giaiThich: q.giaiThich
+        });
+      }
+      return res;
+    };
+  }
+  const origFinishGQ = window.finishGameQuestion;
+  if (typeof origFinishGQ === "function") {
+    window.finishGameQuestion = function(isRight){
+      const res = origFinishGQ.apply(this, arguments);
+      if (gState) {
+        const q = gState.lesson.cauHoi[gState.qIdx];
+        if (!gameRecords.some(r => r.cauSo === gState.qIdx + 1)) {
+          gameRecords.push({
+            cauSo: gState.qIdx + 1, mucDo: q.mucDo || "VD", chuDe: q.chuDe || "", de: q.de,
+            traLoiHS: isRight ? "Đúng toàn bộ" : "Chưa chính xác",
+            dapAnDung: "Theo chuẩn SGK", ok: !!isRight,
+            spentSec: Math.max(1, Math.round((Date.now()-qStartTs)/1000)),
+            giaiThich: q.giaiThich
+          });
+        }
+      }
+      return res;
+    };
+  }
+
+  const origShowGameResult = window.showGameResult;
+  if (typeof origShowGameResult === "function") {
+    window.showGameResult = function(){
+      const res = origShowGameResult.apply(this, arguments);
+      try {
+        const hb = document.getElementById("gameHandbook");
+        if (!hb || !gState || !gameRecords.length) return res;
+        const old = document.getElementById("gameAnalyticsBox"); if (old) old.remove();
+        const total = gState.lesson.cauHoi.length, elapsedSec = Math.max(1, Math.round((Date.now()-gState.startTime)/1000));
+        const stu = getStudentInfo();
+        const bd = computeBD(gameRecords);
+        const wrongCnt = gameRecords.filter(r=>!r.ok).length;
+        const tips = makeCoach({stuName:stu.name, ratio:gState.correctCount/Math.max(1,total), byLevel:bd.byLevel, byComp:bd.byComp, partStats:[], elapsedSec, totalQ:total, maxTimeMin:null, leaveCount:0});
+        const box = document.createElement("div");
+        box.id = "gameAnalyticsBox";
+        box.className = "analytics-panel";
+        box.innerHTML =
+          '<div class="analytics-head"><h3>📊 Tổng hợp &amp; Phân tích bài làm của '+stu.name+' ('+stu.cls+')</h3><span class="analytics-meta">'+gState.lesson.ten+' • ⏱️ '+formatSec(elapsedSec)+'</span></div>'+
+          '<div class="analytics-grid"><div class="an-card"><h4>🎯 Theo mức độ nhận thức</h4>'+renderBars(bd.byLevel)+'</div>'+(bd.byComp.length?'<div class="an-card"><h4>🧪 Theo năng lực / chủ đề</h4>'+renderBars(bd.byComp)+'</div>':'')+'</div>'+
+          '<div class="coach-box"><h4>🧭 Nhận xét &amp; Gợi ý ôn tập cá nhân hóa</h4><ul>'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+
+          '<div class="filter-bar"><strong style="font-size:13.8px;color:#0f294a;">📋 Bảng tổng hợp '+gameRecords.length+' câu đã làm</strong><div class="filter-group"><button class="filter-pill active" id="btnGameFilterAll" onclick="__filterGameRev(false)">Tất cả ('+gameRecords.length+')</button><button class="filter-pill" id="btnGameFilterWrong" onclick="__filterGameRev(true)">Chỉ câu sai ('+wrongCnt+')</button><button class="filter-pill" onclick="window.print()">🖨️ In / Lưu PDF</button></div></div>'+
+          '<div class="review-table-wrap"><table class="review-table"><thead><tr><th>Câu</th><th>Mức độ &amp; Nội dung</th><th>Em chọn</th><th>Đáp án đúng</th><th>KQ</th></tr></thead><tbody id="gameReviewTbody">'+
+          gameRecords.map(r=>'<tr data-ok="'+(r.ok?'1':'0')+'" class="'+(r.ok?'':'row-bad')+'"><td><b>Câu '+r.cauSo+'</b><br><span style="font-size:11px;color:#64748b;">'+r.spentSec+'s</span></td><td><span class="tag tag-blue">'+r.mucDo+'</span><br><span style="font-size:12px;color:#64748b;">'+stripTxt(r.de).slice(0,80)+'...</span></td><td>'+r.traLoiHS+'</td><td>'+r.dapAnDung+(!r.ok?'<div style="margin-top:4px;font-size:12px;color:#0f766e;">💡 '+r.giaiThich+'</div>':'')+'</td><td><span class="status-pill '+(r.ok?'st-ok':'st-bad')+'">'+(r.ok?'✅ Đúng':'❌ Sai')+'</span></td></tr>').join('')+
+          '</tbody></table></div>';
+        hb.parentNode.insertBefore(box, hb);
+      } catch(e){}
+      return res;
+    };
+  }
+
+  const origSubmitExam = window.submitExam;
+  if (typeof origSubmitExam === "function") {
+    window.submitExam = function(){
+      const wasSub = eState && eState.submitted;
+      const res = origSubmitExam.apply(this, arguments);
+      try {
+        if (wasSub || !eState || !eState.submitted) return res;
+        const sumBox = document.getElementById("examResultSummary");
+        if (!sumBox) return res;
+        const old = document.getElementById("examAnalyticsBox"); if (old) old.remove();
+
+        const ex = eState.exam, p1W = ex.diemP1 || 0.25, p3W = ex.diemP3 || (ex.phan1.length===18?0.25:0.5);
+        const maxS1 = Number((ex.phan1.length*p1W).toFixed(2)), maxS2 = Number((ex.phan2.length*1.0).toFixed(2)), maxS3 = Number((ex.phan3.length*p3W).toFixed(2));
+        const letters=["A","B","C","D"], subLetters=["a","b","c","d"], tfScale=[0,0.1,0.25,0.5,1.0];
+        let s1=0, c1=0, s2=0, c2SubOk=0, c2SubTot=0, s3=0, c3=0;
+        const items=[], rows=[];
+
+        ex.phan1.forEach((q,i)=>{
+          const picked=eState.ans1[i], ok=picked===q.da;
+          if(ok){s1+=p1W; c1++;}
+          const card=document.getElementById("exP1_"+i); if(card) card.setAttribute("data-status", ok?"ok":"bad");
+          items.push({mucDo:q.mucDo||"Hiểu", chuDe:q.chuDe||"", ok});
+          rows.push({id:"exP1_"+i, nhan:"PI – Câu "+(i+1), mucDo:q.mucDo||"Hiểu", traLoi:picked!==undefined?("Chọn "+letters[picked]):"Bỏ trống", dapAn:"Đáp án "+letters[q.da], diem:ok?("+"+p1W.toFixed(2).replace(".",",")):"0", status:ok?"ok":"bad"});
+        });
+        ex.phan2.forEach((q,i)=>{
+          let subOk=0; const wSubs=[];
+          q.y.forEach((it,yi)=>{
+            const ok=eState.ans2[i][yi]===it.da; c2SubTot++;
+            if(ok){subOk++; c2SubOk++;} else wSubs.push(subLetters[yi]+") "+(it.da?"Đ":"S"));
+            items.push({mucDo:it.mucDo||(yi===0?"Biết":(yi<3?"Hiểu":"VD")), chuDe:q.chuDe||"", ok});
+          });
+          const pt=tfScale[subOk]; s2+=pt;
+          const st=subOk===4?"ok":(subOk>=1?"partial":"bad");
+          const card=document.getElementById("exP2_"+i); if(card) card.setAttribute("data-status", st);
+          rows.push({id:"exP2_"+i, nhan:"PII – Câu "+(i+1), mucDo:"Đúng/Sai", traLoi:"Đúng "+subOk+"/4 ý", dapAn:wSubs.length?("Sai ý: "+wSubs.join(", ")):"Đúng cả 4 ý", diem:"+"+pt.toFixed(2).replace(".",","), status:st});
+        });
+        ex.phan3.forEach((q,i)=>{
+          const raw=(eState.ans3[i]||"").trim(), ok=normalizeNum(raw)===normalizeNum(q.da);
+          if(ok){s3+=p3W; c3++;}
+          const card=document.getElementById("exP3_"+i); if(card) card.setAttribute("data-status", ok?"ok":"bad");
+          items.push({mucDo:q.mucDo||"VD", chuDe:q.chuDe||"", ok});
+          rows.push({id:"exP3_"+i, nhan:"PIII – Câu "+(i+1), mucDo:q.mucDo||"VD", traLoi:raw||"Bỏ trống", dapAn:"Đáp số: "+q.da, diem:ok?("+"+p3W.toFixed(2).replace(".",",")):"0", status:ok?"ok":"bad"});
+        });
+
+        const totalScore=Number((s1+s2+s3).toFixed(2)), totalQ=ex.phan1.length+ex.phan2.length+ex.phan3.length;
+        const elapsedSec=Math.max(1, Math.round((Date.now()-eState.startTime)/1000));
+        const stu=getStudentInfo(), bd=computeBD(items);
+        const partStats=[
+          {label:"Phần I – Trắc nghiệm ("+c1+"/"+ex.phan1.length+" câu)", valText:s1.toFixed(2).replace(".",",")+"/"+maxS1.toFixed(2).replace(".",",")+"đ", pct:Math.round(s1/Math.max(0.01,maxS1)*100)},
+          {label:"Phần II – Đúng/Sai ("+c2SubOk+"/"+c2SubTot+" ý)", valText:s2.toFixed(2).replace(".",",")+"/"+maxS2.toFixed(2).replace(".",",")+"đ", pct:Math.round(s2/Math.max(0.01,maxS2)*100)},
+          {label:"Phần III – Trả lời ngắn ("+c3+"/"+ex.phan3.length+" câu)", valText:s3.toFixed(2).replace(".",",")+"/"+maxS3.toFixed(2).replace(".",",")+"đ", pct:Math.round(s3/Math.max(0.01,maxS3)*100)}
+        ];
+        const tips=makeCoach({stuName:stu.name, ratio:totalScore/10, byLevel:bd.byLevel, byComp:bd.byComp, partStats, elapsedSec, totalQ, maxTimeMin:ex.thoiGianPhut, leaveCount:eState.leaveCount||0});
+        const needFix=rows.filter(r=>r.status!=="ok");
+        const strong=bd.byComp.filter(c=>c.pct>=75), weak=bd.byComp.filter(c=>c.pct<65);
+        const okItems=items.filter(x=>x.ok).length;
+
+        const box=document.createElement("div");
+        box.id="examAnalyticsBox";
+        box.className="analytics-panel";
+        box.innerHTML=
+          '<div class="analytics-head"><h3>📊 Tổng hợp &amp; Phân tích bài làm của '+stu.name+' ('+stu.cls+')</h3><span class="analytics-meta">Đúng '+okItems+'/'+items.length+' lệnh hỏi ('+Math.round(okItems/Math.max(1,items.length)*100)+'%) • ⏱️ '+formatSec(elapsedSec)+'</span></div>'+
+          '<div class="analytics-grid">'+
+            '<div class="an-card"><h4>📑 Hiệu quả theo 3 phần đề thi</h4>'+renderBars(partStats)+'</div>'+
+            '<div class="an-card"><h4>🎯 Theo mức độ nhận thức</h4>'+renderBars(bd.byLevel)+'</div>'+
+            (bd.byComp.length?'<div class="an-card"><h4>🧪 Theo năng lực hóa học</h4>'+renderBars(bd.byComp)+'</div>':'')+
+          '</div>'+
+          (bd.byComp.length?'<div class="sw-grid"><div class="sw-box sw-strong"><h5>💪 Điểm mạnh (≥ 75%)</h5>'+(strong.length?'<ul>'+strong.map(c=>'<li><b>'+c.label+':</b> '+c.ok+'/'+c.total+' ('+c.pct+'%)</li>').join('')+'</ul>':'<p style="font-size:12.8px;margin:0;">Chưa có mảng nào đạt ≥ 75%.</p>')+'</div><div class="sw-box sw-weak"><h5>🎯 Mảng cần ôn gấp (&lt; 65%)</h5>'+(weak.length?'<ul>'+weak.map(c=>'<li><b>'+c.label+':</b> '+c.ok+'/'+c.total+' ('+c.pct+'%)</li>').join('')+'</ul>':'<p style="font-size:12.8px;margin:0;">Tuyệt vời! Không có mảng nào dưới 65%.</p>')+'</div></div>':'')+
+          '<div class="coach-box"><h4>🧭 Nhận xét sư phạm &amp; Lộ trình khắc phục cá nhân hóa</h4><ul>'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+
+          '<div class="filter-bar"><strong style="font-size:13.8px;color:#0f294a;">'+(needFix.length?'🔎 Danh sách '+needFix.length+' câu sai / chưa trọn điểm cần chữa ngay':'🎉 Xuất sắc! Em làm đúng trọn vẹn 100% câu hỏi trong đề!')+'</strong><div class="filter-group"><button class="filter-pill active" id="btnExamFilterAll" onclick="__filterExamRev(false)">📋 Hiện toàn bộ đề ('+totalQ+')</button><button class="filter-pill" id="btnExamFilterWrong" onclick="__filterExamRev(true)">🎯 Chỉ lọc câu cần chữa ('+needFix.length+')</button><button class="filter-pill" onclick="window.print()">🖨️ In / Lưu PDF báo cáo</button></div></div>'+
+          (needFix.length?'<div class="review-table-wrap"><table class="review-table"><thead><tr><th>Câu</th><th>Mức độ / Năng lực</th><th>Bài làm của em</th><th>Đáp án / Lưu ý</th><th>Điểm</th><th>Xem giải</th></tr></thead><tbody>'+needFix.map(r=>'<tr class="'+(r.status==='partial'?'row-partial':'row-bad')+'"><td><b>'+r.nhan+'</b></td><td><span class="tag tag-blue">'+r.mucDo+'</span></td><td>'+r.traLoi+'</td><td>'+r.dapAn+'</td><td><span class="status-pill '+(r.status==='partial'?'st-partial':'st-bad')+'">'+r.diem+'đ</span></td><td><button class="jump-link" onclick="__jumpExamCard(\''+r.id+'\')">Xem lời giải ↘</button></td></tr>').join('')+'</tbody></table></div>':'');
+        sumBox.appendChild(box);
+      } catch(e){}
+      return res;
+    };
+  }
+})();
+
 </script>
 </body>
 </html>

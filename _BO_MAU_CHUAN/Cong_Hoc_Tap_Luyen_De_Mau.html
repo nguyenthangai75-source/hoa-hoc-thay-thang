@@ -416,6 +416,84 @@
   .sync-wait { background: var(--primary-light); color: #1e40af; }
   .sync-local { background: var(--amber-bg); color: #92400e; }
 
+  /* Analytics Dashboard (Tổng hợp & Phân tích bài làm) */
+  .analytics-panel {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 20px;
+    padding: 20px; margin-bottom: 18px; text-align: left;
+    box-shadow: 0 6px 20px rgba(15, 41, 74, 0.05);
+  }
+  .analytics-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    border-bottom: 1.5px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
+  }
+  .analytics-head h3 { font-size: 17px; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+  .analytics-meta { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+  .analytics-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 16px;
+  }
+  .an-card {
+    background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px;
+  }
+  .an-card h4 { font-size: 14px; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .bar-list { display: flex; flex-direction: column; gap: 9px; }
+  .bar-row-top { display: flex; justify-content: space-between; font-size: 12.8px; font-weight: 700; margin-bottom: 4px; color: var(--text); gap: 8px; }
+  .bar-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
+  .bar-good { background: linear-gradient(90deg, #16a34a, #22c55e); }
+  .bar-mid { background: linear-gradient(90deg, #d97706, #f59e0b); }
+  .bar-weak { background: linear-gradient(90deg, #dc2626, #ef4444); }
+
+  .sw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .sw-box { border-radius: 14px; padding: 12px 14px; font-size: 13.5px; }
+  .sw-strong { background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #14532d; }
+  .sw-weak { background: #fef2f2; border: 1.5px solid #fecaca; color: #7f1d1d; }
+  .sw-box h5 { font-size: 13.5px; margin-bottom: 6px; }
+  .sw-box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+
+  .coach-box {
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+    border: 1.5px solid #93c5fd; border-left: 5px solid var(--primary);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
+  }
+  .coach-box h4 { font-size: 14.5px; color: var(--navy); margin-bottom: 8px; }
+  .coach-box ul { padding-left: 19px; display: flex; flex-direction: column; gap: 6px; font-size: 13.8px; color: var(--text); }
+
+  .filter-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-pill {
+    border: 1.5px solid #cbd5e1; background: #fff; color: var(--navy);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.8px; font-weight: 700; cursor: pointer;
+    font-family: inherit; transition: all .15s;
+  }
+  .filter-pill.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  .review-table-wrap { overflow-x: auto; border: 1.5px solid var(--border); border-radius: 14px; }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+  .review-table th {
+    background: #f1f5f9; color: var(--navy); text-align: left; padding: 9px 10px;
+    font-weight: 800; border-bottom: 1.5px solid var(--border); white-space: nowrap;
+  }
+  .review-table td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  .review-table tr:last-child td { border-bottom: none; }
+  .review-table tr.row-bad { background: #fff5f5; }
+  .review-table tr.row-partial { background: #fffbeb; }
+  .status-pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap;
+  }
+  .st-ok { background: var(--green-bg); color: #166534; }
+  .st-partial { background: var(--amber-bg); color: #92400e; }
+  .st-bad { background: var(--red-bg); color: #991b1b; }
+  .jump-link {
+    border: 1px solid #93c5fd; background: #eff6ff; color: var(--primary);
+    padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    font-family: inherit; white-space: nowrap;
+  }
+  .jump-link:hover { background: var(--primary); color: #fff; }
+
   /* Confetti */
   .confetti-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 99; overflow: hidden; }
   .confetti {
@@ -428,10 +506,18 @@
 
   @media (max-width: 820px) {
     .student-bar { grid-template-columns: 1fr; }
-    .mode-tabs, .options-grid, .order-pool, .match-grid, .exam-layout { grid-template-columns: 1fr; }
+    .mode-tabs, .options-grid, .order-pool, .match-grid, .exam-layout, .sw-grid { grid-template-columns: 1fr; }
     .exam-sidebar { position: static; order: -1; }
     .content { padding: 14px; }
     .topbar { padding: 12px 14px; }
+  }
+
+  @media print {
+    body { background: #fff !important; padding: 0 !important; }
+    .bg-bubbles, .confetti-wrap, .top-actions, .exam-sidebar, .btn, .filter-bar, .jump-link { display: none !important; }
+    .app-shell { box-shadow: none !important; border: none !important; max-width: 100% !important; }
+    .exam-layout { grid-template-columns: 1fr !important; }
+    .analytics-panel, .result-hero, .handbook { break-inside: avoid; }
   }
 </style>
 </head>
@@ -546,9 +632,12 @@
         <div id="gameSyncStatus" class="sync-banner sync-local"></div>
       </div>
 
+      <div id="gameAnalytics"></div>
+
       <div class="handbook" id="gameHandbook"></div>
 
       <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-teal" onclick="window.print()">🖨️ In / Lưu PDF báo cáo</button>
         <button class="btn btn-orange" onclick="replayGame()">🔄 Làm lại bài này</button>
         <button class="btn btn-primary" onclick="goHome()">🏠 Về Trang chủ chọn bài/đề</button>
       </div>
@@ -660,7 +749,7 @@ const DATA_BAI_HOC = [
     thoiLuong: "8 – 10 phút",
     cauHoi: [
       {
-        loai: "mcq", mucDo: "NB",
+        loai: "mcq", mucDo: "NB", chuDe: "Bản chất liên kết cộng hóa trị",
         svg: "lewisCl2",
         de: "Liên kết cộng hóa trị được hình thành giữa hai nguyên tử bằng cách nào?",
         phuongAn: [
@@ -673,7 +762,7 @@ const DATA_BAI_HOC = [
         giaiThich: "Liên kết cộng hóa trị là liên kết được tạo nên giữa hai nguyên tử bằng một hay nhiều cặp electron dùng chung (ví dụ: Cl–Cl dùng chung 1 cặp electron)."
       },
       {
-        loai: "mcq", mucDo: "NB",
+        loai: "mcq", mucDo: "NB", chuDe: "Phân loại theo hiệu độ âm điện Δχ",
         svg: "polarHCl",
         de: "Cho độ âm điện: χ(H) = 2,20; χ(Cl) = 3,16. Liên kết trong phân tử HCl thuộc loại nào?",
         phuongAn: [
@@ -686,7 +775,7 @@ const DATA_BAI_HOC = [
         giaiThich: "Hiệu độ âm điện Δχ = 3,16 − 2,20 = 0,96. Vì 0,4 ≤ Δχ < 1,7 nên liên kết trong HCl là liên kết cộng hóa trị phân cực (cặp electron lệch về phía Cl)."
       },
       {
-        loai: "mcq", mucDo: "TH",
+        loai: "mcq", mucDo: "TH", chuDe: "Phân loại theo hiệu độ âm điện Δχ",
         de: "Phân tử nào sau đây chứa liên kết cộng hóa trị không phân cực?",
         phuongAn: [
           "<span class='chem'>H<sub>2</sub>O</span>",
@@ -698,7 +787,7 @@ const DATA_BAI_HOC = [
         giaiThich: "Phân tử N₂ tạo bởi hai nguyên tử nitrogen giống nhau nên Δχ = 0, cặp electron dùng chung không lệch về phía nguyên tử nào → liên kết cộng hóa trị không phân cực."
       },
       {
-        loai: "mcq", mucDo: "TH",
+        loai: "mcq", mucDo: "TH", chuDe: "Liên kết σ, π & Năng lượng liên kết",
         svg: "sigmaPi",
         de: "Trong phân tử nitrogen (<span class='chem'>N≡N</span>), liên kết ba giữa hai nguyên tử N gồm:",
         phuongAn: [
@@ -711,7 +800,7 @@ const DATA_BAI_HOC = [
         giaiThich: "Liên kết đơn gồm 1σ; liên kết đôi gồm 1σ + 1π; liên kết ba (N≡N) luôn gồm 1 liên kết σ (xen phủ trục) và 2 liên kết π (xen phủ bên)."
       },
       {
-        loai: "mcq", mucDo: "TH",
+        loai: "mcq", mucDo: "TH", chuDe: "Bản chất liên kết cộng hóa trị",
         de: "Trong ion ammonium (<span class='chem'>NH<sub>4</sub><sup>+</sup></span>), ngoài 3 liên kết cộng hóa trị thông thường còn có 1 liên kết đặc biệt nào?",
         phuongAn: [
           "Liên kết cho – nhận (phối trí).",
@@ -723,7 +812,7 @@ const DATA_BAI_HOC = [
         giaiThich: "Nguyên tử N trong NH₃ còn 1 cặp electron chưa liên kết đưa ra dùng chung với ion H⁺ (có orbital trống) tạo thành liên kết cho – nhận."
       },
       {
-        loai: "mcq", mucDo: "VD",
+        loai: "mcq", mucDo: "VD", chuDe: "Liên kết σ, π & Năng lượng liên kết",
         de: "Cho năng lượng liên kết: E<sub>b</sub>(H–F) = 565 kJ/mol; E<sub>b</sub>(H–Cl) = 431 kJ/mol; E<sub>b</sub>(H–Br) = 366 kJ/mol; E<sub>b</sub>(H–I) = 299 kJ/mol. Liên kết nào bền vững nhất?",
         phuongAn: [
           "H–I",
@@ -735,7 +824,7 @@ const DATA_BAI_HOC = [
         giaiThich: "Năng lượng liên kết E_b càng lớn thì liên kết càng bền. Vì E_b(H–F) = 565 kJ/mol lớn nhất nên liên kết H–F bền nhất."
       },
       {
-        loai: "order", mucDo: "TH",
+        loai: "order", mucDo: "TH", chuDe: "Công thức Lewis & Quy tắc octet",
         de: "Xếp đúng thứ tự 4 bước viết công thức Lewis của phân tử cộng hóa trị (như <span class='chem'>CO<sub>2</sub></span>, <span class='chem'>NH<sub>3</sub></span>):",
         buocDung: [
           "Tính tổng số electron hóa trị của các nguyên tử trong phân tử.",
@@ -746,7 +835,7 @@ const DATA_BAI_HOC = [
         giaiThich: "Thực hiện đúng 4 bước này giúp viết chính xác công thức Lewis cho mọi phân tử như CO₂ (O=C=O), NH₃, H₂O, HCN..."
       },
       {
-        loai: "match", mucDo: "VD",
+        loai: "match", mucDo: "VD", chuDe: "Phân loại theo hiệu độ âm điện Δχ",
         de: "Ghép mỗi phân tử ở cột trái với loại liên kết hóa học phù hợp nhất ở cột phải:",
         capDung: [
           { trai: "Cl₂ (Δχ = 0)", phai: "Cộng hóa trị không phân cực" },
@@ -772,7 +861,7 @@ const DATA_BAI_HOC = [
     thoiLuong: "8 – 10 phút",
     cauHoi: [
       {
-        loai: "mcq", mucDo: "NB",
+        loai: "mcq", mucDo: "NB", chuDe: "Chất khử – Chất oxi hóa",
         svg: "redoxFlow",
         de: "Trong phản ứng oxi hóa – khử, chất khử là chất:",
         phuongAn: [
@@ -785,21 +874,21 @@ const DATA_BAI_HOC = [
         giaiThich: "Ghi nhớ mẹo 'Khử cho – O nhận': Chất khử nhường electron nên số oxi hóa tăng; chất oxi hóa nhận electron nên số oxi hóa giảm."
       },
       {
-        loai: "mcq", mucDo: "NB",
+        loai: "mcq", mucDo: "NB", chuDe: "Xác định số oxi hóa",
         de: "Số oxi hóa của nguyên tử S trong phân tử <span class='chem'>H<sub>2</sub>SO<sub>4</sub></span> là bao nhiêu?",
         phuongAn: ["+2", "+4", "+6", "−2"],
         dapAn: 2,
         giaiThich: "Đặt số oxi hóa của S là x. Ta có: 2.(+1) + x + 4.(−2) = 0 ⇒ x = +6."
       },
       {
-        loai: "mcq", mucDo: "TH",
+        loai: "mcq", mucDo: "TH", chuDe: "Xác định số oxi hóa",
         de: "Số oxi hóa của nguyên tử Mn trong ion permanganate <span class='chem'>MnO<sub>4</sub><sup>−</sup></span> là:",
         phuongAn: ["+4", "+6", "+7", "+2"],
         dapAn: 2,
         giaiThich: "Trong ion đa nguyên tử, tổng số oxi hóa bằng điện tích ion: x + 4.(−2) = −1 ⇒ x = +7."
       },
       {
-        loai: "mcq", mucDo: "TH",
+        loai: "mcq", mucDo: "TH", chuDe: "Chất khử – Chất oxi hóa",
         de: "Phản ứng nào sau đây là phản ứng oxi hóa – khử?",
         phuongAn: [
           "<span class='chem'>CaCO<sub>3</sub> <span class='rxn-arrow'><span class='rxn-cond'>t°</span>→</span> CaO + CO<sub>2</sub></span>",
@@ -811,7 +900,7 @@ const DATA_BAI_HOC = [
         giaiThich: "Trong phản ứng Zn + 2HCl → ZnCl₂ + H₂, số oxi hóa của Zn tăng từ 0 lên +2 và H giảm từ +1 xuống 0. Ba phản ứng còn lại không có sự thay đổi số oxi hóa."
       },
       {
-        loai: "mcq", mucDo: "TH",
+        loai: "mcq", mucDo: "TH", chuDe: "Chất khử – Chất oxi hóa",
         de: "Trong phản ứng: <span class='chem'>Fe<sub>2</sub>O<sub>3</sub> + 3CO <span class='rxn-arrow'><span class='rxn-cond'>t°</span>→</span> 2Fe + 3CO<sub>2</sub></span>, chất đóng vai trò chất khử là:",
         phuongAn: [
           "<span class='chem'>Fe<sub>2</sub>O<sub>3</sub></span>",
@@ -823,14 +912,14 @@ const DATA_BAI_HOC = [
         giaiThich: "Nguyên tử C trong CO tăng số oxi hóa từ +2 lên +4 (trong CO₂) → CO nhường electron nên CO là chất khử."
       },
       {
-        loai: "mcq", mucDo: "VD",
+        loai: "mcq", mucDo: "VD", chuDe: "Cân bằng thăng bằng electron",
         de: "Trong phản ứng: <span class='chem'>aCu + bHNO<sub>3</sub> → cCu(NO<sub>3</sub>)<sub>2</sub> + dNO<sub>2</sub> + eH<sub>2</sub>O</span> (hệ số nguyên tối giản), hệ số b của <span class='chem'>HNO<sub>3</sub></span> là:",
         phuongAn: ["2", "4", "6", "8"],
         dapAn: 1,
         giaiThich: "Cu⁰ → Cu⁺² + 2e (×1); N⁺⁵ + 1e → N⁺⁴ (×2). Phương trình cân bằng: Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O. Vậy b = 4."
       },
       {
-        loai: "order", mucDo: "TH",
+        loai: "order", mucDo: "TH", chuDe: "Cân bằng thăng bằng electron",
         de: "Xếp đúng thứ tự 4 bước cân bằng phản ứng oxi hóa – khử theo phương pháp thăng bằng electron:",
         buocDung: [
           "Xác định số oxi hóa của các nguyên tố có sự thay đổi; chỉ rõ chất khử và chất oxi hóa.",
@@ -841,7 +930,7 @@ const DATA_BAI_HOC = [
         giaiThich: "Cân bằng thăng bằng electron luôn đi theo trục: Số oxi hóa → Quá trình nhường/nhận e → Thăng bằng e → Đặt hệ số & kiểm tra O, H."
       },
       {
-        loai: "match", mucDo: "VD",
+        loai: "match", mucDo: "VD", chuDe: "Xác định số oxi hóa",
         de: "Ghép mỗi chất/hợp chất với số oxi hóa đúng của nguyên tố được gạch chân:",
         capDung: [
           { trai: "O trong đơn chất O₂", phai: "0" },
@@ -874,68 +963,72 @@ const DATA_DE_THI = [
     moTa: "Đủ 3 phần chuẩn cấu trúc Bộ GDĐT: 12 câu Trắc nghiệm + 4 câu Đúng/Sai + 6 câu Trả lời ngắn.",
     thoiGianPhut: 25,
     phan1: [
-      { mucDo: "NB", de: "Theo quy tắc octet, khi hình thành liên kết hóa học, các nguyên tử có xu hướng đạt cấu hình electron bền vững giống khí hiếm với mấy electron ở lớp ngoài cùng (trừ He)?", pa: ["2", "6", "8", "10"], da: 2, gt: "Quy tắc octet: các nguyên tử có xu hướng đạt 8 electron lớp ngoài cùng giống khí hiếm gần nhất (riêng H, Li, Be đạt 2e giống He)." },
-      { mucDo: "NB", de: "Liên kết ion được tạo thành do lực hút tĩnh điện giữa:", pa: ["Các nguyên tử phi kim giống nhau.", "Các ion mang điện tích trái dấu.", "Các cặp electron dùng chung.", "Các phân tử phân cực."], da: 1, gt: "Liên kết ion là lực hút tĩnh điện giữa cation (ion dương) và anion (ion âm)." },
-      { mucDo: "NB", de: "Cặp nguyên tố nào sau đây thường tạo thành liên kết ion?", pa: ["Sodium (Na) và chlorine (Cl).", "Carbon (C) và oxygen (O).", "Hydrogen (H) và nitrogen (N).", "Hydrogen (H) và chlorine (Cl)."], da: 0, gt: "Na là kim loại điển hình, Cl là phi kim điển hình (Δχ = 2,23 ≥ 1,7) nên tạo liên kết ion trong NaCl." },
-      { mucDo: "NB", de: "Trong phân tử <span class='chem'>O<sub>2</sub></span>, hai nguyên tử oxygen liên kết với nhau bằng:", pa: ["Liên kết đơn.", "Liên kết đôi.", "Liên kết ba.", "Liên kết ion."], da: 1, gt: "Mỗi nguyên tử O có 6e lớp ngoài cùng, góp chung 2e để đạt octet → tạo liên kết đôi (O=O)." },
-      { mucDo: "TH", de: "Cho độ âm điện: χ(H) = 2,20; χ(C) = 2,55; χ(O) = 3,44; χ(K) = 0,82. Phân tử nào có liên kết cộng hóa trị không phân cực?", pa: ["<span class='chem'>K<sub>2</sub>O</span>", "<span class='chem'>H<sub>2</sub>O</span>", "<span class='chem'>CH<sub>4</sub></span>", "<span class='chem'>CO<sub>2</sub></span>"], da: 2, gt: "Trong CH₄, Δχ(C–H) = 2,55 − 2,20 = 0,35 < 0,4 → liên kết cộng hóa trị không phân cực." },
-      { mucDo: "TH", de: "Liên kết hydrogen là loại liên kết yếu được hình thành giữa nguyên tử H (đã liên kết với nguyên tử có độ âm điện lớn như F, O, N) với:", pa: ["Một nguyên tử kim loại bất kì.", "Một nguyên tử có độ âm điện lớn (F, O, N) còn cặp electron chưa liên kết.", "Bất kì nguyên tử carbon nào.", "Một proton tự do."], da: 1, gt: "Liên kết hydrogen hình thành giữa H mang một phần điện tích dương (δ+) với nguyên tử F, O hoặc N còn cặp electron riêng." },
-      { mucDo: "TH", de: "Số liên kết σ và số liên kết π trong phân tử acetylene (<span class='chem'>H–C≡C–H</span>) lần lượt là:", pa: ["3 và 2.", "2 và 3.", "4 và 1.", "1 và 2."], da: 0, gt: "Gồm 2 liên kết đơn C–H (2σ) và 1 liên kết ba C≡C (1σ + 2π) ⇒ tổng cộng 3 liên kết σ và 2 liên kết π." },
-      { mucDo: "NB", de: "Tính chất nào sau đây đặc trưng cho hợp chất ion (như NaCl)?", pa: ["Nhiệt độ nóng chảy thấp, dễ bay hơi.", "Thể rắn ở điều kiện thường, nhiệt độ nóng chảy cao, dẫn điện khi nóng chảy hoặc tan trong nước.", "Không tan trong nước, dẫn điện tốt ở thể rắn.", "Luôn tồn tại ở thể khí."], da: 1, gt: "Hợp chất ion có mạng tinh thể bền vững → nhiệt độ nóng chảy cao, dẫn điện khi nóng chảy hoặc tạo dung dịch (ion chuyển động tự do)." },
-      { mucDo: "TH", de: "Ở nhiệt độ thường, nước (<span class='chem'>H<sub>2</sub>O</span>, M = 18) tồn tại ở thể lỏng, trong khi <span class='chem'>H<sub>2</sub>S</span> (M = 34) ở thể khí. Nguyên nhân chính là do:", pa: ["Phân tử H₂O nặng hơn H₂S.", "Giữa các phân tử H₂O có liên kết hydrogen liên phân tử.", "Liên kết O–H là liên kết ion.", "H₂S không có tương tác van der Waals."], da: 1, gt: "Liên kết hydrogen giữa các phân tử H₂O làm tăng mạnh nhiệt độ nóng chảy và nhiệt độ sôi của nước so với H₂S." },
-      { mucDo: "TH", de: "Tương tác van der Waals giữa các phân tử tăng lên khi:", pa: ["Khối lượng phân tử và kích thước phân tử tăng.", "Nhiệt độ phòng tăng thật cao.", "Số electron trong phân tử giảm.", "Phân tử mất hết electron hóa trị."], da: 0, gt: "Khối lượng và kích thước phân tử càng lớn (số electron càng nhiều) thì tương tác van der Waals càng mạnh, dẫn đến nhiệt độ sôi tăng (ví dụ: F₂ < Cl₂ < Br₂ < I₂)." },
-      { mucDo: "VD", de: "Tổng số cặp electron chưa liên kết (cặp electron riêng) trên tất cả các nguyên tử trong phân tử <span class='chem'>CO<sub>2</sub></span> là:", pa: ["2", "3", "4", "6"], da: 2, gt: "Công thức Lewis của CO₂: :Ö=C=Ö: (mỗi nguyên tử O còn 2 cặp electron riêng, C không còn cặp riêng) ⇒ tổng cộng 4 cặp." },
-      { mucDo: "VD", de: "Khi nguyên tử <span class='chem'>Mg (Z = 12)</span> tác dụng với <span class='chem'>O (Z = 8)</span> tạo thành <span class='chem'>MgO</span>, quá trình hình thành ion xảy ra như thế nào?", pa: ["Mg nhường 2e tạo Mg²⁺; O nhận 2e tạo O²⁻.", "Mg nhận 2e tạo Mg²⁻; O nhường 2e tạo O²⁺.", "Mg và O dùng chung 2 cặp electron.", "Mg nhường 1e tạo Mg⁺; O nhận 1e tạo O⁻."], da: 0, gt: "Mg (2,8,2) nhường 2e → Mg²⁺; O (2,6) nhận 2e → O²⁻; sau đó Mg²⁺ và O²⁻ hút nhau bằng lực tĩnh điện tạo MgO." }
+      { mucDo: "NB", chuDe: "Quy tắc octet & Cấu hình e", de: "Theo quy tắc octet, khi hình thành liên kết hóa học, các nguyên tử có xu hướng đạt cấu hình electron bền vững giống khí hiếm với mấy electron ở lớp ngoài cùng (trừ He)?", pa: ["2", "6", "8", "10"], da: 2, gt: "Quy tắc octet: các nguyên tử có xu hướng đạt 8 electron lớp ngoài cùng giống khí hiếm gần nhất (riêng H, Li, Be đạt 2e giống He)." },
+      { mucDo: "NB", chuDe: "Liên kết ion", de: "Liên kết ion được tạo thành do lực hút tĩnh điện giữa:", pa: ["Các nguyên tử phi kim giống nhau.", "Các ion mang điện tích trái dấu.", "Các cặp electron dùng chung.", "Các phân tử phân cực."], da: 1, gt: "Liên kết ion là lực hút tĩnh điện giữa cation (ion dương) và anion (ion âm)." },
+      { mucDo: "NB", chuDe: "Liên kết ion", de: "Cặp nguyên tố nào sau đây thường tạo thành liên kết ion?", pa: ["Sodium (Na) và chlorine (Cl).", "Carbon (C) và oxygen (O).", "Hydrogen (H) và nitrogen (N).", "Hydrogen (H) và chlorine (Cl)."], da: 0, gt: "Na là kim loại điển hình, Cl là phi kim điển hình (Δχ = 2,23 ≥ 1,7) nên tạo liên kết ion trong NaCl." },
+      { mucDo: "NB", chuDe: "Liên kết cộng hóa trị & Phân cực", de: "Trong phân tử <span class='chem'>O<sub>2</sub></span>, hai nguyên tử oxygen liên kết với nhau bằng:", pa: ["Liên kết đơn.", "Liên kết đôi.", "Liên kết ba.", "Liên kết ion."], da: 1, gt: "Mỗi nguyên tử O có 6e lớp ngoài cùng, góp chung 2e để đạt octet → tạo liên kết đôi (O=O)." },
+      { mucDo: "TH", chuDe: "Liên kết cộng hóa trị & Phân cực", de: "Cho độ âm điện: χ(H) = 2,20; χ(C) = 2,55; χ(O) = 3,44; χ(K) = 0,82. Phân tử nào có liên kết cộng hóa trị không phân cực?", pa: ["<span class='chem'>K<sub>2</sub>O</span>", "<span class='chem'>H<sub>2</sub>O</span>", "<span class='chem'>CH<sub>4</sub></span>", "<span class='chem'>CO<sub>2</sub></span>"], da: 2, gt: "Trong CH₄, Δχ(C–H) = 2,55 − 2,20 = 0,35 < 0,4 → liên kết cộng hóa trị không phân cực." },
+      { mucDo: "TH", chuDe: "Liên kết hydrogen & van der Waals", de: "Liên kết hydrogen là loại liên kết yếu được hình thành giữa nguyên tử H (đã liên kết với nguyên tử có độ âm điện lớn như F, O, N) với:", pa: ["Một nguyên tử kim loại bất kì.", "Một nguyên tử có độ âm điện lớn (F, O, N) còn cặp electron chưa liên kết.", "Bất kì nguyên tử carbon nào.", "Một proton tự do."], da: 1, gt: "Liên kết hydrogen hình thành giữa H mang một phần điện tích dương (δ+) với nguyên tử F, O hoặc N còn cặp electron riêng." },
+      { mucDo: "TH", chuDe: "Liên kết σ, π & Năng lượng liên kết", de: "Số liên kết σ và số liên kết π trong phân tử acetylene (<span class='chem'>H–C≡C–H</span>) lần lượt là:", pa: ["3 và 2.", "2 và 3.", "4 và 1.", "1 và 2."], da: 0, gt: "Gồm 2 liên kết đơn C–H (2σ) và 1 liên kết ba C≡C (1σ + 2π) ⇒ tổng cộng 3 liên kết σ và 2 liên kết π." },
+      { mucDo: "NB", chuDe: "Liên kết ion", de: "Tính chất nào sau đây đặc trưng cho hợp chất ion (như NaCl)?", pa: ["Nhiệt độ nóng chảy thấp, dễ bay hơi.", "Thể rắn ở điều kiện thường, nhiệt độ nóng chảy cao, dẫn điện khi nóng chảy hoặc tan trong nước.", "Không tan trong nước, dẫn điện tốt ở thể rắn.", "Luôn tồn tại ở thể khí."], da: 1, gt: "Hợp chất ion có mạng tinh thể bền vững → nhiệt độ nóng chảy cao, dẫn điện khi nóng chảy hoặc tạo dung dịch (ion chuyển động tự do)." },
+      { mucDo: "TH", chuDe: "Liên kết hydrogen & van der Waals", de: "Ở nhiệt độ thường, nước (<span class='chem'>H<sub>2</sub>O</span>, M = 18) tồn tại ở thể lỏng, trong khi <span class='chem'>H<sub>2</sub>S</span> (M = 34) ở thể khí. Nguyên nhân chính là do:", pa: ["Phân tử H₂O nặng hơn H₂S.", "Giữa các phân tử H₂O có liên kết hydrogen liên phân tử.", "Liên kết O–H là liên kết ion.", "H₂S không có tương tác van der Waals."], da: 1, gt: "Liên kết hydrogen giữa các phân tử H₂O làm tăng mạnh nhiệt độ nóng chảy và nhiệt độ sôi của nước so với H₂S." },
+      { mucDo: "TH", chuDe: "Liên kết hydrogen & van der Waals", de: "Tương tác van der Waals giữa các phân tử tăng lên khi:", pa: ["Khối lượng phân tử và kích thước phân tử tăng.", "Nhiệt độ phòng tăng thật cao.", "Số electron trong phân tử giảm.", "Phân tử mất hết electron hóa trị."], da: 0, gt: "Khối lượng và kích thước phân tử càng lớn (số electron càng nhiều) thì tương tác van der Waals càng mạnh, dẫn đến nhiệt độ sôi tăng (ví dụ: F₂ < Cl₂ < Br₂ < I₂)." },
+      { mucDo: "VD", chuDe: "Quy tắc octet & Cấu hình e", de: "Tổng số cặp electron chưa liên kết (cặp electron riêng) trên tất cả các nguyên tử trong phân tử <span class='chem'>CO<sub>2</sub></span> là:", pa: ["2", "3", "4", "6"], da: 2, gt: "Công thức Lewis của CO₂: :Ö=C=Ö: (mỗi nguyên tử O còn 2 cặp electron riêng, C không còn cặp riêng) ⇒ tổng cộng 4 cặp." },
+      { mucDo: "VD", chuDe: "Liên kết ion", de: "Khi nguyên tử <span class='chem'>Mg (Z = 12)</span> tác dụng với <span class='chem'>O (Z = 8)</span> tạo thành <span class='chem'>MgO</span>, quá trình hình thành ion xảy ra như thế nào?", pa: ["Mg nhường 2e tạo Mg²⁺; O nhận 2e tạo O²⁻.", "Mg nhận 2e tạo Mg²⁻; O nhường 2e tạo O²⁺.", "Mg và O dùng chung 2 cặp electron.", "Mg nhường 1e tạo Mg⁺; O nhận 1e tạo O⁻."], da: 0, gt: "Mg (2,8,2) nhường 2e → Mg²⁺; O (2,6) nhận 2e → O²⁻; sau đó Mg²⁺ và O²⁻ hút nhau bằng lực tĩnh điện tạo MgO." }
     ],
     phan2: [
       {
+        chuDe: "Liên kết cộng hóa trị & Phân cực",
         de: "Xét phân tử nước (<span class='chem'>H<sub>2</sub>O</span>) và phân tử ammonia (<span class='chem'>NH<sub>3</sub></span>). Cho độ âm điện: χ(H) = 2,20; χ(N) = 3,04; χ(O) = 3,44.",
         y: [
-          { nd: "Liên kết O–H trong nước và N–H trong ammonia đều là liên kết cộng hóa trị phân cực.", da: true },
-          { nd: "Độ phân cực của liên kết N–H lớn hơn độ phân cực của liên kết O–H.", da: false },
-          { nd: "Trên nguyên tử O trong phân tử H₂O còn 2 cặp electron chưa liên kết.", da: true },
-          { nd: "NH₃ tan rất tốt trong nước chủ yếu do tạo được liên kết hydrogen với các phân tử nước.", da: true }
+          { mucDo: "NB", nd: "Liên kết O–H trong nước và N–H trong ammonia đều là liên kết cộng hóa trị phân cực.", da: true },
+          { mucDo: "TH", nd: "Độ phân cực của liên kết N–H lớn hơn độ phân cực của liên kết O–H.", da: false },
+          { mucDo: "TH", nd: "Trên nguyên tử O trong phân tử H₂O còn 2 cặp electron chưa liên kết.", da: true },
+          { mucDo: "VD", nd: "NH₃ tan rất tốt trong nước chủ yếu do tạo được liên kết hydrogen với các phân tử nước.", da: true }
         ],
         gt: "a) Đúng (Δχ đều nằm trong khoảng 0,4–1,7). b) Sai vì Δχ(O–H) = 1,24 > Δχ(N–H) = 0,84. c) Đúng (O có 6e hóa trị, dùng 2e tạo 2 liên kết đơn → còn 4e = 2 cặp riêng). d) Đúng."
       },
       {
+        chuDe: "Liên kết hydrogen & van der Waals",
         de: "Xét các halogen ở điều kiện thường: <span class='chem'>F<sub>2</sub></span> (khí), <span class='chem'>Cl<sub>2</sub></span> (khí), <span class='chem'>Br<sub>2</sub></span> (lỏng), <span class='chem'>I<sub>2</sub></span> (rắn).",
         y: [
-          { nd: "Liên kết bên trong các phân tử X₂ đều là liên kết cộng hóa trị không phân cực.", da: true },
-          { nd: "Giữa các phân tử halogen có liên kết hydrogen mạnh nên I₂ ở thể rắn.", da: false },
-          { nd: "Nhiệt độ sôi tăng dần từ F₂ đến I₂ do tương tác van der Waals tăng theo khối lượng và kích thước phân tử.", da: true },
-          { nd: "Liên kết trong phân tử Cl₂ được hình thành do sự xen phủ trục p–p tạo 1 liên kết σ.", da: true }
+          { mucDo: "NB", nd: "Liên kết bên trong các phân tử X₂ đều là liên kết cộng hóa trị không phân cực.", da: true },
+          { mucDo: "TH", nd: "Giữa các phân tử halogen có liên kết hydrogen mạnh nên I₂ ở thể rắn.", da: false },
+          { mucDo: "TH", nd: "Nhiệt độ sôi tăng dần từ F₂ đến I₂ do tương tác van der Waals tăng theo khối lượng và kích thước phân tử.", da: true },
+          { mucDo: "VD", nd: "Liên kết trong phân tử Cl₂ được hình thành do sự xen phủ trục p–p tạo 1 liên kết σ.", da: true }
         ],
         gt: "a) Đúng (Δχ = 0). b) Sai, giữa các phân tử X₂ không có H nên không có liên kết hydrogen mà chỉ có tương tác van der Waals. c) Đúng. d) Đúng."
       },
       {
+        chuDe: "Liên kết ion",
         de: "Xét tinh thể muối ăn (<span class='chem'>NaCl</span>) và khí carbon dioxide (<span class='chem'>CO<sub>2</sub></span>).",
         y: [
-          { nd: "NaCl là hợp chất ion, được tạo thành từ các ion Na⁺ và Cl⁻ sắp xếp luân phiên trong mạng tinh thể.", da: true },
-          { nd: "Ở điều kiện thường, NaCl dẫn điện rất tốt ở trạng thái rắn.", da: false },
-          { nd: "Phân tử CO₂ có cấu tạo thẳng (O=C=O) gồm 2 liên kết σ và 2 liên kết π.", da: true },
-          { nd: "Nhiệt độ nóng chảy của NaCl cao hơn rất nhiều so với CO₂ rắn (nước đá khô).", da: true }
+          { mucDo: "NB", nd: "NaCl là hợp chất ion, được tạo thành từ các ion Na⁺ và Cl⁻ sắp xếp luân phiên trong mạng tinh thể.", da: true },
+          { mucDo: "TH", nd: "Ở điều kiện thường, NaCl dẫn điện rất tốt ở trạng thái rắn.", da: false },
+          { mucDo: "TH", nd: "Phân tử CO₂ có cấu tạo thẳng (O=C=O) gồm 2 liên kết σ và 2 liên kết π.", da: true },
+          { mucDo: "VD", nd: "Nhiệt độ nóng chảy của NaCl cao hơn rất nhiều so với CO₂ rắn (nước đá khô).", da: true }
         ],
         gt: "a) Đúng. b) Sai vì ở trạng thái rắn các ion Na⁺, Cl⁻ bị giữ chặt tại nút mạng, không di chuyển tự do. c) Đúng (2 liên kết đôi = 2σ + 2π). d) Đúng."
       },
       {
+        chuDe: "Liên kết σ, π & Năng lượng liên kết",
         de: "Cho hai phân tử: <span class='chem'>N<sub>2</sub></span> (E<sub>b</sub> = 945 kJ/mol) và <span class='chem'>Cl<sub>2</sub></span> (E<sub>b</sub> = 243 kJ/mol).",
         y: [
-          { nd: "Phân tử N₂ chứa 1 liên kết σ và 2 liên kết π.", da: true },
-          { nd: "Ở nhiệt độ thường, N₂ hoạt động hóa học mạnh hơn Cl₂.", da: false },
-          { nd: "Để phá vỡ 1 mol liên kết N≡N ở thể khí cần cung cấp năng lượng 945 kJ.", da: true },
-          { nd: "Cả hai phân tử N₂ và Cl₂ đều tuân theo quy tắc octet.", da: true }
+          { mucDo: "NB", nd: "Phân tử N₂ chứa 1 liên kết σ và 2 liên kết π.", da: true },
+          { mucDo: "TH", nd: "Ở nhiệt độ thường, N₂ hoạt động hóa học mạnh hơn Cl₂.", da: false },
+          { mucDo: "TH", nd: "Để phá vỡ 1 mol liên kết N≡N ở thể khí cần cung cấp năng lượng 945 kJ.", da: true },
+          { mucDo: "VD", nd: "Cả hai phân tử N₂ và Cl₂ đều tuân theo quy tắc octet.", da: true }
         ],
         gt: "a) Đúng. b) Sai vì E_b(N≡N) rất lớn nên N₂ rất bền và trơ về mặt hóa học ở điều kiện thường. c) Đúng theo định nghĩa năng lượng liên kết. d) Đúng."
       }
     ],
     phan3: [
-      { mucDo: "NB", de: "Số electron hóa trị của nguyên tử nitrogen (<span class='chem'>Z = 7</span>) là bao nhiêu?", da: "5", gt: "Cấu hình electron của N (Z=7): 1s²2s²2p³ ⇒ lớp ngoài cùng có 5 electron hóa trị." },
-      { mucDo: "TH", de: "Trong phân tử <span class='chem'>CH<sub>4</sub></span> có tất cả bao nhiêu liên kết σ?", da: "4", gt: "CH₄ có 4 liên kết đơn C–H ⇒ có 4 liên kết σ." },
-      { mucDo: "TH", de: "Cho χ(Na) = 0,93 và χ(Cl) = 3,16. Tính hiệu độ âm điện Δχ giữa Cl và Na (làm tròn đến hàng phần trăm).", da: "2,23", gt: "Δχ = 3,16 − 0,93 = 2,23." },
-      { mucDo: "TH", de: "Trong phân tử <span class='chem'>C<sub>2</sub>H<sub>4</sub></span> (ethylene, <span class='chem'>CH<sub>2</sub>=CH<sub>2</sub></span>), tổng số liên kết σ là bao nhiêu?", da: "5", gt: "C₂H₄ gồm 4 liên kết đơn C–H (4σ) và 1 liên kết đôi C=C (1σ + 1π) ⇒ tổng số liên kết σ = 5." },
-      { mucDo: "VD", de: "Trong ion <span class='chem'>NH<sub>4</sub><sup>+</sup></span>, tổng số cặp electron dùng chung là bao nhiêu?", da: "4", gt: "Nguyên tử N liên kết với 4 nguyên tử H (3 liên kết CHT thường + 1 liên kết cho – nhận) ⇒ 4 cặp electron dùng chung." },
-      { mucDo: "VD", de: "Tính tổng số electron có trong 1 ion <span class='chem'>Ca<sup>2+</sup></span> (biết số hiệu nguyên tử của Ca là Z = 20).", da: "18", gt: "Nguyên tử Ca có 20 electron; khi nhường 2e tạo Ca²⁺ còn 20 − 2 = 18 electron." }
+      { mucDo: "NB", chuDe: "Quy tắc octet & Cấu hình e", de: "Số electron hóa trị của nguyên tử nitrogen (<span class='chem'>Z = 7</span>) là bao nhiêu?", da: "5", gt: "Cấu hình electron của N (Z=7): 1s²2s²2p³ ⇒ lớp ngoài cùng có 5 electron hóa trị." },
+      { mucDo: "TH", chuDe: "Liên kết σ, π & Năng lượng liên kết", de: "Trong phân tử <span class='chem'>CH<sub>4</sub></span> có tất cả bao nhiêu liên kết σ?", da: "4", gt: "CH₄ có 4 liên kết đơn C–H ⇒ có 4 liên kết σ." },
+      { mucDo: "TH", chuDe: "Liên kết cộng hóa trị & Phân cực", de: "Cho χ(Na) = 0,93 và χ(Cl) = 3,16. Tính hiệu độ âm điện Δχ giữa Cl và Na (làm tròn đến hàng phần trăm).", da: "2,23", gt: "Δχ = 3,16 − 0,93 = 2,23." },
+      { mucDo: "TH", chuDe: "Liên kết σ, π & Năng lượng liên kết", de: "Trong phân tử <span class='chem'>C<sub>2</sub>H<sub>4</sub></span> (ethylene, <span class='chem'>CH<sub>2</sub>=CH<sub>2</sub></span>), tổng số liên kết σ là bao nhiêu?", da: "5", gt: "C₂H₄ gồm 4 liên kết đơn C–H (4σ) và 1 liên kết đôi C=C (1σ + 1π) ⇒ tổng số liên kết σ = 5." },
+      { mucDo: "VD", chuDe: "Liên kết cộng hóa trị & Phân cực", de: "Trong ion <span class='chem'>NH<sub>4</sub><sup>+</sup></span>, tổng số cặp electron dùng chung là bao nhiêu?", da: "4", gt: "Nguyên tử N liên kết với 4 nguyên tử H (3 liên kết CHT thường + 1 liên kết cho – nhận) ⇒ 4 cặp electron dùng chung." },
+      { mucDo: "VD", chuDe: "Liên kết ion", de: "Tính tổng số electron có trong 1 ion <span class='chem'>Ca<sup>2+</sup></span> (biết số hiệu nguyên tử của Ca là Z = 20).", da: "18", gt: "Nguyên tử Ca có 20 electron; khi nhường 2e tạo Ca²⁺ còn 20 − 2 = 18 electron." }
     ]
   },
   {
@@ -945,68 +1038,72 @@ const DATA_DE_THI = [
     moTa: "Đủ 3 phần chuẩn cấu trúc Bộ GDĐT: xác định số oxi hóa, nhận diện vai trò, cân bằng thăng bằng e & bài toán bảo toàn e.",
     thoiGianPhut: 25,
     phan1: [
-      { mucDo: "NB", de: "Số oxi hóa của nguyên tử trong mọi đơn chất luôn bằng:", pa: ["0", "+1", "−1", "+2"], da: 0, gt: "Theo quy tắc 1: Trong đơn chất, số oxi hóa của nguyên tử bằng 0." },
-      { mucDo: "NB", de: "Trong hầu hết các hợp chất, số oxi hóa của nguyên tử hydrogen (H) là:", pa: ["−1", "+1", "+2", "0"], da: 1, gt: "H có số oxi hóa +1 trong hầu hết hợp chất (trừ hydride kim loại như NaH, CaH₂ là −1)." },
-      { mucDo: "NB", de: "Số oxi hóa của nguyên tử Cl trong <span class='chem'>KClO<sub>3</sub></span> là:", pa: ["−1", "+1", "+5", "+7"], da: 2, gt: "+1 + x + 3.(−2) = 0 ⇒ x = +5." },
-      { mucDo: "NB", de: "Quá trình oxi hóa (sự oxi hóa) là quá trình:", pa: ["Nhường electron.", "Nhận electron.", "Giảm số oxi hóa.", "Nhận proton."], da: 0, gt: "Quá trình oxi hóa là quá trình nhường electron của chất khử." },
-      { mucDo: "TH", de: "Trong phản ứng: <span class='chem'>2FeCl<sub>2</sub> + Cl<sub>2</sub> → 2FeCl<sub>3</sub></span>, chất oxi hóa là:", pa: ["<span class='chem'>FeCl<sub>2</sub></span>", "<span class='chem'>Cl<sub>2</sub></span>", "<span class='chem'>FeCl<sub>3</sub></span>", "Không có chất oxi hóa."], da: 1, gt: "Cl trong Cl₂ giảm số oxi hóa từ 0 xuống −1 ⇒ Cl₂ nhận electron, là chất oxi hóa." },
-      { mucDo: "TH", de: "Phản ứng nào sau đây KHÔNG phải là phản ứng oxi hóa – khử?", pa: ["<span class='chem'>2Mg + O<sub>2</sub> → 2MgO</span>", "<span class='chem'>Fe + CuSO<sub>4</sub> → FeSO<sub>4</sub> + Cu</span>", "<span class='chem'>CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub></span>", "<span class='chem'>Cl<sub>2</sub> + 2NaBr → 2NaCl + Br<sub>2</sub></span>"], da: 2, gt: "Trong CaO + H₂O → Ca(OH)₂, số oxi hóa của Ca (+2), O (−2), H (+1) đều không thay đổi." },
-      { mucDo: "TH", de: "Số oxi hóa của nguyên tử N trong ion <span class='chem'>NH<sub>4</sub><sup>+</sup></span> và <span class='chem'>NO<sub>3</sub><sup>−</sup></span> lần lượt là:", pa: ["−3 và +5.", "+3 và +5.", "−3 và +3.", "+4 và +6."], da: 0, gt: "Trong NH₄⁺: x + 4(+1) = +1 ⇒ x = −3. Trong NO₃⁻: y + 3(−2) = −1 ⇒ y = +5." },
-      { mucDo: "TH", de: "Trong phản ứng: <span class='chem'>Cl<sub>2</sub> + 2NaOH → NaCl + NaClO + H<sub>2</sub>O</span>, vai trò của <span class='chem'>Cl<sub>2</sub></span> là:", pa: ["Chỉ là chất khử.", "Chỉ là chất oxi hóa.", "Vừa là chất oxi hóa, vừa là chất khử.", "Không là chất oxi hóa, không là chất khử."], da: 2, gt: "Cl⁰ vừa giảm xuống −1 (NaCl) vừa tăng lên +1 (NaClO) ⇒ phản ứng tự oxi hóa – khử." },
-      { mucDo: "TH", de: "Cho quá trình: <span class='chem'>Fe → Fe<sup>3+</sup> + 3e</span>. Đây là:", pa: ["Quá trình khử.", "Quá trình oxi hóa.", "Phản ứng trao đổi.", "Quá trình nhận electron."], da: 1, gt: "Fe nhường 3 electron (số oxi hóa tăng 0 → +3) nên đây là quá trình oxi hóa." },
-      { mucDo: "VD", de: "Trong phản ứng <span class='chem'>MnO<sub>2</sub> + 4HCl → MnCl<sub>2</sub> + Cl<sub>2</sub> + 2H<sub>2</sub>O</span>, tỉ lệ số phân tử HCl đóng vai trò chất khử so với tổng số phân tử HCl tham gia là:", pa: ["1 : 4", "1 : 2", "3 : 4", "1 : 1"], da: 1, gt: "Trong 4 phân tử HCl, chỉ có 2 phân tử tạo Cl₂ (Cl⁻ → Cl⁰, chất khử), 2 phân tử còn lại tạo muối MnCl₂ (môi trường) ⇒ tỉ lệ 2 : 4 = 1 : 2." },
-      { mucDo: "VD", de: "Cho sơ đồ: <span class='chem'>Al + HNO<sub>3</sub> → Al(NO<sub>3</sub>)<sub>3</sub> + NO + H<sub>2</sub>O</span>. Sau khi cân bằng với hệ số nguyên tối giản, tỉ lệ số mol Al : NO là:", pa: ["1 : 1", "2 : 3", "3 : 2", "1 : 3"], da: 0, gt: "Al⁰ → Al⁺³ + 3e; N⁺⁵ + 3e → N⁺² ⇒ số e cho = số e nhận = 3 ⇒ hệ số Al = 1, NO = 1 (Al + 4HNO₃ → Al(NO₃)₃ + NO + 2H₂O)." },
-      { mucDo: "VD", de: "Hoạt động nào trong đời sống KHÔNG dựa trên phản ứng oxi hóa – khử?", pa: ["Đốt cháy khí gas (butane, propane) để nấu ăn.", "Quá trình hô hấp tế bào và quang hợp ở cây xanh.", "Hòa tan muối ăn NaCl vào nước cất để pha nước muối sinh lí.", "Sự gỉ sét của cổng sắt ngoài trời."], da: 2, gt: "Hòa tan NaCl vào nước chỉ là quá trình vật lí (điện li), không có sự thay đổi số oxi hóa." }
+      { mucDo: "NB", chuDe: "Quy tắc số oxi hóa", de: "Số oxi hóa của nguyên tử trong mọi đơn chất luôn bằng:", pa: ["0", "+1", "−1", "+2"], da: 0, gt: "Theo quy tắc 1: Trong đơn chất, số oxi hóa của nguyên tử bằng 0." },
+      { mucDo: "NB", chuDe: "Quy tắc số oxi hóa", de: "Trong hầu hết các hợp chất, số oxi hóa của nguyên tử hydrogen (H) là:", pa: ["−1", "+1", "+2", "0"], da: 1, gt: "H có số oxi hóa +1 trong hầu hết hợp chất (trừ hydride kim loại như NaH, CaH₂ là −1)." },
+      { mucDo: "NB", chuDe: "Quy tắc số oxi hóa", de: "Số oxi hóa của nguyên tử Cl trong <span class='chem'>KClO<sub>3</sub></span> là:", pa: ["−1", "+1", "+5", "+7"], da: 2, gt: "+1 + x + 3.(−2) = 0 ⇒ x = +5." },
+      { mucDo: "NB", chuDe: "Chất khử – Chất oxi hóa", de: "Quá trình oxi hóa (sự oxi hóa) là quá trình:", pa: ["Nhường electron.", "Nhận electron.", "Giảm số oxi hóa.", "Nhận proton."], da: 0, gt: "Quá trình oxi hóa là quá trình nhường electron của chất khử." },
+      { mucDo: "TH", chuDe: "Chất khử – Chất oxi hóa", de: "Trong phản ứng: <span class='chem'>2FeCl<sub>2</sub> + Cl<sub>2</sub> → 2FeCl<sub>3</sub></span>, chất oxi hóa là:", pa: ["<span class='chem'>FeCl<sub>2</sub></span>", "<span class='chem'>Cl<sub>2</sub></span>", "<span class='chem'>FeCl<sub>3</sub></span>", "Không có chất oxi hóa."], da: 1, gt: "Cl trong Cl₂ giảm số oxi hóa từ 0 xuống −1 ⇒ Cl₂ nhận electron, là chất oxi hóa." },
+      { mucDo: "TH", chuDe: "Chất khử – Chất oxi hóa", de: "Phản ứng nào sau đây KHÔNG phải là phản ứng oxi hóa – khử?", pa: ["<span class='chem'>2Mg + O<sub>2</sub> → 2MgO</span>", "<span class='chem'>Fe + CuSO<sub>4</sub> → FeSO<sub>4</sub> + Cu</span>", "<span class='chem'>CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub></span>", "<span class='chem'>Cl<sub>2</sub> + 2NaBr → 2NaCl + Br<sub>2</sub></span>"], da: 2, gt: "Trong CaO + H₂O → Ca(OH)₂, số oxi hóa của Ca (+2), O (−2), H (+1) đều không thay đổi." },
+      { mucDo: "TH", chuDe: "Quy tắc số oxi hóa", de: "Số oxi hóa của nguyên tử N trong ion <span class='chem'>NH<sub>4</sub><sup>+</sup></span> và <span class='chem'>NO<sub>3</sub><sup>−</sup></span> lần lượt là:", pa: ["−3 và +5.", "+3 và +5.", "−3 và +3.", "+4 và +6."], da: 0, gt: "Trong NH₄⁺: x + 4(+1) = +1 ⇒ x = −3. Trong NO₃⁻: y + 3(−2) = −1 ⇒ y = +5." },
+      { mucDo: "TH", chuDe: "Chất khử – Chất oxi hóa", de: "Trong phản ứng: <span class='chem'>Cl<sub>2</sub> + 2NaOH → NaCl + NaClO + H<sub>2</sub>O</span>, vai trò của <span class='chem'>Cl<sub>2</sub></span> là:", pa: ["Chỉ là chất khử.", "Chỉ là chất oxi hóa.", "Vừa là chất oxi hóa, vừa là chất khử.", "Không là chất oxi hóa, không là chất khử."], da: 2, gt: "Cl⁰ vừa giảm xuống −1 (NaCl) vừa tăng lên +1 (NaClO) ⇒ phản ứng tự oxi hóa – khử." },
+      { mucDo: "TH", chuDe: "Chất khử – Chất oxi hóa", de: "Cho quá trình: <span class='chem'>Fe → Fe<sup>3+</sup> + 3e</span>. Đây là:", pa: ["Quá trình khử.", "Quá trình oxi hóa.", "Phản ứng trao đổi.", "Quá trình nhận electron."], da: 1, gt: "Fe nhường 3 electron (số oxi hóa tăng 0 → +3) nên đây là quá trình oxi hóa." },
+      { mucDo: "VD", chuDe: "Cân bằng thăng bằng electron", de: "Trong phản ứng <span class='chem'>MnO<sub>2</sub> + 4HCl → MnCl<sub>2</sub> + Cl<sub>2</sub> + 2H<sub>2</sub>O</span>, tỉ lệ số phân tử HCl đóng vai trò chất khử so với tổng số phân tử HCl tham gia là:", pa: ["1 : 4", "1 : 2", "3 : 4", "1 : 1"], da: 1, gt: "Trong 4 phân tử HCl, chỉ có 2 phân tử tạo Cl₂ (Cl⁻ → Cl⁰, chất khử), 2 phân tử còn lại tạo muối MnCl₂ (môi trường) ⇒ tỉ lệ 2 : 4 = 1 : 2." },
+      { mucDo: "VD", chuDe: "Cân bằng thăng bằng electron", de: "Cho sơ đồ: <span class='chem'>Al + HNO<sub>3</sub> → Al(NO<sub>3</sub>)<sub>3</sub> + NO + H<sub>2</sub>O</span>. Sau khi cân bằng với hệ số nguyên tối giản, tỉ lệ số mol Al : NO là:", pa: ["1 : 1", "2 : 3", "3 : 2", "1 : 3"], da: 0, gt: "Al⁰ → Al⁺³ + 3e; N⁺⁵ + 3e → N⁺² ⇒ số e cho = số e nhận = 3 ⇒ hệ số Al = 1, NO = 1 (Al + 4HNO₃ → Al(NO₃)₃ + NO + 2H₂O)." },
+      { mucDo: "VD", chuDe: "Bài toán bảo toàn e & Thực tiễn", de: "Hoạt động nào trong đời sống KHÔNG dựa trên phản ứng oxi hóa – khử?", pa: ["Đốt cháy khí gas (butane, propane) để nấu ăn.", "Quá trình hô hấp tế bào và quang hợp ở cây xanh.", "Hòa tan muối ăn NaCl vào nước cất để pha nước muối sinh lí.", "Sự gỉ sét của cổng sắt ngoài trời."], da: 2, gt: "Hòa tan NaCl vào nước chỉ là quá trình vật lí (điện li), không có sự thay đổi số oxi hóa." }
     ],
     phan2: [
       {
+        chuDe: "Cân bằng thăng bằng electron",
         de: "Cho phản ứng hòa tan kim loại đồng trong dung dịch nitric acid loãng: <span class='chem'>aCu + bHNO<sub>3</sub> → cCu(NO<sub>3</sub>)<sub>2</sub> + dNO + eH<sub>2</sub>O</span> (hệ số nguyên tối giản).",
         y: [
-          { nd: "Trong phản ứng trên, Cu là chất khử và HNO₃ là chất oxi hóa.", da: true },
-          { nd: "Quá trình khử là: N⁺⁵ + 3e → N⁺².", da: true },
-          { nd: "Hệ số cân bằng b của HNO₃ bằng 6.", da: false },
-          { nd: "Trong tổng số phân tử HNO₃ phản ứng, có 25% đóng vai trò chất oxi hóa.", da: true }
+          { mucDo: "NB", nd: "Trong phản ứng trên, Cu là chất khử và HNO₃ là chất oxi hóa.", da: true },
+          { mucDo: "TH", nd: "Quá trình khử là: N⁺⁵ + 3e → N⁺².", da: true },
+          { mucDo: "TH", nd: "Hệ số cân bằng b của HNO₃ bằng 6.", da: false },
+          { mucDo: "VD", nd: "Trong tổng số phân tử HNO₃ phản ứng, có 25% đóng vai trò chất oxi hóa.", da: true }
         ],
         gt: "Phương trình đúng: 3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O. c) Sai (b = 8). d) Đúng vì 2/8 = 25% tạo NO (chất oxi hóa), 6/8 tạo muối (môi trường)."
       },
       {
+        chuDe: "Bài toán bảo toàn e & Thực tiễn",
         de: "Xét phản ứng luyện gang trong lò cao: <span class='chem'>Fe<sub>2</sub>O<sub>3</sub> + 3CO <span class='rxn-arrow'><span class='rxn-cond'>t°</span>→</span> 2Fe + 3CO<sub>2</sub></span>.",
         y: [
-          { nd: "Số oxi hóa của Fe trong Fe₂O₃ là +3.", da: true },
-          { nd: "CO là chất oxi hóa vì đã nhận oxygen từ Fe₂O₃.", da: false },
-          { nd: "Mỗi phân tử Fe₂O₃ đã nhận tổng cộng 6 electron để tạo thành 2 nguyên tử Fe.", da: true },
-          { nd: "Nếu khử hoàn toàn 1 mol Fe₂O₃ thì thu được 2 mol Fe và 3 mol CO₂.", da: true }
+          { mucDo: "NB", nd: "Số oxi hóa của Fe trong Fe₂O₃ là +3.", da: true },
+          { mucDo: "TH", nd: "CO là chất oxi hóa vì đã nhận oxygen từ Fe₂O₃.", da: false },
+          { mucDo: "TH", nd: "Mỗi phân tử Fe₂O₃ đã nhận tổng cộng 6 electron để tạo thành 2 nguyên tử Fe.", da: true },
+          { mucDo: "VD", nd: "Nếu khử hoàn toàn 1 mol Fe₂O₃ thì thu được 2 mol Fe và 3 mol CO₂.", da: true }
         ],
         gt: "a) Đúng. b) Sai vì C tăng từ +2 lên +4 nên CO là chất khử. c) Đúng (2Fe⁺³ + 6e → 2Fe⁰). d) Đúng theo hệ số phương trình."
       },
       {
+        chuDe: "Quy tắc số oxi hóa",
         de: "Xét các hợp chất chứa nguyên tố sulfur (S): <span class='chem'>H<sub>2</sub>S, SO<sub>2</sub>, H<sub>2</sub>SO<sub>4</sub></span>.",
         y: [
-          { nd: "Số oxi hóa của S trong H₂S, SO₂, H₂SO₄ lần lượt là −2, +4, +6.", da: true },
-          { nd: "Trong phản ứng oxi hóa – khử, H₂S chỉ thể hiện tính khử (xét theo nguyên tố S).", da: true },
-          { nd: "SO₂ chỉ có thể đóng vai trò chất oxi hóa.", da: false },
-          { nd: "H₂SO₄ đặc, nóng oxi hóa được nhiều kim loại như Cu, Ag nhờ S⁺⁶ ở mức oxi hóa cao nhất.", da: true }
+          { mucDo: "NB", nd: "Số oxi hóa của S trong H₂S, SO₂, H₂SO₄ lần lượt là −2, +4, +6.", da: true },
+          { mucDo: "TH", nd: "Trong phản ứng oxi hóa – khử, H₂S chỉ thể hiện tính khử (xét theo nguyên tố S).", da: true },
+          { mucDo: "TH", nd: "SO₂ chỉ có thể đóng vai trò chất oxi hóa.", da: false },
+          { mucDo: "VD", nd: "H₂SO₄ đặc, nóng oxi hóa được nhiều kim loại như Cu, Ag nhờ S⁺⁶ ở mức oxi hóa cao nhất.", da: true }
         ],
         gt: "a) Đúng. b) Đúng (S⁻² là mức thấp nhất nên chỉ tăng). c) Sai vì S⁺⁴ là mức trung gian nên SO₂ vừa có tính khử vừa có tính oxi hóa. d) Đúng."
       },
       {
+        chuDe: "Cân bằng thăng bằng electron",
         de: "Trong phòng thí nghiệm, khí chlorine được điều chế theo phản ứng: <span class='chem'>MnO<sub>2</sub> + 4HCl(đặc) <span class='rxn-arrow'><span class='rxn-cond'>t°</span>→</span> MnCl<sub>2</sub> + Cl<sub>2</sub>↑ + 2H<sub>2</sub>O</span>.",
         y: [
-          { nd: "Số oxi hóa của Mn giảm từ +4 xuống +2 nên MnO₂ là chất oxi hóa.", da: true },
-          { nd: "Tổng hệ số nguyên tối giản của các chất trong phương trình là 9.", da: true },
-          { nd: "Để điều chế 1 mol khí Cl₂ cần dùng tối thiểu 2 mol HCl.", da: false },
-          { nd: "Cứ 1 mol MnO₂ phản ứng hoàn toàn thì có 2 mol electron được chuyển từ chất khử sang chất oxi hóa.", da: true }
+          { mucDo: "NB", nd: "Số oxi hóa của Mn giảm từ +4 xuống +2 nên MnO₂ là chất oxi hóa.", da: true },
+          { mucDo: "TH", nd: "Tổng hệ số nguyên tối giản của các chất trong phương trình là 9.", da: true },
+          { mucDo: "TH", nd: "Để điều chế 1 mol khí Cl₂ cần dùng tối thiểu 2 mol HCl.", da: false },
+          { mucDo: "VD", nd: "Cứ 1 mol MnO₂ phản ứng hoàn toàn thì có 2 mol electron được chuyển từ chất khử sang chất oxi hóa.", da: true }
         ],
         gt: "a) Đúng. b) Đúng (1+4+1+1+2 = 9). c) Sai vì cần tối thiểu 4 mol HCl (2 mol khử + 2 mol môi trường). d) Đúng (Mn⁺⁴ + 2e → Mn⁺²)."
       }
     ],
     phan3: [
-      { mucDo: "NB", de: "Xác định số oxi hóa của nguyên tử S trong phân tử <span class='chem'>SO<sub>3</sub></span> (chỉ nhập con số dương, ví dụ: 4).", da: "6", gt: "x + 3.(−2) = 0 ⇒ x = +6." },
-      { mucDo: "TH", de: "Tổng hệ số nguyên tối giản của tất cả các chất trong phương trình: <span class='chem'>Cu + HNO<sub>3</sub> → Cu(NO<sub>3</sub>)<sub>2</sub> + NO<sub>2</sub> + H<sub>2</sub>O</span> là bao nhiêu?", da: "10", gt: "Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O ⇒ 1 + 4 + 1 + 2 + 2 = 10." },
-      { mucDo: "TH", de: "Khi 0,2 mol kim loại <span class='chem'>Al</span> phản ứng hoàn toàn tạo thành ion <span class='chem'>Al<sup>3+</sup></span>, tổng số mol electron mà Al đã nhường là bao nhiêu?", da: "0,6", gt: "Al → Al³⁺ + 3e ⇒ n(e nhường) = 3 × 0,2 = 0,6 mol." },
-      { mucDo: "VD", de: "Cho 6,5 gam <span class='chem'>Zn</span> (M = 65) tác dụng hoàn toàn với dung dịch <span class='chem'>HCl</span> dư. Thể tích khí <span class='chem'>H<sub>2</sub></span> thu được ở điều kiện chuẩn (24,79 L/mol) là bao nhiêu lít? (Làm tròn đến hàng phần trăm).", da: "2,48", gt: "n(Zn) = 6,5 / 65 = 0,1 mol ⇒ n(H₂) = 0,1 mol ⇒ V = 0,1 × 24,79 = 2,479 L ≈ 2,48 L." },
-      { mucDo: "VD", de: "Tổng hệ số nguyên tối giản của các chất trong phương trình: <span class='chem'>Fe + H<sub>2</sub>SO<sub>4</sub>(đặc, nóng) → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + SO<sub>2</sub> + H<sub>2</sub>O</span> là bao nhiêu?", da: "18", gt: "2Fe + 6H₂SO₄ → Fe₂(SO₄)₃ + 3SO₂ + 6H₂O ⇒ 2 + 6 + 1 + 3 + 6 = 18." },
-      { mucDo: "VD", de: "Hòa tan hoàn toàn 5,6 gam <span class='chem'>Fe</span> (M = 56) trong dung dịch <span class='chem'>HNO<sub>3</sub></span> loãng dư thu được khí <span class='chem'>NO</span> là sản phẩm khử duy nhất. Số mol khí NO thu được là bao nhiêu?", da: "0,1", gt: "n(Fe) = 5,6 / 56 = 0,1 mol. Bảo toàn e: 3·n(Fe) = 3·n(NO) ⇒ n(NO) = 0,1 mol." }
+      { mucDo: "NB", chuDe: "Quy tắc số oxi hóa", de: "Xác định số oxi hóa của nguyên tử S trong phân tử <span class='chem'>SO<sub>3</sub></span> (chỉ nhập con số dương, ví dụ: 4).", da: "6", gt: "x + 3.(−2) = 0 ⇒ x = +6." },
+      { mucDo: "TH", chuDe: "Cân bằng thăng bằng electron", de: "Tổng hệ số nguyên tối giản của tất cả các chất trong phương trình: <span class='chem'>Cu + HNO<sub>3</sub> → Cu(NO<sub>3</sub>)<sub>2</sub> + NO<sub>2</sub> + H<sub>2</sub>O</span> là bao nhiêu?", da: "10", gt: "Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O ⇒ 1 + 4 + 1 + 2 + 2 = 10." },
+      { mucDo: "TH", chuDe: "Bài toán bảo toàn e & Thực tiễn", de: "Khi 0,2 mol kim loại <span class='chem'>Al</span> phản ứng hoàn toàn tạo thành ion <span class='chem'>Al<sup>3+</sup></span>, tổng số mol electron mà Al đã nhường là bao nhiêu?", da: "0,6", gt: "Al → Al³⁺ + 3e ⇒ n(e nhường) = 3 × 0,2 = 0,6 mol." },
+      { mucDo: "VD", chuDe: "Bài toán bảo toàn e & Thực tiễn", de: "Cho 6,5 gam <span class='chem'>Zn</span> (M = 65) tác dụng hoàn toàn với dung dịch <span class='chem'>HCl</span> dư. Thể tích khí <span class='chem'>H<sub>2</sub></span> thu được ở điều kiện chuẩn (24,79 L/mol) là bao nhiêu lít? (Làm tròn đến hàng phần trăm).", da: "2,48", gt: "n(Zn) = 6,5 / 65 = 0,1 mol ⇒ n(H₂) = 0,1 mol ⇒ V = 0,1 × 24,79 = 2,479 L ≈ 2,48 L." },
+      { mucDo: "VD", chuDe: "Cân bằng thăng bằng electron", de: "Tổng hệ số nguyên tối giản của các chất trong phương trình: <span class='chem'>Fe + H<sub>2</sub>SO<sub>4</sub>(đặc, nóng) → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + SO<sub>2</sub> + H<sub>2</sub>O</span> là bao nhiêu?", da: "18", gt: "2Fe + 6H₂SO₄ → Fe₂(SO₄)₃ + 3SO₂ + 6H₂O ⇒ 2 + 6 + 1 + 3 + 6 = 18." },
+      { mucDo: "VD", chuDe: "Bài toán bảo toàn e & Thực tiễn", de: "Hòa tan hoàn toàn 5,6 gam <span class='chem'>Fe</span> (M = 56) trong dung dịch <span class='chem'>HNO<sub>3</sub></span> loãng dư thu được khí <span class='chem'>NO</span> là sản phẩm khử duy nhất. Số mol khí NO thu được là bao nhiêu?", da: "0,1", gt: "n(Fe) = 5,6 / 56 = 0,1 mol. Bảo toàn e: 3·n(Fe) = 3·n(NO) ⇒ n(NO) = 0,1 mol." }
     ]
   }
 ];
@@ -1269,7 +1366,8 @@ function startGame(lessonIdx) {
   const lesson = DATA_BAI_HOC[lessonIdx];
   gState = {
     lessonIdx, lesson, qIdx: 0, score: 0, correctCount: 0,
-    streak: 0, maxStreak: 0, startTime: Date.now(), answered: false,
+    streak: 0, maxStreak: 0, startTime: Date.now(), qStartTime: Date.now(), answered: false,
+    records: [],
     orderPicked: [], orderPool: [],
     matchLeftIdx: null, matchPairs: {}, matchRightShuffled: []
   };
@@ -1292,6 +1390,7 @@ function updateGameHUD() {
 
 function renderGameQuestion() {
   gState.answered = false;
+  gState.qStartTime = Date.now();
   const q = gState.lesson.cauHoi[gState.qIdx];
   const area = document.getElementById("gameQuestionArea");
   const nextBtn = document.getElementById("btnGameNext");
@@ -1342,7 +1441,7 @@ function renderGameQuestion() {
   if (q.loai === "match") renderMatchUI();
 }
 
-function finishGameQuestion(isRight, extraMsg) {
+function finishGameQuestion(isRight, extraMsg, userAnsLabel, correctAnsLabel) {
   gState.answered = true;
   if (isRight) {
     gState.score += 10;
@@ -1355,6 +1454,18 @@ function finishGameQuestion(isRight, extraMsg) {
     playTone("bad");
   }
   const q = gState.lesson.cauHoi[gState.qIdx];
+  const spentSec = Math.max(1, Math.round((Date.now() - gState.qStartTime) / 1000));
+  gState.records.push({
+    cauSo: gState.qIdx + 1,
+    mucDo: q.mucDo || "TH",
+    chuDe: q.chuDe || "Kiến thức chung",
+    de: q.de,
+    traLoiHS: userAnsLabel || (isRight ? "Đúng toàn bộ" : "Chưa chính xác"),
+    dapAnDung: correctAnsLabel || "Theo quy chuẩn SGK",
+    ok: isRight,
+    spentSec,
+    giaiThich: q.giaiThich
+  });
   const fb = document.getElementById("gameFeedback");
   fb.className = "feedback-box show " + (isRight ? "is-right" : "is-wrong");
   fb.innerHTML = `<b>${isRight ? "🎉 Chính xác! (+10 điểm)" : "❌ Chưa chính xác rồi!"}</b> ${extraMsg || ""}<br><span style="color:var(--text);">💡 <b>Giải thích:</b> ${q.giaiThich}</span>`;
@@ -1365,13 +1476,19 @@ function finishGameQuestion(isRight, extraMsg) {
 function answerGameMCQ(chosenIdx) {
   if (gState.answered) return;
   const q = gState.lesson.cauHoi[gState.qIdx];
+  const letters = ["A", "B", "C", "D"];
   q.phuongAn.forEach((_, i) => {
     const btn = document.getElementById("gOpt" + i);
     btn.disabled = true;
     if (i === q.dapAn) btn.classList.add("correct");
     else if (i === chosenIdx) btn.classList.add("wrong");
   });
-  finishGameQuestion(chosenIdx === q.dapAn);
+  finishGameQuestion(
+    chosenIdx === q.dapAn,
+    "",
+    `${letters[chosenIdx]}. ${q.phuongAn[chosenIdx]}`,
+    `${letters[q.dapAn]}. ${q.phuongAn[q.dapAn]}`
+  );
 }
 
 function renderOrderUI() {
@@ -1402,8 +1519,14 @@ function pickOrderPool(pIdx) {
   const q = gState.lesson.cauHoi[gState.qIdx];
   if (gState.orderPicked.length === q.buocDung.length) {
     const allOk = gState.orderPicked.every((it, idx) => it.origIdx === idx);
+    const rightSlots = gState.orderPicked.filter((it, idx) => it.origIdx === idx).length;
     renderOrderUI();
-    finishGameQuestion(allOk, allOk ? "" : "Thứ tự đúng là: 1 → 2 → 3 → 4 như các bước chuẩn trong SGK.");
+    finishGameQuestion(
+      allOk,
+      allOk ? "" : "Thứ tự đúng là: 1 → 2 → 3 → 4 như các bước chuẩn trong SGK.",
+      `Xếp đúng ${rightSlots}/${q.buocDung.length} bước`,
+      "Đúng đủ 4 bước (1 → 2 → 3 → 4)"
+    );
   } else {
     renderOrderUI();
   }
@@ -1463,8 +1586,14 @@ function pickMatchRight(rOrigIdx) {
   const q = gState.lesson.cauHoi[gState.qIdx];
   if (Object.keys(gState.matchPairs).length === q.capDung.length) {
     const allOk = q.capDung.every((_, idx) => gState.matchPairs[idx] === idx);
+    const rightPairs = q.capDung.filter((_, idx) => gState.matchPairs[idx] === idx).length;
     renderMatchUI();
-    finishGameQuestion(allOk);
+    finishGameQuestion(
+      allOk,
+      "",
+      `Ghép đúng ${rightPairs}/${q.capDung.length} cặp`,
+      `Đúng đủ ${q.capDung.length}/${q.capDung.length} cặp`
+    );
   } else {
     renderMatchUI();
   }
@@ -1480,11 +1609,166 @@ function nextGameQuestion() {
   }
 }
 
+/* ============================================================================
+   8B. ENGINE TỔNG HỢP & PHÂN TÍCH BÀI LÀM NGAY TRÊN TRANG WEB
+   ============================================================================ */
+function stripHtml(html) {
+  const div = document.createElement("div");
+  div.innerHTML = html || "";
+  return (div.textContent || div.innerText || "").trim();
+}
+
+function barClass(pct) {
+  if (pct >= 75) return "bar-good";
+  if (pct >= 50) return "bar-mid";
+  return "bar-weak";
+}
+
+function computeBreakdown(items) {
+  const levelMap = {
+    NB: { label: "Nhận biết (NB)", ok: 0, total: 0 },
+    TH: { label: "Thông hiểu (TH)", ok: 0, total: 0 },
+    VD: { label: "Vận dụng (VD)", ok: 0, total: 0 }
+  };
+  const topicMap = {};
+
+  items.forEach(it => {
+    const lv = levelMap[it.mucDo] ? it.mucDo : "TH";
+    levelMap[lv].total += 1;
+    if (it.ok) levelMap[lv].ok += 1;
+
+    const tp = it.chuDe || "Kiến thức chung";
+    if (!topicMap[tp]) topicMap[tp] = { label: tp, ok: 0, total: 0 };
+    topicMap[tp].total += 1;
+    if (it.ok) topicMap[tp].ok += 1;
+  });
+
+  const byLevel = ["NB", "TH", "VD"]
+    .map(k => ({ key: k, ...levelMap[k], pct: levelMap[k].total ? Math.round((levelMap[k].ok / levelMap[k].total) * 100) : 0 }))
+    .filter(x => x.total > 0);
+
+  const byTopic = Object.values(topicMap)
+    .map(t => ({ ...t, pct: t.total ? Math.round((t.ok / t.total) * 100) : 0 }))
+    .sort((a, b) => a.pct - b.pct); // Ưu tiên xếp mạch yếu lên trước để HS dễ nhìn
+
+  return { byLevel, byTopic };
+}
+
+function renderBarList(entries) {
+  return `<div class="bar-list">${entries.map(e => `
+    <div>
+      <div class="bar-row-top">
+        <span>${e.label}</span>
+        <span>${e.valText || `${e.ok}/${e.total}`} (${e.pct}%)</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill ${barClass(e.pct)}" style="width:${e.pct}%"></div></div>
+    </div>
+  `).join("")}</div>`;
+}
+
+function buildCoachAdvice({ stuName, ratio, byLevel, byTopic, elapsedSec, totalQuestions, maxTimeMin, partStats }) {
+  const tips = [];
+  const lvNB = byLevel.find(x => x.key === "NB");
+  const lvTH = byLevel.find(x => x.key === "TH");
+  const lvVD = byLevel.find(x => x.key === "VD");
+  const avgSec = Math.round(elapsedSec / Math.max(1, totalQuestions));
+
+  if (ratio >= 0.85) {
+    tips.push(`<b>Đánh giá chung:</b> Em <b>${stuName}</b> nắm rất vững kiến thức trọng tâm và xử lí tốt đa số dạng câu hỏi.`);
+  } else if (ratio >= 0.65) {
+    tips.push(`<b>Đánh giá chung:</b> Em <b>${stuName}</b> đã có nền tảng khá tốt, chỉ cần khắc phục các lỗi nhỏ ở câu phân hóa để đạt mức Giỏi (≥ 8,5).`);
+  } else if (ratio >= 0.5) {
+    tips.push(`<b>Đánh giá chung:</b> Em <b>${stuName}</b> đạt mức trung bình; cần rà lại ngay các câu sai bên dưới để tránh mất điểm đáng tiếc.`);
+  } else {
+    tips.push(`<b>Đánh giá chung:</b> Kết quả chưa đạt mục tiêu. Em <b>${stuName}</b> nên đọc lại kỹ <b>Cẩm nang ghi nhớ / SGK</b> trước khi làm lại một lượt nữa.`);
+  }
+
+  if (lvNB && lvNB.pct < 75) {
+    tips.push(`<b>Ưu tiên số 1 – Củng cố nền tảng (Nhận biết mới đạt ${lvNB.pct}%):</b> Đang bị hổng khái niệm, quy tắc cơ bản. Hãy học thuộc bảng quy tắc và làm lại các câu mức <b>NB</b> trước.`);
+  } else if (lvTH && lvTH.pct < 70) {
+    tips.push(`<b>Trọng tâm nâng điểm – Mức Thông hiểu (${lvTH.pct}%):</b> Kiến thức ghi nhớ ổn, nhưng cần rèn kỹ năng đọc dữ kiện, so sánh và nhận diện bẫy trong câu hỏi.`);
+  } else if (lvVD && lvVD.pct < 75) {
+    tips.push(`<b>Bước bứt phá – Mức Vận dụng (${lvVD.pct}%):</b> Nền tảng NB–TH đã vững; hãy luyện thêm các câu tính toán ngắn, cân bằng nhanh và phân tích tình huống thực tiễn.`);
+  }
+
+  const weakTopics = byTopic.filter(t => t.pct < 65);
+  if (weakTopics.length) {
+    tips.push(`<b>Mạch kiến thức cần ôn gấp:</b> ${weakTopics.slice(0, 2).map(t => `<u>${t.label}</u> (${t.ok}/${t.total} ý – ${t.pct}%)`).join(", ")}.`);
+  } else {
+    tips.push(`<b>Độ đồng đều mạch kiến thức:</b> Tất cả các mạch kiến thức đều đạt ≥ 65% — rất đồng đều!`);
+  }
+
+  if (partStats && partStats.length) {
+    const weakestPart = [...partStats].sort((a, b) => a.pct - b.pct)[0];
+    if (weakestPart.pct < 75) {
+      tips.push(`<b>Cấu trúc đề thi:</b> Mất điểm nhiều nhất ở <b>${weakestPart.label}</b> (${weakestPart.valText} – ${weakestPart.pct}%). Lưu ý Phần II (Đúng/Sai) chấm lũy tiến: chỉ sai 1 ý đã mất 0,5 điểm nên cần kiểm tra từng mệnh đề độc lập.`);
+    }
+  }
+
+  if (maxTimeMin) {
+    const pctTime = Math.round((elapsedSec / (maxTimeMin * 60)) * 100);
+    if (pctTime < 35 && ratio < 0.7) {
+      tips.push(`<b>Nhịp độ làm bài (${avgSec} giây/câu):</b> Em nộp bài khá sớm (mới dùng ${pctTime}% thời gian) nhưng sai nhiều — lần sau nên đọc chậm, kiểm tra lại phép tính trước khi nộp.`);
+    } else if (pctTime >= 95) {
+      tips.push(`<b>Quản lí thời gian (${avgSec} giây/câu):</b> Em làm sát hết giờ — nên xử lí nhanh các câu NB/TH trong nửa đầu thời gian để dành quỹ giờ cho Phần II và Phần III.`);
+    } else {
+      tips.push(`<b>Nhịp độ làm bài:</b> Trung bình <b>${avgSec} giây/câu</b> (dùng ${pctTime}% quỹ giờ) — tốc độ phân bổ hợp lí.`);
+    }
+  } else {
+    tips.push(`<b>Tốc độ phản xạ:</b> Trung bình <b>${avgSec} giây/câu</b> qua ${totalQuestions} thử thách.`);
+  }
+
+  return tips;
+}
+
+function buildStrengthWeaknessHtml(byTopic) {
+  const strong = byTopic.filter(t => t.pct >= 75);
+  const weak = byTopic.filter(t => t.pct < 65);
+  const strongHtml = strong.length
+    ? `<ul>${strong.map(t => `<li><b>${t.label}:</b> ${t.ok}/${t.total} (${t.pct}%)</li>`).join("")}</ul>`
+    : `<p style="font-size:13px;">Chưa có mạch nào đạt ≥ 75%. Cố gắng ôn lại để bứt phá ở lượt sau nhé!</p>`;
+  const weakHtml = weak.length
+    ? `<ul>${weak.map(t => `<li><b>${t.label}:</b> ${t.ok}/${t.total} (${t.pct}%)</li>`).join("")}</ul>`
+    : `<p style="font-size:13px;">Tuyệt vời! Không có mạch kiến thức nào dưới 65%.</p>`;
+  return `
+    <div class="sw-grid">
+      <div class="sw-box sw-strong"><h5>💪 Điểm mạnh (≥ 75%)</h5>${strongHtml}</div>
+      <div class="sw-box sw-weak"><h5>🎯 Lỗ hổng cần ôn lại (&lt; 65%)</h5>${weakHtml}</div>
+    </div>
+  `;
+}
+
+function filterGameReview(onlyWrong) {
+  document.getElementById("btnGameFilterAll").classList.toggle("active", !onlyWrong);
+  document.getElementById("btnGameFilterWrong").classList.toggle("active", onlyWrong);
+  document.querySelectorAll("#gameReviewTbody tr").forEach(tr => {
+    const isOk = tr.getAttribute("data-ok") === "1";
+    tr.style.display = (onlyWrong && isOk) ? "none" : "";
+  });
+}
+
+function filterExamReview(onlyWrong) {
+  document.getElementById("btnExamFilterAll").classList.toggle("active", !onlyWrong);
+  document.getElementById("btnExamFilterWrong").classList.toggle("active", onlyWrong);
+  document.querySelectorAll("#examQuestionsCol .q-card").forEach(card => {
+    const st = card.getAttribute("data-status");
+    card.style.display = (onlyWrong && st === "ok") ? "none" : "";
+  });
+}
+
+function jumpToExamCard(elId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (el.style.display === "none") filterExamReview(false);
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
 function showGameResult() {
   const total = gState.lesson.cauHoi.length;
   const maxScore = total * 10;
   const elapsedSec = Math.max(1, Math.round((Date.now() - gState.startTime) / 1000));
   const ratio = gState.correctCount / total;
+  const stu = getStudentInfo();
 
   let rank = "🌱 Tập Sự Phòng Thí Nghiệm", trophy = "🧪", title = "Cố gắng thêm nhé!";
   if (ratio >= 0.85) { rank = "🏆 Bậc Thầy Hóa Học 10"; trophy = "🏆"; title = "Xuất sắc tuyệt đối!"; }
@@ -1498,6 +1782,65 @@ function showGameResult() {
   document.getElementById("resGameStreak").textContent = gState.maxStreak;
   document.getElementById("resGameTime").textContent = formatSec(elapsedSec);
 
+  // Phân tích chi tiết bài làm Game
+  const { byLevel, byTopic } = computeBreakdown(gState.records);
+  const wrongCount = gState.records.filter(r => !r.ok).length;
+  const coachTips = buildCoachAdvice({
+    stuName: stu.name, ratio, byLevel, byTopic, elapsedSec, totalQuestions: total, maxTimeMin: null
+  });
+
+  document.getElementById("gameAnalytics").innerHTML = `
+    <div class="analytics-panel">
+      <div class="analytics-head">
+        <h3>📊 Tổng hợp & Phân tích bài làm của ${stu.name} (${stu.cls})</h3>
+        <span class="analytics-meta">${gState.lesson.ten} • ⏱️ ${formatSec(elapsedSec)}</span>
+      </div>
+      <div class="analytics-grid">
+        <div class="an-card">
+          <h4>🎯 Theo mức độ nhận thức</h4>
+          ${renderBarList(byLevel)}
+        </div>
+        <div class="an-card">
+          <h4>🧩 Theo mạch kiến thức</h4>
+          ${renderBarList(byTopic)}
+        </div>
+      </div>
+      ${buildStrengthWeaknessHtml(byTopic)}
+      <div class="coach-box">
+        <h4>🧭 Nhận xét & Gợi ý ôn tập cá nhân hóa</h4>
+        <ul>${coachTips.map(t => `<li>${t}</li>`).join("")}</ul>
+      </div>
+      <div class="filter-bar">
+        <strong style="font-size:14px; color:var(--navy);">📋 Bảng tổng hợp chi tiết ${total} câu đã làm</strong>
+        <div class="filter-group">
+          <button class="filter-pill active" id="btnGameFilterAll" onclick="filterGameReview(false)">Tất cả (${total})</button>
+          <button class="filter-pill" id="btnGameFilterWrong" onclick="filterGameReview(true)">Chỉ câu sai (${wrongCount})</button>
+        </div>
+      </div>
+      <div class="review-table-wrap">
+        <table class="review-table">
+          <thead>
+            <tr>
+              <th>Câu</th><th>Mạch kiến thức</th><th>Mức</th><th>Trả lời của em</th><th>Đáp án đúng</th><th>KQ</th>
+            </tr>
+          </thead>
+          <tbody id="gameReviewTbody">
+            ${gState.records.map(r => `
+              <tr data-ok="${r.ok ? "1" : "0"}" class="${r.ok ? "" : "row-bad"}">
+                <td><b>Câu ${r.cauSo}</b><br><span style="font-size:11px;color:var(--muted);">${r.spentSec}s</span></td>
+                <td><b>${r.chuDe}</b><br><span style="font-size:12px;color:var(--muted);">${stripHtml(r.de).slice(0, 75)}${stripHtml(r.de).length > 75 ? "..." : ""}</span></td>
+                <td><span class="tag tag-blue">${r.mucDo}</span></td>
+                <td>${r.traLoiHS}</td>
+                <td>${r.dapAnDung}${!r.ok ? `<div style="margin-top:4px;font-size:12px;color:#0f766e;">💡 ${r.giaiThich}</div>` : ""}</td>
+                <td><span class="status-pill ${r.ok ? "st-ok" : "st-bad"}">${r.ok ? "✅ Đúng" : "❌ Sai"}</span></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
   document.getElementById("gameHandbook").innerHTML = `
     <h3>📘 Cẩm Nang Ghi Nhớ – ${gState.lesson.ten}</h3>
     <ul>${gState.lesson.camNang.map(item => `<li>${item}</li>`).join("")}</ul>
@@ -1507,7 +1850,8 @@ function showGameResult() {
   playTone("win");
   launchConfetti();
 
-  const stu = getStudentInfo();
+  const lvSummary = byLevel.map(x => `${x.key}:${x.ok}/${x.total}`).join(", ");
+  const weakSummary = byTopic.filter(t => t.pct < 65).map(t => t.label).join("; ") || "Không có";
   const payload = {
     hoTen: stu.name,
     lop: stu.cls,
@@ -1515,7 +1859,7 @@ function showGameResult() {
     tenBai: gState.lesson.ten,
     diemSo: Number(((gState.score / maxScore) * 10).toFixed(2)),
     diemHienThi: `${gState.score}/${maxScore} điểm (${gState.correctCount}/${total} câu)`,
-    chiTiet: `Đúng ${gState.correctCount}/${total}, Chuỗi tối đa: ${gState.maxStreak}`,
+    chiTiet: `Đúng ${gState.correctCount}/${total} | ${lvSummary} | Mạch yếu: ${weakSummary}`,
     thoiGian: formatSec(elapsedSec),
     ngayGio: new Date().toLocaleString("vi-VN")
   };
@@ -1574,11 +1918,13 @@ function renderExamBody() {
   const ex = eState.exam;
   const letters = ["A", "B", "C", "D"];
   const subLetters = ["a", "b", "c", "d"];
+  const pt1PerQ = ex.diemP1 || 0.25;
+  const pt3PerQ = ex.diemP3 || (ex.phan1.length === 18 ? 0.25 : 0.5);
   let html = "";
 
   // PHẦN I
   html += `<div class="part-banner">
-    <h3>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (${ex.phan1.length} câu × 0,25đ = ${(ex.phan1.length * 0.25).toFixed(2).replace(".", ",")} điểm)</h3>
+    <h3>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (${ex.phan1.length} câu × ${pt1PerQ.toFixed(2).replace(".", ",")}đ = ${(ex.phan1.length * pt1PerQ).toFixed(2).replace(".", ",")} điểm)</h3>
     <p>Mỗi câu hỏi học sinh chỉ chọn một phương án đúng nhất.</p>
   </div>`;
   ex.phan1.forEach((q, i) => {
@@ -1622,7 +1968,7 @@ function renderExamBody() {
 
   // PHẦN III
   html += `<div class="part-banner">
-    <h3>PHẦN III. Câu trắc nghiệm trả lời ngắn (${ex.phan3.length} câu × 0,5đ = ${(ex.phan3.length * 0.5).toFixed(1).replace(".", ",")} điểm)</h3>
+    <h3>PHẦN III. Câu trắc nghiệm trả lời ngắn (${ex.phan3.length} câu × ${pt3PerQ.toFixed(2).replace(".", ",")}đ = ${(ex.phan3.length * pt3PerQ).toFixed(1).replace(".", ",")} điểm)</h3>
     <p>Học sinh nhập kết quả dạng số (dùng dấu phẩy hoặc dấu chấm đều được hệ thống chấp nhận).</p>
   </div>`;
   ex.phan3.forEach((q, i) => {
@@ -1691,53 +2037,92 @@ function updateExamProgress() {
 
 function submitExam(autoTimeUp) {
   if (eState.submitted) return;
-  if (!autoTimeUp && !confirm("Thầy/Em chắc chắn muốn nộp bài và xem điểm chi tiết ngay bây giờ?")) return;
+  if (!autoTimeUp && !confirm("Thầy/Em chắc chắn muốn nộp bài và xem tổng hợp phân tích ngay bây giờ?")) return;
 
   eState.submitted = true;
   if (examTimer) { clearInterval(examTimer); examTimer = null; }
   const elapsedSec = Math.max(1, Math.round((Date.now() - eState.startTime) / 1000));
   const ex = eState.exam;
+  const letters = ["A", "B", "C", "D"];
+  const subLetters = ["a", "b", "c", "d"];
+  const pt1PerQ = ex.diemP1 || 0.25;
+  const pt3PerQ = ex.diemP3 || (ex.phan1.length === 18 ? 0.25 : 0.5);
+  const maxS1 = Number((ex.phan1.length * pt1PerQ).toFixed(2));
+  const maxS2 = Number((ex.phan2.length * 1.0).toFixed(2));
+  const maxS3 = Number((ex.phan3.length * pt3PerQ).toFixed(2));
+
+  const analyticsItems = []; // Từng lệnh hỏi để phân tích NB/TH/VD & mạch kiến thức
+  const reviewRows = [];     // Từng câu để hiện bảng tổng hợp & nhảy tới câu sai
 
   // Chấm Phần I
   let s1 = 0, c1 = 0;
   ex.phan1.forEach((q, i) => {
     const picked = eState.ans1[i];
     const ok = picked === q.da;
-    if (ok) { s1 += 0.25; c1 += 1; }
+    if (ok) { s1 += pt1PerQ; c1 += 1; }
     for (let oi = 0; oi < 4; oi++) {
       const btn = document.getElementById(`p1_${i}_${oi}`);
       btn.disabled = true; btn.classList.remove("selected");
       if (oi === q.da) btn.classList.add("correct");
       else if (oi === picked) btn.classList.add("wrong");
     }
+    const card = document.getElementById(`exP1_${i}`);
+    card.setAttribute("data-status", ok ? "ok" : "bad");
     const dot = document.getElementById(`dot1_${i}`);
     dot.className = "nav-dot " + (ok ? "ok" : "bad");
     const fb = document.getElementById(`fbP1_${i}`);
     fb.className = "feedback-box show " + (ok ? "is-right" : "is-wrong");
-    fb.innerHTML = `<b>${ok ? "✅ Đúng (+0,25đ)" : "❌ Chưa đúng"}</b> • 💡 ${q.gt}`;
+    fb.innerHTML = `<b>${ok ? `✅ Đúng (+${pt1PerQ.toFixed(2).replace(".", ",")}đ)` : "❌ Chưa đúng"}</b> • 💡 ${q.gt}`;
+
+    analyticsItems.push({ mucDo: q.mucDo || "TH", chuDe: q.chuDe || "Kiến thức chung", ok });
+    reviewRows.push({
+      id: `exP1_${i}`, nhan: `PI – Câu ${i + 1}`, chuDe: q.chuDe || "Kiến thức chung", mucDo: q.mucDo || "TH",
+      traLoi: picked !== undefined ? `Chọn ${letters[picked]}` : "Bỏ trống",
+      dapAn: `Đáp án ${letters[q.da]}`,
+      diem: ok ? `+${pt1PerQ.toFixed(2).replace(".", ",")}` : "0",
+      status: ok ? "ok" : "bad"
+    });
   });
 
   // Chấm Phần II (Thang Bộ GDĐT: 1→0.1, 2→0.25, 3→0.5, 4→1.0)
   const tfScale = [0, 0.1, 0.25, 0.5, 1.0];
-  let s2 = 0, c2Full = 0;
+  let s2 = 0, c2Full = 0, c2SubOk = 0, c2SubTotal = 0;
   ex.phan2.forEach((q, i) => {
     let subOk = 0;
+    const wrongSubs = [];
     q.y.forEach((item, yi) => {
       const picked = eState.ans2[i][yi];
       const ok = picked === item.da;
-      if (ok) subOk += 1;
+      c2SubTotal += 1;
+      if (ok) { subOk += 1; c2SubOk += 1; }
+      else wrongSubs.push(`${subLetters[yi]}) ${item.da ? "Đ" : "S"}`);
       document.getElementById(`p2_${i}_${yi}_t`).disabled = true;
       document.getElementById(`p2_${i}_${yi}_f`).disabled = true;
       document.getElementById(`p2row_${i}_${yi}`).classList.add(ok ? "ok" : "bad");
+      analyticsItems.push({
+        mucDo: item.mucDo || (yi === 0 ? "NB" : (yi < 3 ? "TH" : "VD")),
+        chuDe: q.chuDe || "Kiến thức chung",
+        ok
+      });
     });
     const pt = tfScale[subOk];
     s2 += pt;
     if (subOk === 4) c2Full += 1;
+    const st = subOk === 4 ? "ok" : (subOk >= 1 ? "partial" : "bad");
+    document.getElementById(`exP2_${i}`).setAttribute("data-status", st);
     const dot = document.getElementById(`dot2_${i}`);
-    dot.className = "nav-dot " + (subOk === 4 ? "ok" : (subOk >= 1 ? "partial" : "bad"));
+    dot.className = "nav-dot " + st;
     const fb = document.getElementById(`fbP2_${i}`);
     fb.className = "feedback-box show " + (subOk === 4 ? "is-right" : "is-wrong");
     fb.innerHTML = `<b>Đúng ${subOk}/4 ý (+${pt.toFixed(2).replace(".", ",")}đ)</b> • 💡 ${q.gt}`;
+
+    reviewRows.push({
+      id: `exP2_${i}`, nhan: `PII – Câu ${i + 1}`, chuDe: q.chuDe || "Kiến thức chung", mucDo: "Đ/S",
+      traLoi: `Đúng ${subOk}/4 ý`,
+      dapAn: wrongSubs.length ? `Sai ý: ${wrongSubs.join(", ")}` : "Đúng cả 4 ý",
+      diem: `+${pt.toFixed(2).replace(".", ",")}`,
+      status: st
+    });
   });
 
   // Chấm Phần III
@@ -1745,20 +2130,46 @@ function submitExam(autoTimeUp) {
   ex.phan3.forEach((q, i) => {
     const inp = document.getElementById(`p3_${i}`);
     inp.disabled = true;
-    const ok = normalizeNum(eState.ans3[i]) === normalizeNum(q.da);
-    if (ok) { s3 += 0.5; c3 += 1; }
+    const rawAns = (eState.ans3[i] || "").trim();
+    const ok = normalizeNum(rawAns) === normalizeNum(q.da);
+    if (ok) { s3 += pt3PerQ; c3 += 1; }
     inp.classList.add(ok ? "ok" : "bad");
     document.getElementById(`p3AnsHint_${i}`).innerHTML = ok
       ? `<span style="color:var(--green)">✅ Đáp số đúng: ${q.da}</span>`
       : `<span style="color:var(--red)">❌ Đáp số đúng là: ${q.da}</span>`;
+    document.getElementById(`exP3_${i}`).setAttribute("data-status", ok ? "ok" : "bad");
     const dot = document.getElementById(`dot3_${i}`);
     dot.className = "nav-dot " + (ok ? "ok" : "bad");
     const fb = document.getElementById(`fbP3_${i}`);
     fb.className = "feedback-box show " + (ok ? "is-right" : "is-wrong");
-    fb.innerHTML = `<b>${ok ? "✅ Đúng (+0,50đ)" : "❌ Chưa đúng"}</b> • 💡 ${q.gt}`;
+    fb.innerHTML = `<b>${ok ? `✅ Đúng (+${pt3PerQ.toFixed(2).replace(".", ",")}đ)` : "❌ Chưa đúng"}</b> • 💡 ${q.gt}`;
+
+    analyticsItems.push({ mucDo: q.mucDo || "VD", chuDe: q.chuDe || "Kiến thức chung", ok });
+    reviewRows.push({
+      id: `exP3_${i}`, nhan: `PIII – Câu ${i + 1}`, chuDe: q.chuDe || "Kiến thức chung", mucDo: q.mucDo || "VD",
+      traLoi: rawAns || "Bỏ trống",
+      dapAn: `Đáp số: ${q.da}`,
+      diem: ok ? `+${pt3PerQ.toFixed(2).replace(".", ",")}` : "0",
+      status: ok ? "ok" : "bad"
+    });
   });
 
   const totalScore = Number((s1 + s2 + s3).toFixed(2));
+  const maxTotal = Number((maxS1 + maxS2 + maxS3).toFixed(2));
+  const totalQCount = ex.phan1.length + ex.phan2.length + ex.phan3.length;
+  const stu = getStudentInfo();
+  const { byLevel, byTopic } = computeBreakdown(analyticsItems);
+  const partStats = [
+    { label: `Phần I – Trắc nghiệm (${c1}/${ex.phan1.length} câu)`, valText: `${s1.toFixed(2).replace(".", ",")}/${maxS1.toFixed(1).replace(".", ",")}đ`, pct: Math.round((s1 / maxS1) * 100) },
+    { label: `Phần II – Đúng/Sai (${c2SubOk}/${c2SubTotal} ý)`, valText: `${s2.toFixed(2).replace(".", ",")}/${maxS2.toFixed(1).replace(".", ",")}đ`, pct: Math.round((s2 / maxS2) * 100) },
+    { label: `Phần III – Trả lời ngắn (${c3}/${ex.phan3.length} câu)`, valText: `${s3.toFixed(2).replace(".", ",")}/${maxS3.toFixed(1).replace(".", ",")}đ`, pct: Math.round((s3 / maxS3) * 100) }
+  ];
+  const coachTips = buildCoachAdvice({
+    stuName: stu.name, ratio: totalScore / maxTotal, byLevel, byTopic,
+    elapsedSec, totalQuestions: totalQCount, maxTimeMin: ex.thoiGianPhut, partStats
+  });
+  const needFixRows = reviewRows.filter(r => r.status !== "ok");
+
   document.getElementById("btnSubmitExam").style.display = "none";
   document.getElementById("btnSubmitExamSide").style.display = "none";
 
@@ -1775,17 +2186,79 @@ function submitExam(autoTimeUp) {
       <h2 style="color:var(--navy); font-size:22px;">KẾT QUẢ ${ex.ten.toUpperCase()}</h2>
       <div class="rank-pill">${rank}</div>
       <div class="stats-grid">
-        <div class="stat-box"><div class="stat-val" style="color:var(--red);">${totalScore.toFixed(2).replace(".", ",")} / 10</div><div class="stat-lbl">TỔNG ĐIỂM</div></div>
-        <div class="stat-box"><div class="stat-val">${s1.toFixed(2).replace(".", ",")} / 3,0</div><div class="stat-lbl">Phần I (${c1}/${ex.phan1.length} câu)</div></div>
-        <div class="stat-box"><div class="stat-val">${s2.toFixed(2).replace(".", ",")} / 4,0</div><div class="stat-lbl">Phần II (trọn ${c2Full}/${ex.phan2.length})</div></div>
-        <div class="stat-box"><div class="stat-val">${s3.toFixed(2).replace(".", ",")} / 3,0</div><div class="stat-lbl">Phần III (${c3}/${ex.phan3.length} câu)</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--red);">${totalScore.toFixed(2).replace(".", ",")} / ${maxTotal.toFixed(0)}</div><div class="stat-lbl">TỔNG ĐIỂM</div></div>
+        <div class="stat-box"><div class="stat-val">${s1.toFixed(2).replace(".", ",")} / ${maxS1.toFixed(1).replace(".", ",")}</div><div class="stat-lbl">Phần I (${c1}/${ex.phan1.length} câu)</div></div>
+        <div class="stat-box"><div class="stat-val">${s2.toFixed(2).replace(".", ",")} / ${maxS2.toFixed(1).replace(".", ",")}</div><div class="stat-lbl">Phần II (trọn ${c2Full}/${ex.phan2.length})</div></div>
+        <div class="stat-box"><div class="stat-val">${s3.toFixed(2).replace(".", ",")} / ${maxS3.toFixed(1).replace(".", ",")}</div><div class="stat-lbl">Phần III (${c3}/${ex.phan3.length} câu)</div></div>
       </div>
-      <div style="margin-bottom:10px; font-size:13.5px; color:var(--muted);">⏱️ Thời gian làm bài: <b>${formatSec(elapsedSec)}</b> • Kéo xuống dưới để xem lời giải chi tiết từng câu.</div>
+      <div style="margin-bottom:10px; font-size:13.5px; color:var(--muted);">👤 <b>${stu.name}</b> (${stu.cls}) • ⏱️ Thời gian: <b>${formatSec(elapsedSec)}</b> / ${ex.thoiGianPhut}:00</div>
       <div id="examSyncStatus" class="sync-banner sync-local"></div>
       <div style="margin-top:14px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-teal" onclick="window.print()">🖨️ In / Lưu PDF báo cáo</button>
         <button class="btn btn-primary" onclick="startExam(${eState.examIdx})">🔄 Làm lại đề này</button>
         <button class="btn btn-outline" onclick="goHome()">🏠 Về Trang chủ</button>
       </div>
+    </div>
+
+    <div class="analytics-panel">
+      <div class="analytics-head">
+        <h3>📊 Tổng hợp & Phân tích bài làm chi tiết</h3>
+        <span class="analytics-meta">Tổng lệnh hỏi đã chẩn đoán: ${analyticsItems.length} lệnh • Đúng ${analyticsItems.filter(x => x.ok).length}/${analyticsItems.length} (${Math.round((analyticsItems.filter(x => x.ok).length / analyticsItems.length) * 100)}%)</span>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="an-card">
+          <h4>📑 Hiệu quả theo 3 phần đề thi</h4>
+          ${renderBarList(partStats)}
+        </div>
+        <div class="an-card">
+          <h4>🎯 Theo mức độ nhận thức</h4>
+          ${renderBarList(byLevel)}
+        </div>
+        <div class="an-card">
+          <h4>🧩 Theo mạch kiến thức</h4>
+          ${renderBarList(byTopic)}
+        </div>
+      </div>
+
+      ${buildStrengthWeaknessHtml(byTopic)}
+
+      <div class="coach-box">
+        <h4>🧭 Nhận xét sư phạm & Lộ trình khắc phục cá nhân hóa</h4>
+        <ul>${coachTips.map(t => `<li>${t}</li>`).join("")}</ul>
+      </div>
+
+      <div class="filter-bar">
+        <strong style="font-size:14px; color:var(--navy);">
+          ${needFixRows.length ? `🔎 Danh sách ${needFixRows.length} câu sai / chưa trọn điểm cần chữa ngay` : "🎉 Xuất sắc! Em làm đúng trọn vẹn 100% câu hỏi trong đề!"}
+        </strong>
+        <div class="filter-group">
+          <button class="filter-pill active" id="btnExamFilterAll" onclick="filterExamReview(false)">📋 Hiện toàn bộ đề (${totalQCount})</button>
+          <button class="filter-pill" id="btnExamFilterWrong" onclick="filterExamReview(true)">🎯 Chỉ lọc câu cần chữa (${needFixRows.length})</button>
+        </div>
+      </div>
+
+      ${needFixRows.length ? `
+      <div class="review-table-wrap">
+        <table class="review-table">
+          <thead>
+            <tr><th>Câu</th><th>Mạch kiến thức</th><th>Mức</th><th>Bài làm của em</th><th>Đáp án / Lưu ý</th><th>Điểm</th><th>Xem giải</th></tr>
+          </thead>
+          <tbody>
+            ${needFixRows.map(r => `
+              <tr class="${r.status === "partial" ? "row-partial" : "row-bad"}">
+                <td><b>${r.nhan}</b></td>
+                <td>${r.chuDe}</td>
+                <td><span class="tag tag-blue">${r.mucDo}</span></td>
+                <td>${r.traLoi}</td>
+                <td>${r.dapAn}</td>
+                <td><span class="status-pill ${r.status === "partial" ? "st-partial" : "st-bad"}">${r.diem}đ</span></td>
+                <td><button class="jump-link" onclick="jumpToExamCard('${r.id}')">Xem lời giải ↘</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>` : ""}
     </div>
   `;
 
@@ -1793,15 +2266,16 @@ function submitExam(autoTimeUp) {
   playTone("win");
   if (totalScore >= 8) launchConfetti();
 
-  const stu = getStudentInfo();
+  const lvSummary = byLevel.map(x => `${x.key}:${x.ok}/${x.total}`).join(", ");
+  const weakSummary = byTopic.filter(t => t.pct < 65).map(t => t.label).join("; ") || "Không có";
   const payload = {
     hoTen: stu.name,
     lop: stu.cls,
     cheDo: "Luyện đề 3 phần",
     tenBai: ex.ten,
     diemSo: totalScore,
-    diemHienThi: `${totalScore.toFixed(2).replace(".", ",")}/10 điểm`,
-    chiTiet: `PI: ${s1.toFixed(2)} (${c1}/${ex.phan1.length}) | PII: ${s2.toFixed(2)} | PIII: ${s3.toFixed(2)} (${c3}/${ex.phan3.length})`,
+    diemHienThi: `${totalScore.toFixed(2).replace(".", ",")}/${maxTotal.toFixed(0)} điểm`,
+    chiTiet: `PI:${s1.toFixed(2)} | PII:${s2.toFixed(2)} | PIII:${s3.toFixed(2)} | ${lvSummary} | Mạch yếu: ${weakSummary}`,
     thoiGian: formatSec(elapsedSec),
     ngayGio: new Date().toLocaleString("vi-VN")
   };
