@@ -72,8 +72,21 @@
     <p>Chương trình GDPT 2018 • Tự luyện thông minh • Chấm điểm tự động</p>
   </header>
   <div class="toolbar">
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; width:100%; padding-bottom:10px; border-bottom:1px dashed #cbd5e1;">
+      <span style="font-size:13.5px; font-weight:700; color:var(--navy);">👤 Khai báo tên để mở khóa đề em đã làm:</span>
+      <input id="idxName" class="search-inp" style="min-width:210px;" type="text" placeholder="Nhập đúng Họ và tên của em..." oninput="onStudentChange()">
+      <select id="idxClass" class="search-inp" style="min-width:110px;" onchange="onStudentChange()">
+        <option value="12A1">12A1</option><option value="12A2">12A2</option><option value="12A3">12A3</option><option value="12A4">12A4</option>
+        <option value="12A5">12A5</option><option value="12A6">12A6</option><option value="12A7">12A7</option><option value="12A8">12A8</option>
+        <option value="11A1">11A1</option><option value="11A2">11A2</option><option value="11A3">11A3</option><option value="11A4">11A4</option>
+        <option value="10A1">10A1</option><option value="10A2">10A2</option><option value="10A3">10A3</option><option value="10A4">10A4</option>
+        <option value="Khác">Lớp khác</option>
+      </select>
+      <span id="idxUnlockStatus" style="font-size:13px; font-weight:700; color:#0e7490;"></span>
+    </div>
     <div class="tabs" id="lopTabs">
       <button class="tab-btn active" onclick="setLop('ALL', this)">Tất cả</button>
+      <button class="tab-btn" onclick="setLop('DONE', this)">🔓 Đề em đã làm</button>
       <button class="tab-btn" onclick="setLop('Lop_12', this)">Hóa học 12</button>
       <button class="tab-btn" onclick="setLop('Lop_11', this)">Hóa học 11</button>
       <button class="tab-btn" onclick="setLop('Lop_10', this)">Hóa học 10</button>
@@ -84,8 +97,44 @@
   <footer>HÓA HỌC THẦY THẮNG • Trường THPT số 1 Bảo Thắng • Hệ thống Cổng Luyện Đề Tự Động</footer>
 </div>
 <script>
-const ITEMS = [{"href": "Lop_12/32_Bai_24_Nguyen_to_nhom_IA.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA", "ten": "Bài 24. Nguyên tố nhóm IA", "so_cau": 28, "thoi_gian": 50, "hienThi": true, "linkRieng": false}, {"href": "Lop_12/Bai_25_Nguyen_to_nhom_IIA.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA (Kèm 4 sơ đồ SVG)", "ten": "Bài 25. Nguyên tố nhóm IIA", "so_cau": 28, "thoi_gian": 50, "hienThi": true, "linkRieng": false}];
+const ITEMS = [{"href": "Lop_12/32_Bai_24_Nguyen_to_nhom_IA.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 7: NGUYÊN TỐ NHÓM IA VÀ NHÓM IIA", "ten": "ĐỀ ÔN TẬP: BÀI 24. NGUYÊN TỐ NHÓM IA", "so_cau": 28, "thoi_gian": 50, "hienThi": true, "linkRieng": false, "coMatKhau": false}, {"href": "Lop_12/Bai_25_Nguyen_to_nhom_IIA.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA (Kèm 4 sơ đồ SVG)", "ten": "Bài 25. Nguyên tố nhóm IIA", "so_cau": 28, "thoi_gian": 50, "hienThi": true, "linkRieng": false}];
+const STORAGE_INFO_KEY = "hoahoc_thaythang_student";
+const STORAGE_COMPLETED_KEY = "hoahoc_thaythang_completed";
 let activeLop = "ALL";
+
+function normStudentKey(name, cls) {
+  const cleanName = String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+  const cleanCls = String(cls || "").trim().toLowerCase();
+  return cleanName ? `${cleanName}|${cleanCls}` : "";
+}
+function getMyCompleted() {
+  try {
+    const name = document.getElementById("idxName").value.trim();
+    const cls = document.getElementById("idxClass").value;
+    const key = normStudentKey(name, cls);
+    if (!key) return {};
+    const map = JSON.parse(localStorage.getItem(STORAGE_COMPLETED_KEY) || "{}");
+    return map[key] || {};
+  } catch (e) { return {}; }
+}
+function loadStudentBar() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_INFO_KEY) || "{}");
+    if (saved.name) document.getElementById("idxName").value = saved.name;
+    if (saved.cls && [...document.getElementById("idxClass").options].some(o => o.value === saved.cls)) {
+      document.getElementById("idxClass").value = saved.cls;
+    }
+  } catch (e) {}
+}
+function onStudentChange() {
+  try {
+    localStorage.setItem(STORAGE_INFO_KEY, JSON.stringify({
+      name: document.getElementById("idxName").value.trim(),
+      cls: document.getElementById("idxClass").value
+    }));
+  } catch (e) {}
+  renderList();
+}
 function setLop(lop, btn) {
   activeLop = lop;
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -94,31 +143,67 @@ function setLop(lop, btn) {
 }
 function renderList() {
   const kw = (document.getElementById("searchBox").value || "").trim().toLowerCase();
-  const filtered = ITEMS.filter(it => {
-    if (activeLop !== "ALL" && it.lop !== activeLop) return false;
-    if (kw && !(it.ten.toLowerCase().includes(kw) || it.chuong.toLowerCase().includes(kw))) return false;
+  const myDone = getMyCompleted();
+  const doneCount = Object.keys(myDone).length;
+  const stEl = document.getElementById("idxUnlockStatus");
+  const curName = document.getElementById("idxName").value.trim();
+  if (!curName) {
+    stEl.textContent = "ℹ️ Nhập đúng Họ tên + Lớp để xem các đề em đã mở khóa.";
+  } else if (doneCount > 0) {
+    stEl.textContent = `🔓 ${curName} đã hoàn thành ${doneCount} đề (tự do làm lại không cần mật khẩu)`;
+  } else {
+    stEl.textContent = `Chưa ghi nhận đề đã hoàn thành nào cho ${curName}.`;
+  }
+
+  // Gộp danh sách công khai + các đề cá nhân (kể cả link riêng/có mật khẩu) mà đúng học sinh này đã làm
+  const mergedMap = new Map();
+  ITEMS.forEach(it => mergedMap.set(it.href, { ...it }));
+  Object.entries(myDone).forEach(([href, rec]) => {
+    if (!mergedMap.has(href)) {
+      mergedMap.set(href, { ...rec, href, isUnlockedPrivate: true });
+    }
+  });
+  const allList = Array.from(mergedMap.values());
+
+  const filtered = allList.filter(it => {
+    const rec = myDone[it.href];
+    if (activeLop === "DONE" && !rec) return false;
+    if (activeLop !== "ALL" && activeLop !== "DONE" && it.lop !== activeLop) return false;
+    if (kw && !(it.ten.toLowerCase().includes(kw) || (it.chuong || "").toLowerCase().includes(kw))) return false;
     return true;
   });
   const grid = document.getElementById("cardsGrid");
   if (!filtered.length) {
-    grid.innerHTML = `<div class="empty">Chưa có bài học phù hợp bộ lọc hiện tại.</div>`;
+    grid.innerHTML = `<div class="empty">${activeLop === "DONE" ? "Chưa có đề nào được mở khóa cho Họ tên & Lớp đang nhập." : "Chưa có bài học phù hợp bộ lọc hiện tại."}</div>`;
     return;
   }
-  grid.innerHTML = filtered.map(it => `
-    <div class="card">
-      <div>
-        <div class="badges">
-          <span class="badge b-lop">${it.lop_label}</span>
-          <span class="badge b-cnt">📝 ${it.so_cau} câu</span>
-          <span class="badge b-time">⏱️ ${it.thoi_gian} phút</span>
+  grid.innerHTML = filtered.map(it => {
+    const rec = myDone[it.href];
+    let statusBadge = "";
+    if (rec) {
+      statusBadge = `<span class="badge" style="background:#dcfce7;color:#166534;">🔓 Đã làm • Cao nhất: ${Number(rec.bestScore || 0).toFixed(2).replace(".", ",")}/10</span>`;
+    } else if (it.coMatKhau) {
+      statusBadge = `<span class="badge" style="background:#ffedd5;color:#c2410c;">🔒 Cần mật khẩu lần đầu</span>`;
+    }
+    const btnText = rec ? "🔄 Tự do làm lại (Không cần mật khẩu)" : "🚀 Vào học &amp; Luyện đề";
+    return `
+      <div class="card">
+        <div>
+          <div class="badges">
+            <span class="badge b-lop">${it.lop_label}</span>
+            <span class="badge b-cnt">📝 ${it.so_cau} câu</span>
+            <span class="badge b-time">⏱️ ${it.thoi_gian} phút</span>
+            ${statusBadge}
+          </div>
+          <h3>${it.ten}</h3>
+          <p>${it.chuong || ""}</p>
         </div>
-        <h3>${it.ten}</h3>
-        <p>${it.chuong}</p>
+        <a class="open-btn" href="${it.href}">${btnText}</a>
       </div>
-      <a class="open-btn" href="${it.href}">🚀 Vào học &amp; Luyện đề</a>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
+loadStudentBar();
 renderList();
 </script>
 </body>

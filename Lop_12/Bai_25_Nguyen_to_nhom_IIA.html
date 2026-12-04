@@ -1320,8 +1320,9 @@ function shuffleArr(arr) {
 /* ============================================================================
    6. LƯU THÔNG TIN HS & ĐỒNG BỘ GOOGLE SHEET
    ============================================================================ */
-const STORAGE_INFO_KEY = "hoa12_b25_student_info";
+const STORAGE_INFO_KEY = "hoahoc_thaythang_student";
 const STORAGE_HIST_KEY = "hoa12_b25_history";
+const STORAGE_COMPLETED_KEY = "hoahoc_thaythang_completed";
 
 function loadStudentInfo() {
   try {
@@ -1732,6 +1733,26 @@ function showGameResult() {
   launchConfetti();
 
   const stu = getStudentInfo();
+  try {
+    const cleanName = String(stu.name || "").trim().replace(/\s+/g, " ").toLowerCase();
+    const cleanCls = String(stu.cls || "").trim().toLowerCase();
+    if (cleanName && !cleanName.includes("chưa nhập tên")) {
+      const key = `${cleanName}|${cleanCls}`;
+      const map = JSON.parse(localStorage.getItem(STORAGE_COMPLETED_KEY) || "{}");
+      if (!map[key]) map[key] = {};
+      const href = "Lop_12/Bai_25_Nguyen_to_nhom_IIA.html";
+      const prev = map[key][href] || { attempts: 0, bestScore: 0 };
+      map[key][href] = {
+        href, lop: "Lop_12", lop_label: "Hóa học 12",
+        chuong: "Chương 7 • Nguyên tố nhóm IA và nhóm IIA (Kèm 4 sơ đồ SVG)",
+        ten: "Bài 25. Nguyên tố nhóm IIA", so_cau: 28, thoi_gian: 50,
+        attempts: (prev.attempts || 0) + 1,
+        bestScore: Math.max(prev.bestScore || 0, Number(totalScore || 0)),
+        lastAt: new Date().toLocaleString("vi-VN")
+      };
+      localStorage.setItem(STORAGE_COMPLETED_KEY, JSON.stringify(map));
+    }
+  } catch (e) {}
   const payload = {
     hoTen: stu.name,
     lop: stu.cls,
@@ -2033,6 +2054,26 @@ function submitExam(autoTimeUp) {
   if (totalScore >= 8) launchConfetti();
 
   const stu = getStudentInfo();
+  try {
+    const cleanName = String(stu.name || "").trim().replace(/\s+/g, " ").toLowerCase();
+    const cleanCls = String(stu.cls || "").trim().toLowerCase();
+    if (cleanName && !cleanName.includes("chưa nhập tên")) {
+      const key = `${cleanName}|${cleanCls}`;
+      const map = JSON.parse(localStorage.getItem(STORAGE_COMPLETED_KEY) || "{}");
+      if (!map[key]) map[key] = {};
+      const href = "Lop_12/Bai_25_Nguyen_to_nhom_IIA.html";
+      const prev = map[key][href] || { attempts: 0, bestScore: 0 };
+      map[key][href] = {
+        href, lop: "Lop_12", lop_label: "Hóa học 12",
+        chuong: "Chương 7 • Nguyên tố nhóm IA và nhóm IIA (Kèm 4 sơ đồ SVG)",
+        ten: "Bài 25. Nguyên tố nhóm IIA", so_cau: 28, thoi_gian: 50,
+        attempts: (prev.attempts || 0) + 1,
+        bestScore: Math.max(prev.bestScore || 0, Number(totalScore || 0)),
+        lastAt: new Date().toLocaleString("vi-VN")
+      };
+      localStorage.setItem(STORAGE_COMPLETED_KEY, JSON.stringify(map));
+    }
+  } catch (e) {}
   const payload = {
     hoTen: stu.name,
     lop: stu.cls,
