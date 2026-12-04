@@ -1,9 +1,9 @@
 /**
- * GOOGLE APPS SCRIPT – THU ĐIỂM TỰ ĐỘNG TỪ CỔNG HỌC TẬP & LUYỆN ĐỀ HÓA HỌC 10
- * GV: Nguyễn Văn Thắng – Trường THPT số 1 Bảo Thắng
+ * GOOGLE APPS SCRIPT PRO – THU ĐIỂM & PHÂN TÍCH LỚP TỰ ĐỘNG
+ * HÓA HỌC THẦY THẮNG • Trường THPT số 1 Bảo Thắng
  *
- * CÁCH CÀI ĐẶT (2 PHÚT):
- * 1. Tạo 1 Google Sheet mới (ví dụ: "Bang_Diem_Hoa_10_KNTT").
+ * CÁCH CÀI ĐẶT (2 PHÚT – LÀM 1 LẦN DÙNG CẢ NĂM):
+ * 1. Tạo 1 Google Sheet mới (ví dụ: "Bang_Diem_Hoa_Hoc_Thay_Thang").
  * 2. Vào menu: Tiện ích mở rộng (Extensions) → Apps Script.
  * 3. Xóa mã mặc định, dán toàn bộ đoạn mã này vào → Bấm Lưu (Ctrl + S).
  * 4. Bấm "Triển khai" (Deploy) → "Tạo triển khai mới" (New deployment):
@@ -11,7 +11,7 @@
  *    - Thực thi với tư cách: Tôi (Me)
  *    - Người có quyền truy cập: Bất kỳ ai (Anyone)
  * 5. Bấm Triển khai → Cấp quyền → Sao chép "URL ứng dụng web" (kết thúc bằng /exec).
- * 6. Dán URL đó vào dòng `const GOOGLE_SHEET_WEBAPP_URL = "..."` trong tệp HTML.
+ * 6. Dán URL đó vào "google_sheet_webapp_url" trong file web_config.json rồi chạy dong_bo_web_github.ps1.
  */
 
 function doPost(e) {
@@ -22,20 +22,22 @@ function doPost(e) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = ss.getSheetByName("KetQua") || ss.insertSheet("KetQua");
 
-    // Tự động tạo dòng tiêu đề nếu trang tính đang trống
     if (sheet.getLastRow() === 0) {
       sheet.appendRow([
-        "Thời gian ghi nhận",
+        "Thời gian nộp",
         "Họ và tên",
         "Lớp",
         "Chế độ",
         "Tên bài / Đề luyện",
-        "Điểm (thang 10)",
-        "Kết quả hiển thị",
-        "Chi tiết từng phần",
+        "Tổng điểm",
+        "Điểm P.I",
+        "Điểm P.II",
+        "Điểm P.III",
+        "Chi tiết",
+        "Các câu làm sai",
         "Thời gian làm"
       ]);
-      sheet.getRange(1, 1, 1, 9)
+      sheet.getRange(1, 1, 1, 12)
         .setFontWeight("bold")
         .setBackground("#0f294a")
         .setFontColor("#ffffff");
@@ -51,9 +53,12 @@ function doPost(e) {
       data.lop || "",
       data.cheDo || "",
       data.tenBai || "",
-      data.diemSo !== undefined ? data.diemSo : "",
-      data.diemHienThi || "",
+      data.diemSo !== undefined ? Number(data.diemSo) : "",
+      data.diemP1 !== undefined ? Number(data.diemP1) : "",
+      data.diemP2 !== undefined ? Number(data.diemP2) : "",
+      data.diemP3 !== undefined ? Number(data.diemP3) : "",
       data.chiTiet || "",
+      data.cauSai || "",
       data.thoiGian || ""
     ]);
 
@@ -69,8 +74,51 @@ function doPost(e) {
   }
 }
 
-function doGet() {
-  return ContentService
-    .createTextOutput("Web App thu điểm Hóa học 10 đang hoạt động bình thường!")
-    .setMimeType(ContentService.MimeType.TEXT);
+/**
+ * API đọc dữ liệu tổng hợp & phân tích cho Dashboard Giáo viên (thong_ke_gv.html)
+ * Hỗ trợ: ?action=summary
+ */
+function doGet(e) {
+  try {
+    var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : "status";
+    if (action !== "summary") {
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "ok", message: "Web App thu điểm & phân tích Hóa học Thầy Thắng đang hoạt động!" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName("KetQua");
+    if (!sheet || sheet.getLastRow() <= 1) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "ok", rows: [] }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var values = sheet.getRange(2, 1, sheet.getLastRow() - 1, 12).getValues();
+    var rows = values.map(function (r) {
+      return {
+        ngayGio: r[0] ? Utilities.formatDate(new Date(r[0]), Session.getScriptTimeZone(), "dd/MM/yyyy HH:mm") : "",
+        hoTen: String(r[1] || ""),
+        lop: String(r[2] || ""),
+        cheDo: String(r[3] || ""),
+        tenBai: String(r[4] || ""),
+        diemSo: Number(r[5] || 0),
+        diemP1: r[6] !== "" ? Number(r[6]) : null,
+        diemP2: r[7] !== "" ? Number(r[7]) : null,
+        diemP3: r[8] !== "" ? Number(r[8]) : null,
+        chiTiet: String(r[9] || ""),
+        cauSai: String(r[10] || ""),
+        thoiGian: String(r[11] || "")
+      };
+    });
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "ok", rows: rows }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
 }

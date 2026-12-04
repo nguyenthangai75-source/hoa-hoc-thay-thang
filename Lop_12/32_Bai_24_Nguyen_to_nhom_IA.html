@@ -29,8 +29,15 @@
   .content { padding: 24px 36px; flex: 1; }
   .topbar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 14px 20px; background: linear-gradient(90deg, #0f294a 0%, #1e3a8a 60%, #0e7490 100%); color: #fff;
+    padding: 16px 32px;
+    background: linear-gradient(105deg, #0f172a 0%, #1e1b4b 52%, #0e7490 100%);
+    color: #fff; position: relative; overflow: hidden;
   }
+  .topbar::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.14;
+    background-image: radial-gradient(circle at 88% 30%, #38bdf8 0%, transparent 45%), radial-gradient(circle at 12% 80%, #a855f7 0%, transparent 40%);
+  }
+  .brand, .top-actions { position: relative; z-index: 1; }
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand-badge {
     width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.16);
@@ -90,9 +97,10 @@
     border: none; border-radius: 13px; padding: 11px 18px; font-size: 14.5px; font-weight: 700;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit;
   }
-  .btn-orange { background: var(--orange); color: #fff; box-shadow: 0 4px 0 #c2410c; }
-  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 0 #1e40af; }
-  .btn-teal { background: var(--teal); color: #fff; box-shadow: 0 4px 0 #155e75; }
+  .btn-orange { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; box-shadow: 0 4px 12px rgba(249,115,22,0.28); }
+  .btn-primary { background: linear-gradient(135deg, #4f46e5, #0284c7); color: #fff; box-shadow: 0 4px 12px rgba(79,70,229,0.28); }
+  .btn-teal { background: linear-gradient(135deg, #0d9488, #0e7490); color: #fff; box-shadow: 0 4px 12px rgba(13,148,136,0.28); }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.05); }
   .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
   .history-box { margin-top: 18px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 16px; padding: 14px 16px; }
@@ -728,9 +736,10 @@ function submitExam(autoTimeUp) {
   const elapsedSec = Math.max(1, Math.round((Date.now() - eState.startTime) / 1000)), ex = eState.exam;
   const p1W = ex.diemP1 || 0.25, p3W = ex.diemP3 || 0.25;
   let s1 = 0, c1 = 0, s2 = 0, c2Full = 0, s3 = 0, c3 = 0;
+  const wrongList = [];
   ex.phan1.forEach((q, i) => {
     const picked = eState.ans1[i], ok = picked === q.da;
-    if (ok) { s1 += p1W; c1 += 1; }
+    if (ok) { s1 += p1W; c1 += 1; } else { wrongList.push(`I.${i + 1}`); }
     for (let oi = 0; oi < 4; oi++) {
       const btn = document.getElementById(`p1_${i}_${oi}`); btn.disabled = true; btn.classList.remove("selected");
       if (oi === q.da) btn.classList.add("correct"); else if (oi === picked) btn.classList.add("wrong");
@@ -740,10 +749,12 @@ function submitExam(autoTimeUp) {
     fb.innerHTML = `<b>${ok ? `✅ Đúng (+${p1W.toFixed(2).replace(".", ",")}đ)` : "❌ Chưa đúng"}</b> • 💡 ${q.gt}`;
   });
   const tfScale = [0, 0.1, 0.25, 0.5, 1.0];
+  const subLetters = ["a", "b", "c", "d"];
   ex.phan2.forEach((q, i) => {
     let subOk = 0;
     q.y.forEach((item, yi) => {
-      const ok = eState.ans2[i][yi] === item.da; if (ok) subOk += 1;
+      const ok = eState.ans2[i][yi] === item.da;
+      if (ok) subOk += 1; else wrongList.push(`II.${i + 1}${subLetters[yi]}`);
       document.getElementById(`p2_${i}_${yi}_t`).disabled = true; document.getElementById(`p2_${i}_${yi}_f`).disabled = true;
       document.getElementById(`p2row_${i}_${yi}`).classList.add(ok ? "ok" : "bad");
     });
@@ -755,7 +766,7 @@ function submitExam(autoTimeUp) {
   ex.phan3.forEach((q, i) => {
     const inp = document.getElementById(`p3_${i}`); inp.disabled = true;
     const ok = normalizeNum(eState.ans3[i]) === normalizeNum(q.da);
-    if (ok) { s3 += p3W; c3 += 1; }
+    if (ok) { s3 += p3W; c3 += 1; } else { wrongList.push(`III.${i + 1}`); }
     inp.classList.add(ok ? "ok" : "bad");
     document.getElementById(`p3AnsHint_${i}`).innerHTML = ok ? `<span style="color:var(--green)">✅ Đáp số đúng: ${q.da}</span>` : `<span style="color:var(--red)">❌ Đáp số đúng: ${q.da}</span>`;
     document.getElementById(`dot3_${i}`).className = "nav-dot " + (ok ? "ok" : "bad");
@@ -793,9 +804,14 @@ function submitExam(autoTimeUp) {
   markStudentCompleted(stu.name, stu.cls, totalScore);
   updateAccessGateUI();
   sendToGoogleSheet({
-    hoTen: stu.name, lop: stu.cls, cheDo: "Luyện đề 3 phần", tenBai: ex.ten, diemSo: totalScore,
+    hoTen: stu.name, lop: stu.cls, cheDo: "Luyện đề 3 phần", tenBai: ex.ten,
+    diemSo: totalScore,
+    diemP1: Number(s1.toFixed(2)),
+    diemP2: Number(s2.toFixed(2)),
+    diemP3: Number(s3.toFixed(2)),
     diemHienThi: `${totalScore.toFixed(2).replace(".", ",")}/10 điểm`,
     chiTiet: `PI: ${s1.toFixed(2)} (${c1}/${ex.phan1.length}) | PII: ${s2.toFixed(2)} | PIII: ${s3.toFixed(2)} (${c3}/${ex.phan3.length})`,
+    cauSai: wrongList.join(", "),
     thoiGian: formatSec(elapsedSec), ngayGio: new Date().toLocaleString("vi-VN")
   }, "examSyncStatus");
 }

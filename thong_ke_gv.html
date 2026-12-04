@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bảng Phân Tích Kết Quả Lớp | Hóa học Thầy Thắng</title>
+<style>
+  :root {
+    --navy: #0f172a; --indigo: #4f46e5; --teal: #0d9488; --sky: #0284c7;
+    --green: #16a34a; --amber: #d97706; --red: #dc2626; --muted: #64748b;
+    --border: #e2e8f0; --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f1f5f9; color: var(--navy); min-height: 100vh; font-size: 15.5px; line-height: 1.55;
+  }
+  .topbar {
+    background: linear-gradient(100deg, #0f172a 0%, #1e1b4b 50%, #0f766e 100%);
+    color: #fff; padding: 18px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .topbar h1 { font-size: 21px; font-weight: 800; }
+  .topbar p { font-size: 13px; opacity: 0.88; }
+  .wrap { padding: 24px 32px; width: 100%; }
+  .bar {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.05);
+  }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .field input, .field select {
+    padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-family: inherit; background: #fff;
+  }
+  .btn {
+    border: none; border-radius: 11px; padding: 10px 16px; font-weight: 700; font-size: 14px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
+  }
+  .btn-primary { background: linear-gradient(135deg, #4f46e5, #0284c7); color: #fff; }
+  .btn-teal { background: #0d9488; color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid #cbd5e1; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.04); border-top: 4px solid var(--indigo);
+  }
+  .kpi.k2 { border-top-color: var(--teal); }
+  .kpi.k3 { border-top-color: var(--green); }
+  .kpi.k4 { border-top-color: var(--amber); }
+  .kpi-val { font-size: 28px; font-weight: 900; color: var(--navy); margin: 4px 0; }
+  .kpi-lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.04);
+  }
+  .panel h3 { font-size: 16.5px; margin-bottom: 14px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 64px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13.5px; font-weight: 600; }
+  .bar-track { height: 22px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: #f8fafc; color: var(--navy); text-align: left; padding: 11px 12px; border-bottom: 2px solid var(--border); font-weight: 800; }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: #f8fafc; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .p-gioi { background: #dcfce7; color: #166534; }
+  .p-kha { background: #dbeafe; color: #1d4ed8; }
+  .p-dat { background: #fef3c7; color: #92400e; }
+  .p-yeu { background: #fee2e2; color: #991b1b; }
+  .notice { padding: 12px 16px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; font-size: 14px; margin-bottom: 16px; }
+  @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } .wrap { padding: 14px; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>📊 BẢNG TỔNG HỢP &amp; PHÂN TÍCH KẾT QUẢ LỚP</h1>
+    <p>HÓA HỌC THẦY THẮNG • Trường THPT số 1 Bảo Thắng • Tự động cập nhật ngay khi học sinh nộp bài</p>
+  </div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <a class="btn btn-outline" href="index.html" style="text-decoration:none;">🏠 Về Cổng học sinh</a>
+    <button class="btn btn-teal" onclick="exportCSV()">⬇️ Xuất Excel (CSV)</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="statusNotice" class="notice">ℹ️ Dán link <b>Google Sheet Web App (/exec)</b> bên dưới (hoặc điền sẵn trong <code>web_config.json</code>) rồi bấm <b>Tải &amp; Phân tích ngay</b>.</div>
+
+  <div class="bar">
+    <div class="field" style="flex:1; min-width:280px;">
+      <label>🔗 Link Google Sheet Web App (/exec)</label>
+      <input id="inpApiUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+    <div class="field">
+      <label>🏫 Lọc theo Lớp</label>
+      <select id="selClass" onchange="renderDashboard()"><option value="ALL">Tất cả các lớp</option></select>
+    </div>
+    <div class="field">
+      <label>📝 Lọc theo Đề / Bài</label>
+      <select id="selExam" onchange="renderDashboard()"><option value="ALL">Tất cả các đề</option></select>
+    </div>
+    <button class="btn btn-primary" onclick="fetchData()">🔄 Tải &amp; Phân tích ngay</button>
+    <button class="btn btn-outline" id="btnAuto" onclick="toggleAuto()">⏱️ Tự cập nhật 15s: Tắt</button>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lbl">👥 SỐ BÀI ĐÃ NỘP</div><div class="kpi-val" id="kCount">0</div></div>
+    <div class="kpi k2"><div class="kpi-lbl">📈 ĐIỂM TRUNG BÌNH</div><div class="kpi-val" id="kAvg">0,00</div></div>
+    <div class="kpi k3"><div class="kpi-lbl">🏆 CAO NHẤT / THẤP NHẤT</div><div class="kpi-val" id="kMinMax">0 / 0</div></div>
+    <div class="kpi k4"><div class="kpi-lbl">🌟 TỶ LỆ KHÁ – GIỎI (≥ 6,5)</div><div class="kpi-val" id="kGood">0%</div></div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="panel">
+      <h3>📊 Phổ điểm phân loại năng lực</h3>
+      <div id="distChart"></div>
+    </div>
+    <div class="panel">
+      <h3>🎯 Top câu hỏi lớp sai nhiều nhất (Ưu tiên chữa trước)</h3>
+      <div id="wrongChart"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>📋 Bảng xếp hạng chi tiết học sinh <span id="tblSub" style="font-size:13px; color:var(--muted); font-weight:600;"></span></h3>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Họ và tên</th><th>Lớp</th><th>Tên đề</th><th>Tổng điểm</th><th>P.I / P.II / P.III</th><th>Câu làm sai</th><th>Thời gian</th><th>Nộp lúc</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyRows"><tr><td colspan="9" style="text-align:center; color:var(--muted); padding:28px;">Chưa có dữ liệu. Bấm "Tải &amp; Phân tích ngay" sau khi gắn link Google Sheet.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script>
+const DEFAULT_SHEET_URL = "";
+let ALL_ROWS = [];
+let autoTimer = null;
+
+function init() {
+  const saved = localStorage.getItem("gv_sheet_url") || DEFAULT_SHEET_URL;
+  if (saved) {
+    document.getElementById("inpApiUrl").value = saved;
+    fetchData();
+  }
+}
+
+async function fetchData() {
+  const url = document.getElementById("inpApiUrl").value.trim();
+  const notice = document.getElementById("statusNotice");
+  if (!url.startsWith("https://")) {
+    notice.textContent = "⚠️ Vui lòng dán đúng link Google Sheet Apps Script (bắt đầu bằng https://script.google.com/.../exec).";
+    return;
+  }
+  localStorage.setItem("gv_sheet_url", url);
+  notice.textContent = "⏳ Đang tải dữ liệu nộp bài mới nhất từ Google Sheet...";
+  try {
+    const sep = url.includes("?") ? "&" : "?";
+    const res = await fetch(url + sep + "action=summary");
+    const data = await res.json();
+    if (data.status !== "ok") throw new Error(data.message || "Lỗi đọc dữ liệu");
+    ALL_ROWS = (data.rows || []).filter(r => r.cheDo === "Luyện đề 3 phần" || r.diemSo >= 0);
+    populateFilters();
+    renderDashboard();
+    notice.textContent = `✅ Đã cập nhật ${ALL_ROWS.length} lượt nộp bài lúc ${new Date().toLocaleTimeString("vi-VN")}.`;
+  } catch (err) {
+    notice.textContent = "❌ Không đọc được dữ liệu từ Google Sheet (hãy kiểm tra Apps Script đã triển khai bản mới nhất có hàm doGet và quyền 'Bất kỳ ai'). Chi tiết: " + err.message;
+  }
+}
+
+function populateFilters() {
+  const clsSel = document.getElementById("selClass"), exSel = document.getElementById("selExam");
+  const prevC = clsSel.value, prevE = exSel.value;
+  const classes = [...new Set(ALL_ROWS.map(r => r.lop).filter(Boolean))].sort();
+  const exams = [...new Set(ALL_ROWS.map(r => r.tenBai).filter(Boolean))].sort();
+  clsSel.innerHTML = `<option value="ALL">Tất cả các lớp (${classes.length})</option>` + classes.map(c => `<option value="${c}">${c}</option>`).join("");
+  exSel.innerHTML = `<option value="ALL">Tất cả các đề (${exams.length})</option>` + exams.map(e => `<option value="${e}">${e}</option>`).join("");
+  if (classes.includes(prevC)) clsSel.value = prevC;
+  if (exams.includes(prevE)) exSel.value = prevE;
+}
+
+function getFilteredRows() {
+  const c = document.getElementById("selClass").value, e = document.getElementById("selExam").value;
+  return ALL_ROWS.filter(r => (c === "ALL" || r.lop === c) && (e === "ALL" || r.tenBai === e));
+}
+
+function renderDashboard() {
+  const rows = getFilteredRows().slice().sort((a, b) => b.diemSo - a.diemSo);
+  const n = rows.length;
+  document.getElementById("kCount").textContent = n;
+  if (!n) {
+    document.getElementById("kAvg").textContent = "0,00";
+    document.getElementById("kMinMax").textContent = "0 / 0";
+    document.getElementById("kGood").textContent = "0%";
+    document.getElementById("distChart").innerHTML = "<p style='color:var(--muted)'>Chưa có dữ liệu.</p>";
+    document.getElementById("wrongChart").innerHTML = "<p style='color:var(--muted)'>Chưa có dữ liệu.</p>";
+    document.getElementById("tbodyRows").innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">Không có bài nộp nào khớp bộ lọc.</td></tr>`;
+    return;
+  }
+  const scores = rows.map(r => Number(r.diemSo || 0));
+  const avg = scores.reduce((a, b) => a + b, 0) / n;
+  const mx = Math.max(...scores), mn = Math.min(...scores);
+  const gioi = scores.filter(s => s >= 8).length;
+  const kha = scores.filter(s => s >= 6.5 && s < 8).length;
+  const dat = scores.filter(s => s >= 5 && s < 6.5).length;
+  const yeu = scores.filter(s => s < 5).length;
+
+  document.getElementById("kAvg").textContent = avg.toFixed(2).replace(".", ",");
+  document.getElementById("kMinMax").textContent = `${mx.toFixed(2).replace(".", ",")} / ${mn.toFixed(2).replace(".", ",")}`;
+  document.getElementById("kGood").textContent = `${Math.round(((gioi + kha) / n) * 100)}%`;
+
+  const dist = [
+    { lbl: "🏆 Giỏi (≥ 8,0)", cnt: gioi, col: "#16a34a" },
+    { lbl: "🌟 Khá (6,5–7,9)", cnt: kha, col: "#2563eb" },
+    { lbl: "👍 Đạt (5,0–6,4)", cnt: dat, col: "#d97706" },
+    { lbl: "⚠️ Dưới 5,0", cnt: yeu, col: "#dc2626" }
+  ];
+  document.getElementById("distChart").innerHTML = dist.map(d => {
+    const pct = Math.round((d.cnt / n) * 100);
+    return `<div class="bar-row"><span>${d.lbl}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${d.col};"></div></div><span>${d.cnt} (${pct}%)</span></div>`;
+  }).join("");
+
+  // Thống kê top câu sai nhiều nhất
+  const wrongCounts = {};
+  rows.forEach(r => {
+    String(r.cauSai || "").split(",").map(s => s.trim()).filter(Boolean).forEach(q => {
+      wrongCounts[q] = (wrongCounts[q] || 0) + 1;
+    });
+  });
+  const topWrong = Object.entries(wrongCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  document.getElementById("wrongChart").innerHTML = topWrong.length
+    ? topWrong.map(([q, cnt]) => {
+        const pct = Math.round((cnt / n) * 100);
+        return `<div class="bar-row"><span>Câu ${q}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,#f97316,#dc2626);"></div></div><span>${cnt}/${n} (${pct}%)</span></div>`;
+      }).join("")
+    : "<p style='color:var(--green);font-weight:700;'>🎉 Tuyệt vời! Không có câu sai nào được ghi nhận.</p>";
+
+  document.getElementById("tblSub").textContent = `Hiển thị ${n} bài nộp (xếp từ cao xuống thấp)`;
+  document.getElementById("tbodyRows").innerHTML = rows.map((r, i) => {
+    const cls = r.diemSo >= 8 ? "p-gioi" : (r.diemSo >= 6.5 ? "p-kha" : (r.diemSo >= 5 ? "p-dat" : "p-yeu"));
+    const subParts = (r.diemP1 !== null) ? `${r.diemP1} / ${r.diemP2} / ${r.diemP3}` : r.chiTiet;
+    return `<tr>
+      <td><b>${i + 1}</b></td>
+      <td><b>${r.hoTen}</b></td>
+      <td>${r.lop}</td>
+      <td>${r.tenBai}</td>
+      <td><span class="pill ${cls}">${Number(r.diemSo).toFixed(2).replace(".", ",")}</span></td>
+      <td style="font-size:13px;">${subParts}</td>
+      <td style="font-size:12.5px; color:#b91c1c;">${r.cauSai || "—"}</td>
+      <td>${r.thoiGian}</td>
+      <td style="font-size:12.5px; color:var(--muted);">${r.ngayGio}</td>
+    </tr>`;
+  }).join("");
+}
+
+function toggleAuto() {
+  const btn = document.getElementById("btnAuto");
+  if (autoTimer) {
+    clearInterval(autoTimer); autoTimer = null;
+    btn.textContent = "⏱️ Tự cập nhật 15s: Tắt";
+  } else {
+    fetchData();
+    autoTimer = setInterval(fetchData, 15000);
+    btn.textContent = "🟢 Tự cập nhật 15s: Đang chạy";
+  }
+}
+
+function exportCSV() {
+  const rows = getFilteredRows();
+  if (!rows.length) { alert("Chưa có dữ liệu để xuất!"); return; }
+  const header = ["HoTen","Lop","TenDe","TongDiem","DiemP1","DiemP2","DiemP3","CauSai","ThoiGian","NopLuc"];
+  const csv = [header.join(",")].concat(rows.map(r => [
+    r.hoTen, r.lop, r.tenBai, r.diemSo, r.diemP1 ?? "", r.diemP2 ?? "", r.diemP3 ?? "", r.cauSai, r.thoiGian, r.ngayGio
+  ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))).join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Phan_Tich_Diem_Hoa_Hoc_Thay_Thang.csv";
+  a.click();
+}
+
+init();
+</script>
+</body>
+</html>
