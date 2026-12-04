@@ -268,6 +268,7 @@
           <span class="hero-pill">🎯 Cấu trúc 3 phần Bộ GD&amp;ĐT</span>
           <span class="hero-pill">⚡ Chấm điểm &amp; Lời giải tức thì</span>
           <button class="hero-pill" style="cursor:pointer;color:#fff;font-family:inherit;background:rgba(20,184,166,0.38);border-color:#5eead4;" onclick="openResultsTab()">📊 Xem Kết quả &amp; Phân tích lớp</button>
+          <button class="hero-pill" id="idxTeacherBtn" style="cursor:pointer;color:#fff;font-family:inherit;background:rgba(124,58,237,0.38);border-color:#c4b5fd;" onclick="toggleIdxTeacherMode()">👨‍🏫 Chế độ GV</button>
         </div>
         <div class="pt-strip" title="Một số nguyên tố Hóa học quen thuộc">
           <div class="pt-tile pt-1"><span class="pt-z">11</span><span class="pt-sym">Na</span><span class="pt-mass">23</span></div>
@@ -413,7 +414,74 @@ const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx3cq8r
 const STORAGE_INFO_KEY = "hoahoc_thaythang_student";
 const STORAGE_COMPLETED_KEY = "hoahoc_thaythang_completed";
 const STORAGE_PENDING_KEY = "hoahoc_thaythang_pending_sync";
+const STORAGE_TEACHER_KEY = "hoahoc_thaythang_teacher_mode";
+const TEACHER_PIN_HASH = "b1211455";
 let activeLop = "ALL";
+
+function fnv1aIdx(str) {
+  const bytes = new TextEncoder().encode(String(str || "").trim().toLowerCase());
+  let h = 0x811c9dc5;
+  for (let i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, "0");
+}
+function isIdxTeacher() { try { return localStorage.getItem(STORAGE_TEACHER_KEY) === "1"; } catch (e) { return false; } }
+function applyIdxTeacherUI() {
+  const on = isIdxTeacher();
+  const btn = document.getElementById("idxTeacherBtn");
+  if (btn) {
+    btn.textContent = on ? "👨‍🏫 Chế độ GV: ĐANG BẬT" : "👨‍🏫 Chế độ GV";
+    btn.style.background = on ? "rgba(16,185,129,0.52)" : "rgba(124,58,237,0.38)";
+    btn.style.borderColor = on ? "#6ee7b7" : "#c4b5fd";
+  }
+  const stEl = document.getElementById("idxUnlockStatus");
+  if (stEl && on) {
+    stEl.style.color = "#6d28d9";
+    stEl.textContent = "👨‍🏫 Đang ở Chế độ Giáo viên — Thầy vào thẳng mọi bài không cần nhập tên hay mật khẩu!";
+  }
+}
+function closeIdxPinModal() { const m = document.getElementById("__idxPinModal"); if (m) m.remove(); }
+function confirmIdxPin() {
+  const val = (document.getElementById("__inpIdxPin")?.value || "").trim().toLowerCase();
+  if (fnv1aIdx(val) === TEACHER_PIN_HASH) {
+    try { localStorage.setItem(STORAGE_TEACHER_KEY, "1"); } catch (e) {}
+    closeIdxPinModal();
+    applyIdxTeacherUI();
+  } else {
+    const err = document.getElementById("__idxPinErr");
+    if (err) err.textContent = "❌ Mã PIN chưa đúng, vui lòng thử lại!";
+  }
+}
+function toggleIdxTeacherMode() {
+  if (isIdxTeacher()) {
+    try { localStorage.removeItem(STORAGE_TEACHER_KEY); } catch (e) {}
+    applyIdxTeacherUI();
+    renderList();
+    return;
+  }
+  closeIdxPinModal();
+  const wrap = document.createElement("div");
+  wrap.id = "__idxPinModal";
+  wrap.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,0.58);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;";
+  wrap.innerHTML = `<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 20px 50px rgba(15,23,42,0.3);">
+    <div style="font-size:36px;margin-bottom:6px;">👨‍🏫</div>
+    <h3 style="color:#0f294a;margin-bottom:8px;">Bật Chế độ Giáo viên</h3>
+    <p style="font-size:13.8px;color:#475569;margin-bottom:12px;">Nhập mã PIN 1 lần duy nhất trên máy này để vào thẳng tất cả bài/đề không cần khai Họ tên, không bị chặn chuyển tab và không ghi điểm thử vào Google Sheet lớp.</p>
+    <input id="__inpIdxPin" type="password" placeholder="Nhập mã PIN Giáo viên..." style="width:100%;padding:10px 12px;border-radius:11px;border:1.5px solid #cbd5e1;font-size:15px;margin-bottom:8px;" onkeydown="if(event.key==='Enter')confirmIdxPin()">
+    <div id="__idxPinErr" style="font-size:13px;color:#dc2626;font-weight:700;min-height:18px;margin-bottom:8px;"></div>
+    <div style="display:flex;gap:10px;justify-content:center;">
+      <button class="res-btn res-btn-primary" onclick="confirmIdxPin()">🔓 Bật ngay</button>
+      <button class="res-btn res-btn-outline" onclick="closeIdxPinModal()">Đóng</button>
+    </div>
+  </div>`;
+  document.body.appendChild(wrap);
+  setTimeout(() => document.getElementById("__inpIdxPin")?.focus(), 50);
+}
+(function checkIdxTeacherQuery() {
+  try {
+    const p = new URLSearchParams(window.location.search).get("gv");
+    if (p && fnv1aIdx(p) === TEACHER_PIN_HASH) localStorage.setItem(STORAGE_TEACHER_KEY, "1");
+  } catch (e) {}
+})();
 
 async function flushPendingSyncIndex() {
   if (!GOOGLE_SHEET_WEBAPP_URL || !GOOGLE_SHEET_WEBAPP_URL.startsWith("https://") || !navigator.onLine) return;
@@ -748,6 +816,7 @@ function renderList() {
 }
 loadStudentBar();
 renderList();
+applyIdxTeacherUI();
 flushPendingSyncIndex();
 fetchSheetResults(false);
 </script>

@@ -1055,6 +1055,164 @@ loadStudentInfo();
   }
 })();
 
+
+/* === TEACHER MODE ENHANCER (BYPASS STUDENT FORM + NO SHEET POLLUTION + INSTANT REVEAL) === */
+(function(){
+  if (window.__teacherModeInstalled) return;
+  window.__teacherModeInstalled = true;
+  const T_KEY = "hoahoc_thaythang_teacher_mode";
+  const T_HASH = "b1211455";
+
+  function fnvT(str){
+    const bytes = new TextEncoder().encode(String(str||"").trim().toLowerCase());
+    let h = 0x811c9dc5;
+    for(let i=0;i<bytes.length;i++){ h ^= bytes[i]; h = Math.imul(h, 0x01000193) >>> 0; }
+    return h.toString(16).padStart(8, "0");
+  }
+  window.isTeacherMode = function(){
+    try { return localStorage.getItem(T_KEY) === "1"; } catch(e){ return false; }
+  };
+  try {
+    const p = new URLSearchParams(window.location.search).get("gv");
+    if (p && fnvT(p) === T_HASH) localStorage.setItem(T_KEY, "1");
+  } catch(e){}
+
+  function ensureTeacherButtons(){
+    const topAct = document.querySelector(".top-actions");
+    if (topAct && !document.getElementById("btnTeacherMode")) {
+      const b = document.createElement("button");
+      b.id = "btnTeacherMode"; b.className = "pill-btn";
+      b.onclick = window.toggleTeacherMode;
+      topAct.insertBefore(b, topAct.firstChild);
+    }
+    const subBtn = document.getElementById("btnSubmitExam");
+    if (subBtn && subBtn.parentNode && !document.getElementById("btnTeacherReveal")) {
+      const rb = document.createElement("button");
+      rb.id = "btnTeacherReveal"; rb.className = "btn btn-outline";
+      rb.style.cssText = "display:none;padding:8px 13px;font-size:13px;border-color:#7c3aed;color:#6d28d9;";
+      rb.textContent = "💡 Hiện đáp án & giải";
+      rb.onclick = function(){ if (window.isTeacherMode() && eState && !eState.submitted) window.submitExam(true, "Chế độ GV xem đáp án"); };
+      subBtn.parentNode.insertBefore(rb, subBtn);
+    }
+  }
+
+  window.applyTeacherModeUI = function(){
+    ensureTeacherButtons();
+    const on = window.isTeacherMode();
+    const b = document.getElementById("btnTeacherMode");
+    if (b) {
+      b.textContent = on ? "👨‍🏫 Chế độ GV: BẬT" : "👨‍🏫 Chế độ GV";
+      b.style.background = on ? "rgba(16,185,129,0.42)" : "";
+      b.style.borderColor = on ? "#6ee7b7" : "";
+    }
+    const rb = document.getElementById("btnTeacherReveal");
+    if (rb) rb.style.display = on ? "inline-flex" : "none";
+    const bar = document.querySelector(".student-bar");
+    if (bar) {
+      let note = document.getElementById("teacherModeNotice");
+      if (on) {
+        if (!note) {
+          note = document.createElement("div"); note.id = "teacherModeNotice";
+          note.style.cssText = "grid-column:1/-1;background:#f5f3ff;border:1.5px solid #c4b5fd;color:#5b21b6;border-radius:11px;padding:8px 12px;font-size:13px;font-weight:700;";
+          note.textContent = "👨‍🏫 Đang ở Chế độ Giáo viên: Vào thẳng mọi đề không cần nhập Họ tên/Mật khẩu • Tắt chống chuyển tab • Không ghi điểm thử vào Google Sheet lớp.";
+          bar.appendChild(note);
+        }
+      } else if (note) { note.remove(); }
+    }
+  };
+
+  window.__closeTPinModal = function(){ const m = document.getElementById("__tPinModal"); if (m) m.remove(); };
+  window.__confirmTPin = function(){
+    const v = (document.getElementById("__inpTPin")?.value || "").trim().toLowerCase();
+    if (fnvT(v) === T_HASH) {
+      try { localStorage.setItem(T_KEY, "1"); } catch(e){}
+      window.__closeTPinModal();
+      window.applyTeacherModeUI();
+      if (window.__showToast) window.__showToast("✅ Đã bật Chế độ Giáo viên cho toàn bộ cổng web trên máy này!");
+    } else {
+      if (window.__showToast) window.__showToast("❌ Mã PIN Giáo viên chưa đúng!");
+    }
+  };
+  window.toggleTeacherMode = function(){
+    if (window.isTeacherMode()) {
+      try { localStorage.removeItem(T_KEY); } catch(e){}
+      window.applyTeacherModeUI();
+      if (window.__showToast) window.__showToast("ℹ️ Đã tắt Chế độ Giáo viên (quay về chế độ Học sinh).");
+      return;
+    }
+    window.__closeTPinModal();
+    const w = document.createElement("div"); w.id = "__tPinModal"; w.className = "modal-backdrop";
+    w.innerHTML = '<div class="modal-card"><div style="font-size:36px;margin-bottom:6px;">👨‍🏫</div><h3>Bật Chế độ Giáo viên</h3><p>Nhập mã PIN 1 lần duy nhất trên máy này để vào thẳng mọi đề không cần nhập Họ tên và không ghi điểm thử vào Google Sheet lớp.</p><input id="__inpTPin" type="password" placeholder="Nhập mã PIN Giáo viên..." style="width:100%;padding:10px 12px;border-radius:11px;border:1.5px solid #cbd5e1;font-size:15px;margin-bottom:14px;" onkeydown="if(event.key===\'Enter\')__confirmTPin()"><div class="modal-actions"><button class="btn btn-primary" onclick="__confirmTPin()">🔓 Xác nhận</button><button class="btn btn-outline" onclick="__closeTPinModal()">Đóng</button></div></div>';
+    document.body.appendChild(w);
+    setTimeout(()=>{ const el=document.getElementById("__inpTPin"); if(el) el.focus(); }, 50);
+  };
+
+  // Wrap verifyAccessBeforeStart, startExam, startGame, getStudentInfo, sendToGoogleSheet, leave trackers
+  const origVerify = window.verifyAccessBeforeStart;
+  if (typeof origVerify === "function") {
+    window.verifyAccessBeforeStart = function(){ return window.isTeacherMode() ? true : origVerify.apply(this, arguments); };
+  }
+  const origStartExam = window.startExam;
+  if (typeof origStartExam === "function") {
+    window.startExam = function(){
+      const inp = document.getElementById("inpName");
+      const prevVal = inp ? inp.value : "";
+      if (window.isTeacherMode() && inp && !inp.value.trim()) inp.value = "Giáo viên (Chế độ GV)";
+      const r = origStartExam.apply(this, arguments);
+      if (window.isTeacherMode() && inp && !prevVal.trim()) inp.value = "";
+      if (window.isTeacherMode()) {
+        const col = document.getElementById("examQuestionsCol");
+        if (col) col.style.userSelect = "auto";
+        if (typeof window.setAntiCheatActive === "function") window.setAntiCheatActive(false);
+      }
+      return r;
+    };
+  }
+  const origStartGame = window.startGame;
+  if (typeof origStartGame === "function") {
+    window.startGame = function(){
+      const inp = document.getElementById("inpName");
+      const prevVal = inp ? inp.value : "";
+      if (window.isTeacherMode() && inp && !inp.value.trim()) inp.value = "Giáo viên (Chế độ GV)";
+      const r = origStartGame.apply(this, arguments);
+      if (window.isTeacherMode() && inp && !prevVal.trim()) inp.value = "";
+      return r;
+    };
+  }
+  const origGetStu = window.getStudentInfo;
+  if (typeof origGetStu === "function") {
+    window.getStudentInfo = function(){
+      if (window.isTeacherMode()) return { name: "Giáo viên (Chế độ GV)", cls: "GV" };
+      return origGetStu.apply(this, arguments);
+    };
+  }
+  const origSend = window.sendToGoogleSheet;
+  if (typeof origSend === "function") {
+    window.sendToGoogleSheet = function(payload, statusElId){
+      if (window.isTeacherMode()) {
+        const box = document.getElementById(statusElId);
+        if (box) { box.className = "sync-banner sync-local"; box.textContent = "👨‍🏫 Đang ở Chế độ Giáo viên — Kết quả xem/chữa bài không ghi vào Google Sheet học sinh."; }
+        return;
+      }
+      return origSend.apply(this, arguments);
+    };
+  }
+  const origLeave = window.recordLeaveEvent;
+  if (typeof origLeave === "function") {
+    window.recordLeaveEvent = function(){ if (window.isTeacherMode()) return; return origLeave.apply(this, arguments); };
+  }
+  const origB25Leave = window.recordB25Leave;
+  if (typeof origB25Leave === "function") {
+    window.recordB25Leave = function(){ if (window.isTeacherMode()) return; return origB25Leave.apply(this, arguments); };
+  }
+  const origMark = window.markStudentCompleted;
+  if (typeof origMark === "function") {
+    window.markStudentCompleted = function(){ if (window.isTeacherMode()) return; return origMark.apply(this, arguments); };
+  }
+
+  window.applyTeacherModeUI();
+})();
+
 </script>
 </body>
 </html>
