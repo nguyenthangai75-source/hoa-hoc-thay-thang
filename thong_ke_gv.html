@@ -56,6 +56,33 @@
   }
   .panel h3 { font-size: 16.5px; margin-bottom: 14px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
   .bar-row { display: grid; grid-template-columns: 110px 1fr 64px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13.5px; font-weight: 600; }
+  .bar-row.clickable { cursor: pointer; padding: 6px 8px; margin: 0 -8px 6px; border-radius: 10px; transition: background .16s ease, transform .12s ease; }
+  .bar-row.clickable:hover { background: #fff7ed; transform: translateX(2px); }
+  .bar-row.clickable .q-link-lbl { color: #c2410c; text-decoration: underline dotted; }
+  .wrong-tag-btn { display: inline-block; border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; border-radius: 7px; padding: 2px 7px; margin: 2px 3px 2px 0; font-size: 11.8px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .wrong-tag-btn:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .qmodal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.62); z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .qmodal-card { background: #fff; border-radius: 22px; max-width: 780px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(15,23,42,0.34); border: 2px solid #cbd5e1; }
+  .qmodal-head { padding: 16px 22px; background: linear-gradient(100deg, #0f294a 0%, #1e3a8a 65%, #0e7490 100%); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .qmodal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+  .qmodal-sub { font-size: 12.5px; opacity: 0.9; margin-top: 2px; }
+  .qmodal-body { padding: 20px 22px; overflow-y: auto; font-size: 15px; line-height: 1.62; color: #1e293b; }
+  .qmodal-body svg { max-width: 100%; height: auto; display: block; margin: 10px auto; }
+  .qmodal-body .data-table, .qmodal-body table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+  .qmodal-body .data-table th, .qmodal-body table th { background: #ebf1f8; color: #0f294a; padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 800; }
+  .qmodal-body .data-table td, .qmodal-body table td { padding: 7px 9px; border: 1px solid #cbd5e1; }
+  .qmodal-stem { font-weight: 700; color: #0f294a; margin-bottom: 12px; font-size: 15.8px; }
+  .qmodal-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .qmodal-opt { border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; background: #f8fafc; display: flex; gap: 9px; align-items: flex-start; font-size: 14.5px; }
+  .qmodal-opt.is-ans { border-color: #16a34a; background: #dcfce7; color: #14532d; font-weight: 700; }
+  .qmodal-opt-lbl { width: 25px; height: 25px; border-radius: 7px; background: #dbeafe; color: #1d4ed8; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; font-size: 13px; }
+  .qmodal-opt.is-ans .qmodal-opt-lbl { background: #16a34a; color: #fff; }
+  .qmodal-tf-row { border: 1.5px solid #e2e8f0; border-radius: 11px; padding: 9px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #f8fafc; }
+  .qmodal-tf-row.is-focus { border-color: #f97316; background: #fff7ed; box-shadow: 0 0 0 2px rgba(249,115,22,0.18); }
+  .qmodal-sol { background: #f0fdfa; border: 1.5px solid #99f6e4; border-left: 5px solid #0d9488; border-radius: 13px; padding: 13px 15px; margin-top: 12px; font-size: 14.5px; }
+  .qmodal-stat { background: #fef2f2; border: 1.5px solid #fecaca; color: #991b1b; border-radius: 12px; padding: 9px 13px; font-size: 13.5px; margin-bottom: 12px; }
+  .qmodal-foot { padding: 12px 22px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 720px) { .qmodal-opts { grid-template-columns: 1fr; } }
   .bar-track { height: 22px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -123,7 +150,7 @@
       <div id="distChart"></div>
     </div>
     <div class="panel">
-      <h3>🎯 Top câu hỏi lớp sai nhiều nhất (Ưu tiên chữa trước)</h3>
+      <h3>🎯 Top câu hỏi lớp sai nhiều nhất <span style="font-size:12px;color:#0d9488;font-weight:700;">👆 Bấm vào câu để xem đề &amp; lời giải</span></h3>
       <div id="wrongChart"></div>
     </div>
   </div>
@@ -245,22 +272,28 @@ function renderDashboard() {
     return `<div class="bar-row"><span>${d.lbl}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${d.col};"></div></div><span>${d.cnt} (${pct}%)</span></div>`;
   }).join("");
 
-  // Thống kê top câu sai nhiều nhất
-  const wrongCounts = {};
+  // Thống kê top câu sai nhiều nhất (bấm vào từng câu để xem đề & lời giải)
+  const wrongMap = {};
   rows.forEach(r => {
+    const examTitle = r.tenBai || "";
     String(r.cauSai || "").split(",").map(s => s.trim()).filter(Boolean).forEach(q => {
-      wrongCounts[q] = (wrongCounts[q] || 0) + 1;
+      const key = `${examTitle}|||${q}`;
+      if (!wrongMap[key]) wrongMap[key] = { exam: examTitle, q, cnt: 0, students: [] };
+      wrongMap[key].cnt += 1;
+      wrongMap[key].students.push(`${r.hoTen} (${r.lop})`);
     });
   });
-  const topWrong = Object.entries(wrongCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const topWrong = Object.values(wrongMap).sort((a, b) => b.cnt - a.cnt).slice(0, 8);
+  window.__GV_TOP_WRONG = topWrong;
+  window.__GV_ROWS = rows;
   document.getElementById("wrongChart").innerHTML = topWrong.length
-    ? topWrong.map(([q, cnt]) => {
-        const pct = Math.round((cnt / n) * 100);
-        return `<div class="bar-row"><span>Câu ${q}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,#f97316,#dc2626);"></div></div><span>${cnt}/${n} (${pct}%)</span></div>`;
+    ? topWrong.map((it, idx) => {
+        const pct = Math.round((it.cnt / n) * 100);
+        return `<div class="bar-row clickable" title="Bấm để xem đề & lời giải Câu ${it.q}" onclick="openGvTopWrong(${idx})"><span class="q-link-lbl">🔍 Câu ${it.q}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,#f97316,#dc2626);"></div></div><span>${it.cnt}/${n} (${pct}%)</span></div>`;
       }).join("")
     : "<p style='color:var(--green);font-weight:700;'>🎉 Tuyệt vời! Không có câu sai nào được ghi nhận.</p>";
 
-  document.getElementById("tblSub").textContent = `Hiển thị ${n} bài nộp (xếp từ cao xuống thấp)`;
+  document.getElementById("tblSub").textContent = `Hiển thị ${n} bài nộp (xếp từ cao xuống thấp • Bấm mã câu sai để xem đề & lời giải)`;
   document.getElementById("tbodyRows").innerHTML = rows.map((r, i) => {
     const cls = r.diemSo >= 8 ? "p-gioi" : (r.diemSo >= 6.5 ? "p-kha" : (r.diemSo >= 5 ? "p-dat" : "p-yeu"));
     const subParts = (r.diemP1 !== null) ? `${r.diemP1} / ${r.diemP2} / ${r.diemP3}` : r.chiTiet;
@@ -272,6 +305,10 @@ function renderDashboard() {
     const attBadge = String(r.cheDo || "").includes("Ôn lại")
       ? ` <span class="pill" style="background:#f1f5f9;color:#475569;">Ôn lại</span>`
       : "";
+    const wrongTags = String(r.cauSai || "").split(",").map(s => s.trim()).filter(Boolean);
+    const wrongHtml = wrongTags.length
+      ? wrongTags.map(code => `<button class="wrong-tag-btn" onclick="openGvRowWrong(${i}, '${code.replace(/'/g, "")}')">${code}</button>`).join("")
+      : "—";
     return `<tr>
       <td><b>${i + 1}</b></td>
       <td><b>${r.hoTen}</b>${attBadge}</td>
@@ -280,12 +317,110 @@ function renderDashboard() {
       <td><span class="pill ${cls}">${Number(r.diemSo).toFixed(2).replace(".", ",")}</span></td>
       <td style="font-size:13px;">${subParts}</td>
       <td>${cheatBadge}</td>
-      <td style="font-size:12.5px; color:#b91c1c;">${r.cauSai || "—"}</td>
+      <td>${wrongHtml}</td>
       <td>${cleanDurationStr(r.thoiGian)}</td>
       <td style="font-size:12.5px; color:var(--muted);">${r.ngayGio}</td>
     </tr>`;
   }).join("");
 }
+
+let GV_MANIFEST = null;
+const GV_EXAM_CACHE = {};
+function normSimpleGv(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, " ").trim();
+}
+async function loadGvExamByTitle(examTitle) {
+  if (!GV_MANIFEST) {
+    const r = await fetch("_BO_MAU_CHUAN/manifest.json");
+    GV_MANIFEST = await r.json();
+  }
+  const target = normSimpleGv(examTitle);
+  const targetBai = (target.match(/bai\s*\d+/) || [""])[0];
+  const targetDe = (target.match(/de\s*(so)?\s*\d+/) || [""])[0];
+  let best = null, bestSc = -1;
+  (GV_MANIFEST || []).forEach(f => {
+    const cand = normSimpleGv(f.ten + " " + f.href);
+    let sc = 0;
+    if (cand === target) sc += 100;
+    if (targetBai && cand.includes(targetBai)) sc += 50;
+    if (targetDe && cand.includes(targetDe)) sc += 30;
+    if (!targetDe && cand.includes("de so 2")) sc -= 15;
+    target.split(" ").filter(w => w.length >= 2).forEach(w => { if (cand.includes(w)) sc += 3; });
+    if (sc > bestSc) { bestSc = sc; best = f; }
+  });
+  if (!best) throw new Error("Không tìm thấy tệp đề.");
+  if (GV_EXAM_CACHE[best.href]) return GV_EXAM_CACHE[best.href];
+  const res = await fetch(best.href);
+  const htmlTxt = await res.text();
+  const m = htmlTxt.match(/const\s+DATA_DE_THI\s*=\s*(\[[\s\S]*?\]);\s*\n/);
+  if (!m) throw new Error("Không đọc được dữ liệu câu hỏi.");
+  const arr = (new Function("return " + m[1]))();
+  GV_EXAM_CACHE[best.href] = { exam: arr[0], href: best.href };
+  return GV_EXAM_CACHE[best.href];
+}
+function closeGvQModal() { const m = document.getElementById("__gvQModal"); if (m) m.remove(); }
+function toggleGvModalSol() {
+  const box = document.getElementById("__gvSolWrap"), btn = document.getElementById("__gvToggleSol");
+  const opts = document.querySelectorAll("#__gvQModal .qmodal-ans-mark");
+  if (!box) return;
+  const hidden = box.style.display === "none";
+  box.style.display = hidden ? "block" : "none";
+  opts.forEach(el => {
+    if (el.dataset.ansClass) el.classList.toggle(el.dataset.ansClass, hidden);
+    if (el.dataset.ansText) el.style.display = hidden ? "" : "none";
+  });
+  if (btn) btn.textContent = hidden ? "👁️ Ẩn đáp án (để hỏi lớp)" : "💡 Hiện đáp án & lời giải";
+}
+async function openGvWrongModal(examTitle, qCode, statInfo) {
+  closeGvQModal();
+  const wrap = document.createElement("div");
+  wrap.id = "__gvQModal"; wrap.className = "qmodal-backdrop";
+  wrap.onclick = (ev) => { if (ev.target === wrap) closeGvQModal(); };
+  wrap.innerHTML = `<div class="qmodal-card"><div class="qmodal-head"><div><h3>🔍 Đang tải Câu ${qCode}...</h3><div class="qmodal-sub">${examTitle}</div></div><button class="btn btn-outline" style="padding:5px 11px;" onclick="closeGvQModal()">✕</button></div><div class="qmodal-body" style="text-align:center;padding:34px;">⏳ Đang lấy nội dung câu hỏi & lời giải...</div></div>`;
+  document.body.appendChild(wrap);
+  try {
+    const { exam, href } = await loadGvExamByTitle(examTitle);
+    const mc = String(qCode || "").trim().match(/^(I{1,3})\.(\d+)([a-d])?$/i);
+    if (!mc) throw new Error("Mã câu không hợp lệ: " + qCode);
+    const part = mc[1].toUpperCase(), num = parseInt(mc[2], 10), subChar = (mc[3] || "").toLowerCase();
+    const letters = ["A", "B", "C", "D"], subLetters = ["a", "b", "c", "d"];
+    let titleStr = "", mucDoStr = "", bodyHtml = "", solHtml = "";
+    if (part === "I") {
+      const q = (exam.phan1 || [])[num - 1];
+      titleStr = `Phần I – Câu ${num}`; mucDoStr = q.mucDo || "";
+      bodyHtml = `<div class="qmodal-stem">${q.de}</div><div class="qmodal-opts">${(q.pa || []).map((opt, oi) => `<div class="qmodal-opt qmodal-ans-mark ${oi === q.da ? "is-ans" : ""}" data-ans-class="${oi === q.da ? "is-ans" : ""}"><span class="qmodal-opt-lbl">${letters[oi]}</span><span>${opt}</span></div>`).join("")}</div>`;
+      solHtml = `<b>✅ Đáp án đúng: ${letters[q.da]}</b><br>💡 <b>Hướng dẫn giải:</b> ${q.gt || ""}`;
+    } else if (part === "II") {
+      const q = (exam.phan2 || [])[num - 1];
+      titleStr = `Phần II – Câu ${num}${subChar ? ` (ý ${subChar})` : ""}`; mucDoStr = "Đúng / Sai";
+      bodyHtml = `<div class="qmodal-stem">${q.de}</div>` + (q.y || []).map((it, yi) => {
+        const isFoc = subChar && subLetters[yi] === subChar;
+        return `<div class="qmodal-tf-row ${isFoc ? "is-focus" : ""}"><div><b>${subLetters[yi]})</b> ${it.nd} ${isFoc ? '<span class="pill p-yeu">Ý nhiều HS sai</span>' : ""}</div><span class="pill qmodal-ans-mark ${it.da ? "p-gioi" : "p-yeu"}" data-ans-text="1">${it.da ? "✅ ĐÚNG" : "❌ SAI"}</span></div>`;
+      }).join("");
+      solHtml = `💡 <b>Hướng dẫn giải:</b><br>${q.gt || ""}`;
+    } else {
+      const q = (exam.phan3 || [])[num - 1];
+      titleStr = `Phần III – Câu ${num}`; mucDoStr = q.mucDo || "";
+      bodyHtml = `<div class="qmodal-stem">${q.de}</div><div class="qmodal-ans-mark" data-ans-text="1" style="display:inline-block;padding:8px 14px;border-radius:11px;background:#dcfce7;border:1.5px solid #16a34a;color:#14532d;font-weight:800;">✅ Đáp số đúng: ${q.da}</div>`;
+      solHtml = `💡 <b>Hướng dẫn giải:</b> ${q.gt || ""}`;
+    }
+    const statHtml = statInfo ? `<div class="qmodal-stat"><b>⚠️ Thống kê lớp:</b> ${statInfo.cnt}/${statInfo.total} lượt nộp sai (<b>${statInfo.pct}%</b>)${statInfo.students ? `<div style="margin-top:4px;font-size:12.5px;"><b>Học sinh sai:</b> ${statInfo.students.join(", ")}</div>` : ""}</div>` : "";
+    wrap.innerHTML = `<div class="qmodal-card"><div class="qmodal-head"><div><h3>📘 ${titleStr} ${mucDoStr ? `<span style="font-size:12px;background:rgba(255,255,255,0.2);padding:2px 9px;border-radius:999px;margin-left:6px;">${mucDoStr}</span>` : ""}</h3><div class="qmodal-sub">${exam.ten || examTitle}</div></div><button class="btn btn-outline" style="padding:5px 11px;" onclick="closeGvQModal()">✕ Đóng</button></div><div class="qmodal-body">${statHtml}${bodyHtml}<div class="qmodal-sol" id="__gvSolWrap">${solHtml}</div></div><div class="qmodal-foot"><button class="btn btn-outline" id="__gvToggleSol" onclick="toggleGvModalSol()">👁️ Ẩn đáp án (để hỏi lớp)</button><div style="display:flex;gap:8px;"><a class="btn btn-teal" href="${href}" target="_blank" style="text-decoration:none;">🔗 Mở toàn bộ đề</a><button class="btn btn-primary" onclick="closeGvQModal()">Đóng</button></div></div></div>`;
+  } catch (err) {
+    wrap.innerHTML = `<div class="qmodal-card"><div class="qmodal-head"><h3>⚠️ Lỗi tải Câu ${qCode}</h3><button class="btn btn-outline" onclick="closeGvQModal()">✕</button></div><div class="qmodal-body">${err.message}</div></div>`;
+  }
+}
+function openGvTopWrong(idx) {
+  const it = (window.__GV_TOP_WRONG || [])[idx], rows = window.__GV_ROWS || [];
+  if (!it) return;
+  openGvWrongModal(it.exam, it.q, { cnt: it.cnt, total: rows.length, pct: Math.round((it.cnt / Math.max(1, rows.length)) * 100), students: it.students });
+}
+function openGvRowWrong(rowIdx, qCode) {
+  const r = (window.__GV_ROWS || [])[rowIdx];
+  if (!r) return;
+  openGvWrongModal(r.tenBai, qCode, null);
+}
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") closeGvQModal(); });
 
 function toggleAuto() {
   const btn = document.getElementById("btnAuto");
