@@ -439,6 +439,7 @@
 </div>
 <script>
 const ITEMS = [{"href": "Lop_10/14_Bai_15_Phan_ung_oxi_hoa_khu_De_so_2.html", "lop": "Lop_10", "lop_label": "Hóa học 10", "chuong": "CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 4: PHẢN ỨNG OXI HÓA – KHỬ", "ten": "ĐỀ ÔN TẬP: BÀI 15. PHẢN ỨNG OXI HÓA – KHỬ (ĐỀ SỐ 2)", "so_cau": 31, "thoi_gian": 50, "hienThi": true, "linkRieng": false, "coMatKhau": false}, {"href": "Lop_11/34_Bai_20_Alcohol.html", "lop": "Lop_11", "lop_label": "Hóa học 11", "chuong": "CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 5: DẪN XUẤT HALOGEN – ALCOHOL – PHENOL", "ten": "BÀI 20. ALCOHOL", "so_cau": 28, "thoi_gian": 50, "hienThi": true, "linkRieng": false, "coMatKhau": false}, {"href": "Lop_12/32_Bai_24_Nguyen_to_nhom_IA.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 7: NGUYÊN TỐ NHÓM IA VÀ NHÓM IIA", "ten": "ĐỀ ÔN TẬP: BÀI 24. NGUYÊN TỐ NHÓM IA", "so_cau": 28, "thoi_gian": 50, "hienThi": true, "linkRieng": false, "coMatKhau": false}, {"href": "Lop_12/Bai_25_Nguyen_to_nhom_IIA.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA (Kèm 4 sơ đồ SVG)", "ten": "Bài 25. Nguyên tố nhóm IIA", "so_cau": 28, "thoi_gian": 50, "hienThi": true, "linkRieng": false}];
+const HIDDEN_ITEMS = [{"href": "Lop_12/34_Bai_26_On_tap_chuong_7.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 7: NGUYÊN TỐ NHÓM IA VÀ NHÓM IIA", "ten": "ĐỀ ÔN TẬP: BÀI 26. ÔN TẬP CHƯƠNG 7", "so_cau": 28, "thoi_gian": 50, "hienThi": false, "linkRieng": false, "coMatKhau": true}, {"href": "Lop_12/35_Bai_26_On_tap_chuong_7_De_so_2.html", "lop": "Lop_12", "lop_label": "Hóa học 12", "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA", "ten": "Bài 26. Ôn tập chương 7 (Đề số 2)", "so_cau": 28, "thoi_gian": 50, "hienThi": false, "linkRieng": false}];
 const ALL_EXAM_FILES = [{"href": "Lop_10/14_Bai_15_Phan_ung_oxi_hoa_khu_De_so_2.html", "ten": "ĐỀ ÔN TẬP: BÀI 15. PHẢN ỨNG OXI HÓA – KHỬ (ĐỀ SỐ 2)", "chuong": "CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 4: PHẢN ỨNG OXI HÓA – KHỬ"}, {"href": "Lop_11/34_Bai_20_Alcohol.html", "ten": "BÀI 20. ALCOHOL", "chuong": "CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 5: DẪN XUẤT HALOGEN – ALCOHOL – PHENOL"}, {"href": "Lop_12/32_Bai_24_Nguyen_to_nhom_IA.html", "ten": "ĐỀ ÔN TẬP: BÀI 24. NGUYÊN TỐ NHÓM IA", "chuong": "CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 7: NGUYÊN TỐ NHÓM IA VÀ NHÓM IIA"}, {"href": "Lop_12/34_Bai_26_On_tap_chuong_7.html", "ten": "ĐỀ ÔN TẬP: BÀI 26. ÔN TẬP CHƯƠNG 7", "chuong": "CHUYÊN ĐỀ ÔN TẬP • CHƯƠNG 7: NGUYÊN TỐ NHÓM IA VÀ NHÓM IIA"}, {"href": "Lop_12/35_Bai_26_On_tap_chuong_7_De_so_2.html", "ten": "Bài 26. Ôn tập chương 7 (Đề số 2)", "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA"}, {"href": "Lop_12/Bai_25_Nguyen_to_nhom_IIA.html", "ten": "Bài 25. Nguyên tố nhóm IIA", "chuong": "Chương 7 • Nguyên tố nhóm IA và nhóm IIA (Kèm 4 sơ đồ SVG)"}];
 const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx3cq8rnblJChfOkop0kuI132NyV9KiSTUE4S_PohAp5ZtHaVBQ_ZtF05xvwnqmak-kBg/exec";
 const STORAGE_INFO_KEY = "hoahoc_thaythang_student";
@@ -476,6 +477,7 @@ function confirmIdxPin() {
     try { localStorage.setItem(STORAGE_TEACHER_KEY, "1"); } catch (e) {}
     closeIdxPinModal();
     applyIdxTeacherUI();
+    renderList();
   } else {
     const err = document.getElementById("__idxPinErr");
     if (err) err.textContent = "❌ Mã PIN chưa đúng, vui lòng thử lại!";
@@ -948,17 +950,31 @@ function renderList() {
   const doneCount = Object.keys(myDone).length;
   const stEl = document.getElementById("idxUnlockStatus");
   const curName = document.getElementById("idxName").value.trim();
-  if (!curName) {
+  const teacherOn = isIdxTeacher();
+  if (teacherOn) {
+    stEl.style.color = "#6d28d9";
+    stEl.textContent = `👨‍🏫 Đang ở Chế độ Giáo viên — Hiện thêm ${HIDDEN_ITEMS.length} bài đang khóa để Thầy kiểm tra (HS không thấy)!`;
+  } else if (!curName) {
+    stEl.style.color = "#0e7490";
     stEl.textContent = "ℹ️ Nhập đúng Họ tên + Lớp để xem các đề em đã mở khóa.";
   } else if (doneCount > 0) {
+    stEl.style.color = "#0e7490";
     stEl.textContent = `🔓 ${curName} đã hoàn thành ${doneCount} đề (tự do làm lại không cần mật khẩu)`;
   } else {
+    stEl.style.color = "#0e7490";
     stEl.textContent = `Chưa ghi nhận đề đã hoàn thành nào cho ${curName}.`;
   }
 
-  // Gộp danh sách công khai + các đề cá nhân (kể cả link riêng/có mật khẩu) mà đúng học sinh này đã làm
+  // Gộp danh sách công khai + đề đã mở khóa cá nhân + (nếu đang bật Chế độ GV) các bài đang khóa/ẩn
   const mergedMap = new Map();
   ITEMS.forEach(it => mergedMap.set(it.href, { ...it }));
+  if (teacherOn) {
+    HIDDEN_ITEMS.forEach(it => {
+      if (!mergedMap.has(it.href)) {
+        mergedMap.set(it.href, { ...it, isLockedForStudents: true });
+      }
+    });
+  }
   Object.entries(myDone).forEach(([href, rec]) => {
     if (!mergedMap.has(href)) {
       mergedMap.set(href, { ...rec, href, isUnlockedPrivate: true });
@@ -988,14 +1004,20 @@ function renderList() {
     const rec = myDone[it.href];
     const th = cardThemes[idx % cardThemes.length];
     let statusBadge = "";
-    if (rec) {
-      statusBadge = `<span class="badge" style="background:#dcfce7;color:#166534;">🔓 Đã làm • Cao nhất: ${Number(rec.bestScore || 0).toFixed(2).replace(".", ",")}/10</span>`;
-    } else if (it.coMatKhau) {
-      statusBadge = `<span class="badge" style="background:#ffedd5;color:#c2410c;">🔒 Cần mật khẩu lần đầu</span>`;
+    if (it.isLockedForStudents) {
+      statusBadge += `<span class="badge" style="background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe;">🔒 Đang khóa (Chỉ GV thấy)</span>`;
     }
-    const btnText = rec ? "🔄 Tự do làm lại (Không cần mật khẩu)" : "🚀 Vào học &amp; Luyện đề";
+    if (rec) {
+      statusBadge += `<span class="badge" style="background:#dcfce7;color:#166534;">🔓 Đã làm • Cao nhất: ${Number(rec.bestScore || 0).toFixed(2).replace(".", ",")}/10</span>`;
+    } else if (it.coMatKhau) {
+      statusBadge += `<span class="badge" style="background:#ffedd5;color:#c2410c;">🔑 Cần mật khẩu lần đầu</span>`;
+    }
+    const cardExtraStyle = it.isLockedForStudents ? "border:2px dashed #a855f7;background:#faf5ff;" : "";
+    const btnText = it.isLockedForStudents
+      ? "👨‍🏫 Vào xem trước (Chế độ GV)"
+      : (rec ? "🔄 Tự do làm lại (Không cần mật khẩu)" : "🚀 Vào học &amp; Luyện đề");
     return `
-      <div class="card" style="--card-grad:${th.grad}; --card-tint:${th.tint};">
+      <div class="card" style="--card-grad:${th.grad}; --card-tint:${th.tint}; ${cardExtraStyle}">
         <div class="card-icon">${th.icon}</div>
         <div>
           <div class="badges">
